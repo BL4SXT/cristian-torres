@@ -344,7 +344,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .hecho__item { padding: 14px 16px 16px; box-shadow: 5px 5px 0 var(--tinta); gap: 4px; }
 .hecho__item strong { font-size: 0.95rem; }
 .hecho__item span { font-size: 0.875rem; line-height: 1.35; }
-.anuncios__pie { margin-top: clamp(20px, 2.4vw, 32px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.anuncios__pie { margin-top: clamp(20px, 2.4vw, 32px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .anuncios__tecnico { margin-top: 0; max-width: none; }
 .anuncios__tecnico-titulo { font-size: 1rem; }
 .anuncios__tecnico p:not(.anuncios__tecnico-titulo) { font-size: 0.9375rem; line-height: 1.5; }
@@ -358,3 +358,8 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .anuncios .estado { font-size: 0.8125rem; padding: 3px 10px; }
 .anuncios .tablero__nota { margin-top: 8px; font-size: 0.8125rem; }
 @media (max-width: 60rem) { .anuncios__pie { grid-template-columns: minmax(0, 1fr); } }
+.tecnico__lista { display: grid; gap: 10px; }
+.tecnico__lista li { position: relative; padding-left: 22px; font-size: 0.9375rem; line-height: 1.45; }
+.tecnico__lista li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 10px; height: 10px; background: var(--sol); transform: rotate(45deg); }
+.tecnico__lista li:nth-child(2)::before { background: var(--menta); }
+.tecnico__lista li:nth-child(3)::before { background: var(--coral); }
