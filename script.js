@@ -177,6 +177,57 @@
     }
   }, { passive: false });
 
+  /* 4b2. Los enlaces internos bajan con una animación continua, como si se desplazara la página */
+  var animacion = null;
+  var cancelar = function () { if (animacion) { cancelAnimationFrame(animacion); animacion = null; bloqueado = false; } };
+  document.querySelectorAll('a[href^="#"]').forEach(function (enlace) {
+    enlace.addEventListener("click", function (e) {
+      var id = enlace.getAttribute("href").slice(1);
+      var destino = id ? document.getElementById(id) : null;
+      if (!destino || sinMovimiento.matches || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+      e.preventDefault();
+      cancelar();
+      var inicio = window.scrollY;
+      var meta = Math.max(0, Math.min(Math.round(destino.getBoundingClientRect().top + inicio) - (paginas.matches ? 0 : parseInt(getComputedStyle(document.documentElement).scrollPaddingTop, 10) || 0), document.documentElement.scrollHeight - window.innerHeight));
+      var distancia = meta - inicio;
+      var duracion = Math.min(2200, 600 + Math.abs(distancia) * 0.22);
+      var t0 = null;
+      bloqueado = true;
+      var paso = function (t) {
+        if (t0 === null) { t0 = t; }
+        var p = Math.min(1, (t - t0) / duracion);
+        var suave = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        window.scrollTo(0, inicio + distancia * suave);
+        if (p < 1) { animacion = requestAnimationFrame(paso); }
+        else { animacion = null; bloqueado = false; if (history.replaceState) { history.replaceState(null, "", "#" + id); } }
+      };
+      animacion = requestAnimationFrame(paso);
+    });
+  });
+  ["touchstart", "keydown"].forEach(function (n) { window.addEventListener(n, cancelar, { passive: true }); });
+
+  /* 4b3. Lluvia de código de colores en "Lo que uso" (solo decoración, solo con movimiento permitido) */
+  var herr = document.querySelector(".herramientas");
+  if (herr && !sinMovimiento.matches) {
+    var lluvia = document.createElement("div");
+    lluvia.className = "lluvia";
+    lluvia.setAttribute("aria-hidden", "true");
+    var piezas = ["</>", "{ }", "01", "=>", "( )", "//", "[ ]", "&&", "#", "10", "<p>", "fn", "++", "$"];
+    var colores = ["#ffc82e", "#19c3a6", "#ff5a47", "#7f95ff", "#ffffff"];
+    var n = window.innerWidth < 700 ? 14 : 30;
+    for (var k = 0; k < n; k++) {
+      var s1 = document.createElement("span");
+      s1.setAttribute("data-t", piezas[(k * 7 + 3) % piezas.length]);
+      s1.style.left = ((k * 100 / n) + (k % 3) * 1.1) + "%";
+      s1.style.color = colores[k % colores.length];
+      s1.style.fontSize = (12 + (k % 4) * 3) + "px";
+      s1.style.animationDuration = (9 + (k * 37) % 8) + "s";
+      s1.style.animationDelay = "-" + ((k * 53) % 13) + "s";
+      lluvia.appendChild(s1);
+    }
+    herr.insertBefore(lluvia, herr.firstChild);
+  }
+
   /* 4c. El saludo del cierre se activa al llegar */
   if ("IntersectionObserver" in window) {
     var fl = document.querySelector(".flujo"); if (fl && !sinMovimiento.matches) { fl.classList.add("flujo--anim"); }

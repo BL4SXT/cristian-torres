@@ -562,3 +562,46 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .cierre__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .cierre .punto--1 { left: 31%; top: 46%; }
 .cierre .punto--2 { left: 35%; top: 64%; }
+/* Contacto: título y personas juntos, centrados, con más decoración a la izquierda */
+@media (min-width: 60rem) {
+  .cierre__rejilla { grid-template-rows: 1fr 1fr; align-items: stretch; }
+  .cierre__rejilla > h2 { align-self: end; margin-bottom: 4px; }
+  .cierre__gente { align-self: start; }
+  .cierre__rejilla::before { content: ""; position: absolute; left: -2%; top: 4%; width: 120px; height: 120px; border: 14px solid var(--blanco); border-radius: 50%; z-index: -1; opacity: .9; }
+  .cierre__rejilla::after { content: ""; position: absolute; left: 36%; top: 12%; width: 64px; height: 64px; background: var(--sol); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); z-index: -1; }
+  .cierre .punto--1 { left: 8%; top: 26%; }
+  .cierre .punto--2 { left: 30%; top: 24%; }
+  .cierre .punto--3 { left: 40%; bottom: 10%; }
+}
+@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  .cierre--hola .cierre__rejilla::after { animation: gira 9s linear infinite; }
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+/* Lo que uso: lluvia de código detrás del contenido */
+.herramientas { position: relative; overflow: hidden; isolation: isolate; }
+.herramientas > .envoltura { position: relative; z-index: 1; }
+.lluvia { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.lluvia span { position: absolute; top: -8%; font: 700 14px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; opacity: .38; animation: llueve linear infinite; animation-play-state: paused; will-change: transform; }
+.herramientas--vivo .lluvia span { animation-play-state: running; }
+@keyframes llueve { from { transform: translateY(0); } to { transform: translateY(125vh); } }
+/* La estrella del contacto, un poco más a la izquierda para que la tarjeta no la tape */
+@media (min-width: 60rem) { .cierre__rejilla::after { left: 27%; top: 10%; } }
+.lluvia span::before { content: attr(data-t); }
+@media (min-width: 60rem) { .cierre .punto--2 { left: 33%; top: 54%; } }
+/* Lo que resolví por dentro: cuadrícula de puntos, formas y "datos" que viajan */
+.tecnico { position: relative; overflow: hidden; isolation: isolate; }
+.tecnico > .envoltura { position: relative; z-index: 1; }
+.tecnico::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(circle, rgba(36,71,245,.30) 2px, transparent 2.5px); background-size: 34px 34px; -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 38%, #000 85%); mask-image: radial-gradient(ellipse at 50% 50%, transparent 38%, #000 85%); }
+.tecnico::after { content: ""; position: absolute; z-index: 0; pointer-events: none; right: -70px; bottom: -70px; width: 240px; height: 240px; border-radius: 50%; border: 22px solid var(--menta); opacity: .55; }
+.tecnico .dato { position: absolute; z-index: 0; pointer-events: none; width: 16px; height: 16px; border-radius: 50%; }
+.tecnico .dato--1 { background: var(--coral); left: 3%; top: 14%; }
+.tecnico .dato--2 { background: var(--sol); left: 48%; top: 6%; width: 22px; height: 22px; }
+.tecnico .dato--3 { background: var(--azul); left: 5%; bottom: 10%; width: 24px; height: 24px; }
+.tecnico .dato--4 { background: var(--menta); right: 6%; top: 8%; }
+@media (prefers-reduced-motion: no-preference) {
+  .tecnico .dato--1 { animation: flota 3.6s ease-in-out infinite alternate; }
+  .tecnico .dato--2 { animation: flota 4.4s ease-in-out -1s infinite alternate; }
+  .tecnico .dato--3 { animation: flota 3.9s ease-in-out -2s infinite alternate; }
+  .tecnico .dato--4 { animation: flota 4.8s ease-in-out -3s infinite alternate; }
+  .tecnico::after { animation: gira 24s linear infinite; }
+}
