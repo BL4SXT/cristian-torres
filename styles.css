@@ -560,3 +560,5 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .btn--wa { background: #25d366; color: var(--tinta); }
 .btn--wa:hover { background: #1fb858; }
 .cierre__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.cierre .punto--1 { left: 31%; top: 46%; }
+.cierre .punto--2 { left: 35%; top: 64%; }
