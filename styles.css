@@ -501,3 +501,22 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .flujo--logros .flujo__paso::before, .flujo--logros .flujo__paso::after { display: none; }
 .flujo--logros .flujo__pasos { gap: 24px; }
 .flujo--logros .flujo__paso { padding: 26px 22px 28px; }
+
+/* Paleta con intención: azul = confianza (dominante), tinta = seriedad, amarillo = calidez y acción,
+   menta = crecimiento y buenos resultados, celeste = calma. El coral queda solo como acento puntual. */
+:root { --celeste: #dce6ff; }
+::selection { background: var(--sol); color: var(--tinta); }
+.anuncios { background: var(--confianza); }
+.hecho__item--1 { background: var(--menta); }
+.hecho__item--2 { background: var(--sol); }
+.hecho__item--3 { background: var(--celeste); }
+.hecho__item--4 { background: var(--blanco); }
+.forma--circulo { background: var(--menta); }
+.cforma--azul { background: var(--confianza); }
+.forma--cuarto2 { background: var(--confianza); }
+.forma--rombo { background: var(--sol); }
+.tecnico { background: var(--celeste); }
+.tarjeta--3 { background: var(--menta); }
+.flujo__paso--3 { background: var(--celeste); }
+.lista > div:nth-child(3n):hover { background: var(--celeste); }
+@media (hover: hover) and (pointer: fine) { .btn--grande:hover { background: var(--blanco); } }
