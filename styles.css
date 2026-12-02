@@ -520,3 +520,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .flujo__paso--3 { background: var(--celeste); }
 .lista > div:nth-child(3n):hover { background: var(--celeste); }
 @media (hover: hover) and (pointer: fine) { .btn--grande:hover { background: var(--blanco); } }
+
+.pie__privacidad { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+.pie p + p { opacity: 0.85; }
+.anuncios__lead { max-width: 32ch; }
