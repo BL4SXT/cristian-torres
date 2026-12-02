@@ -554,3 +554,6 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .perfil__habilidades { gap: 8px; }
 .perfil__habilidades li { padding: 5px 12px; font-size: 0.86rem; }
 .perfil__lead { max-width: 40ch; } .perfil__trio { margin-top: 20px; } .perfil__habilidades, .perfil__mejora { margin-top: 16px; }
+.cierre__tel { margin-top: 10px; font: 800 clamp(1.1rem, 1.2vw + 0.6rem, 1.7rem)/1.15 var(--fuente-titulo); letter-spacing: -0.04em; }
+.cierre__tel a { text-decoration-thickness: 4px; text-underline-offset: 0.12em; }
+.cierre__tel a:hover { background: var(--sol); }
