@@ -329,3 +329,32 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
   .lista > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .cierre__correo { font-size: clamp(0.72rem, 4vw, 1.9rem); }
 }
+
+/* Anuncios: todo en una sola pantalla */
+.anuncios { padding-block: clamp(28px, 4vw, 56px); }
+.anuncios h2 { font-size: clamp(1.6rem, 2vw + 0.7rem, 2.6rem); max-width: 18ch; }
+.anuncios__cabecera { gap: clamp(24px, 4vw, 56px); align-items: center; }
+.anuncios .caso__fecha { margin-top: 12px; font-size: 0.875rem; max-width: 52ch; }
+.anuncios__lead { margin-top: 10px; font-size: clamp(1.05rem, 0.4vw + 1rem, 1.25rem); max-width: 40ch; }
+.antes-ahora { gap: 14px; }
+.momento { padding: 14px 20px; box-shadow: 6px 6px 0 var(--tinta); }
+.momento__rotulo { font-size: 1rem; }
+.momento__texto { margin-top: 6px; font-size: 1rem; line-height: 1.35; }
+.hecho { margin-top: clamp(20px, 2.4vw, 32px); gap: 14px; }
+.hecho__item { padding: 14px 16px 16px; box-shadow: 5px 5px 0 var(--tinta); gap: 4px; }
+.hecho__item strong { font-size: 0.95rem; }
+.hecho__item span { font-size: 0.875rem; line-height: 1.35; }
+.anuncios__pie { margin-top: clamp(20px, 2.4vw, 32px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.anuncios__tecnico { margin-top: 0; max-width: none; }
+.anuncios__tecnico-titulo { font-size: 1rem; }
+.anuncios__tecnico p:not(.anuncios__tecnico-titulo) { font-size: 0.9375rem; line-height: 1.5; }
+.anuncios .tablero { margin-top: 0; }
+.anuncios .tablero__control { grid-template-columns: auto minmax(0, 18rem); }
+.anuncios .tablero input { min-height: 44px; }
+.anuncios .tabla { margin-top: 14px; }
+.anuncios .tabla th, .anuncios .tabla td { padding: 9px 14px; font-size: 0.875rem; }
+.anuncios .tabla tbody th { width: 9.5rem; }
+.anuncios .enlace { font-size: 0.8125rem; }
+.anuncios .estado { font-size: 0.8125rem; padding: 3px 10px; }
+.anuncios .tablero__nota { margin-top: 8px; font-size: 0.8125rem; }
+@media (max-width: 60rem) { .anuncios__pie { grid-template-columns: minmax(0, 1fr); } }
