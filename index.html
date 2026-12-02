@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cristian Torres | Contador Público, procesos contables llevados a la web</title>
+  <meta name="description" content="Contador Público en Barranquilla. Lideré una plataforma de facturación automatizada y el seguimiento de anuncios de una landing. Con demos que puedes probar.">
+  <meta name="theme-color" content="#ffc82e">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Cristian Torres | Contador Público">
+  <meta property="og:description" content="Facturar tomaba meses. Hoy, semanas. Con demos que puedes probar.">
+  <link rel="preload" href="unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc82e'/%3E%3Ccircle cx='22' cy='10' r='7' fill='%23ff5a47'/%3E%3Ctext x='12' y='25' font-size='16' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2312131f'%3ECT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Ir al contenido</a>
+
+  <header class="nav">
+    <div class="envoltura nav__fila">
+      <a class="nav__marca" href="#inicio">Cristian Torres</a>
+      <nav class="nav__enlaces" aria-label="Secciones">
+        <a href="#caso">El caso</a>
+        <a href="#anuncios">Anuncios</a>
+        <a href="#herramientas">Lo que uso</a>
+      </nav>
+      <a class="btn btn--chico" href="mailto:cristiancamilotorresmorales@hotmail.com">Escríbeme</a>
+    </div>
+  </header>
+
+  <main id="principal">
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <span class="forma forma--circulo" aria-hidden="true"></span>
+      <span class="forma forma--cuarto" aria-hidden="true"></span>
+      <div class="envoltura hero__rejilla">
+        <div class="hero__texto">
+          <h1 id="titulo-hero">
+            <span class="l"><span>Facturar tomaba meses.</span></span>
+            <span class="l"><span>Hoy, <mark class="marca">semanas.</mark></span></span>
+          </h1>
+          <p class="hero__lead">Cristian Torres, Contador Público. Lideré esa plataforma con un ingeniero de sistemas. También diseño páginas web con herramientas de IA, como esta.</p>
+          <p class="hero__acciones"><a class="btn btn--grande" href="#caso">Ver cómo lo hice</a></p>
+        </div>
+
+        <div class="hero__demo">
+          <div class="factura" role="group" aria-labelledby="titulo-factura">
+            <div class="factura__encabezado">
+              <h2 id="titulo-factura" class="factura__titulo">Factura de ejemplo</h2>
+              <p class="factura__ayuda" data-necesita-js hidden>Cambia los números.</p>
+            </div>
+
+            <div class="factura__cabecera" aria-hidden="true">
+              <span>Concepto</span><span>Cant.</span><span>Valor unitario</span><span>Valor</span>
+            </div>
+
+            <div class="fila">
+              <p class="fila__concepto">Servicio mensual</p>
+              <div class="campo" data-etiqueta="Cant."><input type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="2" aria-label="Cantidad, servicio mensual" data-cant></div>
+              <div class="campo" data-etiqueta="Valor unitario"><input type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="150000" aria-label="Valor unitario, servicio mensual" data-valor></div>
+              <p class="fila__valor num" data-linea>$&nbsp;300.000</p>
+            </div>
+            <div class="fila">
+              <p class="fila__concepto">Reporte adicional</p>
+              <div class="campo" data-etiqueta="Cant."><input type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="1" aria-label="Cantidad, reporte adicional" data-cant></div>
+              <div class="campo" data-etiqueta="Valor unitario"><input type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="80000" aria-label="Valor unitario, reporte adicional" data-valor></div>
+              <p class="fila__valor num" data-linea>$&nbsp;80.000</p>
+            </div>
+            <div class="fila">
+              <p class="fila__concepto">Visita</p>
+              <div class="campo" data-etiqueta="Cant."><input type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="3" aria-label="Cantidad, visita" data-cant></div>
+              <div class="campo" data-etiqueta="Valor unitario"><input type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="45000" aria-label="Valor unitario, visita" data-valor></div>
+              <p class="fila__valor num" data-linea>$&nbsp;135.000</p>
+            </div>
+
+            <dl class="factura__sumas">
+              <div><dt>Subtotal</dt><dd class="num" data-subtotal>$&nbsp;515.000</dd></div>
+              <div><dt>IVA 19&nbsp;%</dt><dd class="num" data-iva>$&nbsp;97.850</dd></div>
+            </dl>
+
+            <div class="factura__placa">
+              <span class="factura__placa-nombre">Total</span>
+              <span class="factura__total" data-total>$&nbsp;612.850</span>
+            </div>
+            <p class="visually-hidden" role="status" data-estado></p>
+          </div>
+          <p class="hero__nota">Demo que escribí para esta página, con datos inventados. No es la plataforma real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cinta" aria-label="Herramientas que uso">
+      <div class="cinta__ventana">
+        <ul class="cinta__pista" data-pista>
+          <li>Siigo</li><li>WordPress</li><li>GitHub</li><li>Meta Pixel</li><li>Events Manager</li><li>Meta Ads Manager</li><li>Parámetros UTM</li><li>Facturación DIAN</li><li>Cartera</li><li>Excel</li><li>Claude</li><li>HTML</li><li>JavaScript</li>
+        </ul>
+      </div>
+      <button type="button" class="cinta__pausa btn btn--chico" data-pausa hidden aria-pressed="false">Pausar</button>
+    </section>
+
+    <section class="caso" id="caso" aria-labelledby="titulo-caso" data-caso>
+      <div class="caso__pista">
+        <div class="caso__fijo">
+          <div class="envoltura caso__rejilla">
+            <div class="caso__texto">
+              <h2 id="titulo-caso">El caso: facturación automatizada</h2>
+              <p class="caso__fecha">Mayo 2026 a hoy</p>
+              <p class="caso__lead">Facturar todo y regularizar los atrasos tomaba meses. Ahora toma semanas.</p>
+              <p>Lo lideré con un ingeniero de sistemas. Incluyó diseño web, backend, servidor y conexión a Siigo.</p>
+            </div>
+            <div class="escena" aria-label="Antes y ahora" data-escena>
+              <p class="escena__rotulo">Antes</p>
+              <p class="escena__palabra escena__meses">meses<span class="tacha" aria-hidden="true"></span></p>
+              <p class="escena__rotulo escena__rotulo--ahora">Ahora</p>
+              <p class="escena__palabra escena__semanas">semanas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="anuncios" id="anuncios" aria-labelledby="titulo-anuncios">
+      <div class="envoltura">
+        <div class="anuncios__cabecera">
+          <h2 id="titulo-anuncios">Cada lead, con su anuncio</h2>
+          <div class="anuncios__texto">
+            <p class="caso__fecha">Landing de WordPress, 2026 a hoy</p>
+            <p class="anuncios__lead">Creé el Pixel en Meta, lo instaló el equipo, y configuré UTM por anuncio.</p>
+            <p>El formulario no guardaba <code>utm_content</code>. Moví el código del anuncio a <code>utm_campaign</code>, que sí se guarda. Los primeros leads quedaron atribuidos.</p>
+          </div>
+        </div>
+
+        <div class="tablero">
+          <div class="tablero__control">
+            <label for="codigo-anuncio">Código del anuncio</label>
+            <input id="codigo-anuncio" type="text" value="anuncio-03" maxlength="40" autocomplete="off" spellcheck="false" data-codigo>
+          </div>
+
+          <table class="tabla">
+            <caption class="visually-hidden">Dos enlaces de ejemplo con el mismo código de anuncio</caption>
+            <thead>
+              <tr><th scope="col">Parámetro</th><th scope="col">Enlace de ejemplo</th><th scope="col">Resultado</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>utm_content</code></th>
+                <td><span class="enlace">landing.example/?utm_content=<span data-codigo-salida>anuncio-03</span></span></td>
+                <td><span class="estado estado--no">No se guardaba</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>utm_campaign</code></th>
+                <td><span class="enlace">landing.example/?utm_campaign=<span data-codigo-salida>anuncio-03</span></span></td>
+                <td><span class="estado estado--si">Se guarda</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="tablero__nota">Demo con dirección de ejemplo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="herramientas" id="herramientas" aria-labelledby="titulo-herramientas">
+      <div class="envoltura herramientas__rejilla">
+        <div class="herramientas__arte">
+          <h2 id="titulo-herramientas">Lo que uso</h2>
+          <div class="escritorio">
+    <svg class="escritorio__svg" viewBox="0 0 460 360" role="presentation" aria-hidden="true" focusable="false">
+      <rect x="16" y="24" width="428" height="300" rx="36" fill="#ff5a47"/>
+      <ellipse cx="240" cy="338" rx="200" ry="8" fill="#12131f" opacity=".16"/>
+      <g class="icono" style="--d:0s"><rect x="40" y="48" width="78" height="38" rx="10" fill="#fff"/><text x="79" y="74" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="18" fill="#12131f">&lt;/&gt;</text></g>
+      <g class="icono" style="--d:.6s"><rect x="336" y="44" width="46" height="38" rx="10" fill="#ffc82e"/><text x="359" y="71" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="19" fill="#12131f">IA</text></g>
+      <g class="icono" style="--d:1.2s"><circle cx="410" cy="110" r="19" fill="#19c3a6"/><text x="410" y="118" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="20" fill="#12131f">$</text></g>
+      <rect x="418" y="250" width="10" height="85" fill="#12131f"/>
+      <rect x="148" y="236" width="292" height="14" rx="5" fill="#12131f"/>
+      <rect x="270" y="120" width="150" height="100" rx="10" fill="#12131f"/>
+      <rect x="278" y="128" width="134" height="80" rx="5" fill="#2447f5"/>
+      <rect class="linea" style="--d:0s" x="290" y="142" width="62" height="7" rx="3.5" fill="#ffc82e"/>
+      <rect class="linea" style="--d:.3s" x="290" y="158" width="92" height="7" rx="3.5" fill="#ffffff"/>
+      <rect class="linea" style="--d:.6s" x="290" y="174" width="48" height="7" rx="3.5" fill="#ff5a47"/>
+      <rect class="linea" style="--d:.9s" x="290" y="190" width="76" height="7" rx="3.5" fill="#19c3a6"/>
+      <rect x="337" y="220" width="16" height="16" fill="#12131f"/>
+      <rect x="196" y="228" width="72" height="8" rx="3" fill="#ffffff"/>
+      <rect x="96" y="168" width="16" height="104" rx="8" fill="#12131f"/>
+      <rect x="96" y="262" width="104" height="12" rx="6" fill="#12131f"/>
+      <rect x="142" y="274" width="10" height="48" fill="#12131f"/>
+      <rect x="108" y="322" width="84" height="9" rx="4.5" fill="#12131f"/>
+      <rect x="118" y="246" width="110" height="30" rx="15" fill="#1d2a7a"/>
+      <rect x="204" y="256" width="28" height="68" rx="12" fill="#1d2a7a"/>
+      <ellipse cx="226" cy="328" rx="25" ry="9" fill="#ffffff"/>
+      <path d="M122 258 V176 Q122 150 148 150 H182 Q206 150 206 176 V258 Z" fill="#ffc82e"/>
+      <rect x="153" y="128" width="18" height="26" fill="#c98f4e"/>
+      <circle cx="164" cy="112" r="30" fill="#e0ac69"/>
+      <circle cx="146" cy="116" r="6" fill="#c98f4e"/>
+      <path d="M134 114 Q128 74 166 76 Q198 78 194 106 Q178 92 156 96 Q142 98 134 114Z" fill="#4a2f18"/>
+      <circle cx="132" cy="96" r="10" fill="#4a2f18"/>
+      <circle cx="181" cy="112" r="3.2" fill="#12131f"/>
+      <path d="M177 124 Q185 131 193 123" fill="none" stroke="#12131f" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="176" cy="121" r="4.5" fill="#ff5a47" opacity=".4"/>
+      <path d="M194 112 L199 118 L194 120" fill="none" stroke="#c98f4e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M196 166 Q232 176 246 222" fill="none" stroke="#e3a800" stroke-width="20" stroke-linecap="round"/>
+      <circle class="mano" cx="248" cy="226" r="10" fill="#e0ac69"/>
+    </svg>
+          </div>
+        </div>
+        <dl class="lista">
+          <div><dt>Formación</dt><dd>Contador Público, Universidad del Norte. Énfasis en Contabilidad Internacional y Tributación.</dd></div>
+          <div><dt>Con IA</dt><dd>Diseño páginas web con herramientas de IA, como esta. Uso Claude, con proyectos, instrucciones y skills, y reviso el HTML y el JavaScript.</dd></div>
+          <div><dt>Plataformas</dt><dd>Siigo, WordPress, GitHub, Meta Pixel, Events Manager, Meta Ads Manager y parámetros UTM.</dd></div>
+          <div><dt>Procesos</dt><dd>Facturación DIAN, cartera y Excel avanzado.</dd></div>
+          <div><dt>Oficina</dt><dd>Microsoft Office, Google Workspace y Zoom. Trabajo remoto e independiente.</dd></div>
+          <div><dt>Aprendiendo</dt><dd>Python y Power BI. Machine learning, con formación empírica.</dd></div>
+          <div><dt>Idiomas</dt><dd>Español nativo, inglés B2 y francés A2.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cierre" id="contacto" aria-labelledby="titulo-contacto">
+      <span class="forma forma--sol" aria-hidden="true"></span>
+      <span class="forma forma--cuarto2" aria-hidden="true"></span>
+      <span class="forma forma--rombo" aria-hidden="true"></span>
+      <span class="punto punto--1" aria-hidden="true"></span><span class="punto punto--2" aria-hidden="true"></span><span class="punto punto--3" aria-hidden="true"></span><span class="punto punto--4" aria-hidden="true"></span>
+      <div class="envoltura cierre__rejilla">
+        <h2 id="titulo-contacto">Escríbeme</h2>
+        <div class="cierre__cuerpo">
+          <svg class="sobre" viewBox="0 0 100 76" role="presentation" aria-hidden="true" focusable="false"><rect x="4" y="8" width="92" height="62" rx="10" fill="#ffc82e"/><path d="M4 18 Q4 8 14 8 H86 Q96 8 96 18 L50 46 Z" fill="#e3a800"/><path d="M4 66 L40 38 M96 66 L60 38" stroke="#e3a800" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="82" cy="12" r="11" fill="#ff5a47"/><path d="M82 17 L76 11 Q75 8 78 7.5 Q80.5 7.5 82 10 Q83.5 7.5 86 7.5 Q89 8 88 11 Z" fill="#fff"/></svg>
+          <p class="cierre__lead">Estoy dispuesto a capacitarme en las tecnologías y necesidades de la empresa.</p>
+          <p class="cierre__motivo">Creé esta página especialmente para mostrarles mis habilidades. Con ustedes puedo mejorar mucho más.</p>
+          <p class="cierre__correo"><a href="mailto:cristiancamilotorresmorales@hotmail.com">cristiancamilotorresmorales@<wbr>hotmail.com</a></p>
+          <p class="cierre__acciones">
+            <button type="button" class="btn" data-copiar="cristiancamilotorresmorales@hotmail.com" hidden>Copiar correo</button>
+            <span class="cierre__estado" id="estado-copia" role="status"></span>
+          </p>
+          <p class="cierre__saludo">¡Un saludo a Promigas! Espero que podamos trabajar juntos en el futuro.</p>
+          <p class="cierre__firma">Cristian Torres. Barranquilla, diciembre de 2026.</p>
+        </div>
+        <div class="cierre__gente">
+    <svg class="gente__svg" viewBox="0 0 420 290" role="presentation" aria-hidden="true" focusable="false">
+      <ellipse cx="210" cy="284" rx="190" ry="8" fill="#12131f" opacity=".16"/>
+      <g class="burbuja"><path d="M150 14 H270 Q284 14 284 28 V52 Q284 66 270 66 H226 L210 84 L204 66 H150 Q136 66 136 52 V28 Q136 14 150 14Z" fill="#ffffff"/>
+      <text x="210" y="49" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="22" fill="#12131f">¡Hola!</text></g>
+      <g transform="translate(86 282) scale(0.98)"><g class="cuerpo" style="--d:0ms">
+      <path d="M-52 0 V-62 Q-52 -92 -22 -92 H22 Q52 -92 52 -62 V0 Z" fill="#ffc82e"/>
+      <path d="M-14 -92 L0 -70 L14 -92 Z" fill="#ffffff" opacity=".92"/>
+      <path d="M-48 -78 Q-66 -50 -54 -24" fill="none" stroke="#e3a800" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="-54" cy="-17" r="9" fill="#8d5524"/>
+      <rect x="-9" y="-104" width="18" height="18" fill="#8d5524" opacity=".85"/>
+      <circle cx="0" cy="-128" r="34" fill="#8d5524"/>
+      <circle cx="-34" cy="-126" r="6" fill="#8d5524"/><circle cx="34" cy="-126" r="6" fill="#8d5524"/>
+      <path d="M-38 -126 Q-50 -150 -26 -164 Q-18 -184 0 -176 Q18 -184 26 -164 Q50 -150 38 -126 Q24 -146 0 -144 Q-24 -146 -38 -126Z" fill="#12131f"/>
+      <circle cx="-12" cy="-126" r="3.6" fill="#12131f"/><circle cx="12" cy="-126" r="3.6" fill="#12131f"/>
+      <circle cx="-21" cy="-114" r="5" fill="#ff5a47" opacity=".4"/><circle cx="21" cy="-114" r="5" fill="#ff5a47" opacity=".4"/>
+      <path d="M-11 -113 Q0 -100 11 -113" fill="none" stroke="#12131f" stroke-width="3.4" stroke-linecap="round"/>
+      <g transform="translate(46 -80)"><g class="brazo">
+        <path d="M0 0 Q28 -12 32 -56" fill="none" stroke="#e3a800" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="32" cy="-64" r="11" fill="#8d5524"/>
+      </g></g></g></g><g transform="translate(210 282) scale(1.08)"><g class="cuerpo" style="--d:140ms">
+      <path d="M-52 0 V-62 Q-52 -92 -22 -92 H22 Q52 -92 52 -62 V0 Z" fill="#ff5a47"/>
+      <path d="M-14 -92 L0 -70 L14 -92 Z" fill="#ffffff" opacity=".92"/>
+      <path d="M-48 -78 Q-66 -50 -54 -24" fill="none" stroke="#d63f2d" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="-54" cy="-17" r="9" fill="#e0ac69"/>
+      <rect x="-9" y="-104" width="18" height="18" fill="#e0ac69" opacity=".85"/>
+      <circle cx="0" cy="-128" r="34" fill="#e0ac69"/>
+      <circle cx="-34" cy="-126" r="6" fill="#e0ac69"/><circle cx="34" cy="-126" r="6" fill="#e0ac69"/>
+      <path d="M-38 -108 Q-46 -174 0 -174 Q46 -174 38 -108 Q40 -140 24 -148 Q0 -140 -24 -148 Q-40 -140 -38 -108Z" fill="#4a2f18"/>
+      <circle cx="-12" cy="-126" r="3.6" fill="#12131f"/><circle cx="12" cy="-126" r="3.6" fill="#12131f"/>
+      <circle cx="-21" cy="-114" r="5" fill="#ff5a47" opacity=".4"/><circle cx="21" cy="-114" r="5" fill="#ff5a47" opacity=".4"/>
+      <path d="M-11 -113 Q0 -100 11 -113" fill="none" stroke="#12131f" stroke-width="3.4" stroke-linecap="round"/>
+      <g transform="translate(46 -80)"><g class="brazo">
+        <path d="M0 0 Q28 -12 32 -56" fill="none" stroke="#d63f2d" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="32" cy="-64" r="11" fill="#e0ac69"/>
+      </g></g></g></g><g transform="translate(334 282) scale(0.94)"><g class="cuerpo" style="--d:280ms">
+      <path d="M-52 0 V-62 Q-52 -92 -22 -92 H22 Q52 -92 52 -62 V0 Z" fill="#2447f5"/>
+      <path d="M-14 -92 L0 -70 L14 -92 Z" fill="#ffffff" opacity=".92"/>
+      <path d="M-48 -78 Q-66 -50 -54 -24" fill="none" stroke="#1a35c4" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="-54" cy="-17" r="9" fill="#c68642"/>
+      <rect x="-9" y="-104" width="18" height="18" fill="#c68642" opacity=".85"/>
+      <circle cx="0" cy="-128" r="34" fill="#c68642"/>
+      <circle cx="-34" cy="-126" r="6" fill="#c68642"/><circle cx="34" cy="-126" r="6" fill="#c68642"/>
+      <path d="M-36 -128 Q-38 -170 0 -170 Q38 -170 36 -128 Q22 -150 0 -148 Q-22 -150 -36 -128Z" fill="#12131f"/>
+      <circle cx="-12" cy="-126" r="3.6" fill="#12131f"/><circle cx="12" cy="-126" r="3.6" fill="#12131f"/>
+      <circle cx="-21" cy="-114" r="5" fill="#ff5a47" opacity=".4"/><circle cx="21" cy="-114" r="5" fill="#ff5a47" opacity=".4"/>
+      <path d="M-11 -113 Q0 -100 11 -113" fill="none" stroke="#12131f" stroke-width="3.4" stroke-linecap="round"/>
+      <g transform="translate(46 -80)"><g class="brazo">
+        <path d="M0 0 Q28 -12 32 -56" fill="none" stroke="#1a35c4" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="32" cy="-64" r="11" fill="#c68642"/>
+      </g></g></g></g>
+    </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p>Página escrita en HTML, CSS y JavaScript, sin librerías, con ayuda de Claude. El contenido sale de mi CV. Tipografías Unbounded y Hanken Grotesk, licencia OFL.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
