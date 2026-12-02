@@ -496,3 +496,8 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 }
 .forma--cuarto { background: var(--sol); }
 .hero .factura { color: var(--tinta); }
+
+/* Logros: tarjetas sin secuencia ni flechas */
+.flujo--logros .flujo__paso::before, .flujo--logros .flujo__paso::after { display: none; }
+.flujo--logros .flujo__pasos { gap: 24px; }
+.flujo--logros .flujo__paso { padding: 26px 22px 28px; }
