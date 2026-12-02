@@ -127,44 +127,47 @@
         <div class="anuncios__cabecera">
           <div class="anuncios__texto">
             <h2 id="titulo-anuncios">Campañas en Meta que traen clientes</h2>
-            <p class="caso__fecha">Piloto para una empresa cuyo nombre no se publica por privacidad. 2026 a hoy</p>
-            <p class="anuncios__lead">Fui parte del equipo que cambió la captación de clientes, de pancartas y visitas puerta a puerta, a campañas medidas en Meta.</p>
+            <p class="caso__fecha">Piloto 2026 para una empresa que no se nombra por privacidad.</p>
+            <p class="anuncios__lead">Fui parte del equipo que pasó de pancartas y visitas puerta a puerta a campañas medidas.</p>
           </div>
           <div class="antes-ahora">
             <div class="momento momento--antes">
               <p class="momento__rotulo">Antes</p>
-              <p class="momento__texto">Pancartas y visitas puerta a puerta. Campañas obsoletas y difíciles de medir.</p>
+              <p class="momento__texto">Pancartas y visitas puerta a puerta.</p>
             </div>
             <div class="momento momento--ahora">
               <p class="momento__rotulo">Ahora</p>
-              <p class="momento__texto">Campañas en Meta con Pixel, landing page y registro de cada lead. El piloto fue un éxito: bajó el costo por lead y trajo más clientes.</p>
+              <p class="momento__texto">Campañas medidas. Bajó el costo por lead y llegaron más clientes.</p>
             </div>
           </div>
         </div>
 
         <ul class="hecho" aria-label="Lo que desarrollamos en el piloto">
-          <li class="hecho__item hecho__item--1"><strong>Pixel de Meta</strong><span>Creado y configurado para medir lo que pasa después del clic.</span></li>
-          <li class="hecho__item hecho__item--2"><strong>Landing page</strong><span>Desarrollada en WordPress para convertir visitas en leads.</span></li>
-          <li class="hecho__item hecho__item--3"><strong>Registro de información</strong><span>Cada lead se guarda con el anuncio que lo trajo.</span></li>
-          <li class="hecho__item hecho__item--4"><strong>Análisis por anuncio</strong><span>Para estudiar el comportamiento de cada anuncio.</span></li>
+          <li class="hecho__item hecho__item--1"><strong>Pixel de Meta</strong><span>Mide lo que pasa tras el clic.</span></li>
+          <li class="hecho__item hecho__item--2"><strong>Landing page</strong><span>En WordPress, para captar leads.</span></li>
+          <li class="hecho__item hecho__item--3"><strong>Registro de leads</strong><span>Cada lead con su anuncio.</span></li>
+          <li class="hecho__item hecho__item--4"><strong>Análisis por anuncio</strong><span>Qué anuncio rinde más.</span></li>
         </ul>
+      </div>
+    </section>
 
-        <div class="anuncios__pie">
-        <div class="anuncios__tecnico">
-          <p class="anuncios__tecnico-titulo">Detalles técnicos que resolví</p>
-          <ul class="tecnico__lista">
-            <li>Acumulé los datos de cada lead. Así sé qué campaña y qué anuncio genera más, los ordeno y mejoro los que tienen más engagement.</li>
-            <li>Incorporé la idea de diversificar los anuncios por zona: conceptos distintos para pueblos y para ciudad, según el cliente de cada lugar.</li>
-            <li>Conecté Meta a Claude para automatizar la subida de campañas y el llenado de información, reduciendo los tiempos. Sigo entrenándolo para que se haga cargo de ese rol.</li>
-            <li>El formulario no guardaba <code>utm_content</code>. Moví el código del anuncio a <code>utm_campaign</code>, que sí se guarda. Pruébalo aquí.</li>
+    <section class="tecnico" id="tecnico" aria-labelledby="titulo-tecnico">
+      <div class="envoltura tecnico__rejilla">
+        <div class="tecnico__izq">
+          <h2 id="titulo-tecnico">Lo que resolví por dentro</h2>
+          <ul class="tecnico__tarjetas">
+            <li class="tarjeta tarjeta--1"><strong>Datos por anuncio</strong><span>Acumulo los leads para ver qué campaña y qué anuncio rinde más, y mejorarlo.</span></li>
+            <li class="tarjeta tarjeta--2"><strong>Pueblos y ciudad</strong><span>Anuncios con conceptos distintos según la zona del cliente.</span></li>
+            <li class="tarjeta tarjeta--3"><strong>Meta conectado a Claude</strong><span>Sube campañas y llena datos solo. Lo sigo entrenando para ese rol.</span></li>
           </ul>
         </div>
         <div class="tablero">
+          <p class="tablero__titulo">Un formulario que perdía el anuncio</p>
+          <p class="tablero__texto">No guardaba <code>utm_content</code>. Moví el código a <code>utm_campaign</code>. Pruébalo:</p>
           <div class="tablero__control">
             <label for="codigo-anuncio">Código del anuncio</label>
             <input id="codigo-anuncio" type="text" value="anuncio-03" maxlength="40" autocomplete="off" spellcheck="false" data-codigo>
           </div>
-
           <table class="tabla">
             <caption class="visually-hidden">Dos enlaces de ejemplo con el mismo código de anuncio</caption>
             <thead>
@@ -184,7 +187,6 @@
             </tbody>
           </table>
           <p class="tablero__nota">Demo con dirección de ejemplo.</p>
-        </div>
         </div>
       </div>
     </section>
@@ -234,7 +236,7 @@
         </div>
         <dl class="lista">
           <div><dt>Formación</dt><dd>Contador Público, Universidad del Norte. Énfasis en Contabilidad Internacional y Tributación.</dd></div>
-          <div><dt>Con IA</dt><dd>Diseño páginas web con herramientas de IA, como esta. Uso Claude, con proyectos, instrucciones y skills, y reviso el HTML y el JavaScript.</dd></div>
+          <div><dt>Con IA</dt><dd>Diseño páginas con IA, como esta. Uso Claude y reviso el HTML y el JavaScript.</dd></div>
           <div><dt>Plataformas</dt><dd>Siigo, WordPress, GitHub, Meta Pixel, Events Manager, Meta Ads Manager y parámetros UTM.</dd></div>
           <div><dt>Procesos</dt><dd>Facturación DIAN, cartera y Excel avanzado.</dd></div>
           <div><dt>Oficina</dt><dd>Microsoft Office, Google Workspace y Zoom. Trabajo remoto e independiente.</dd></div>

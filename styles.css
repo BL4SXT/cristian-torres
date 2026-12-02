@@ -151,7 +151,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 /* Una sección por pantalla: un giro de rueda lleva a la siguiente */
 @media (min-width: 60rem) and (min-height: 46rem) and (prefers-reduced-motion: no-preference) {
   html { scroll-padding-top: 0; }
-  .caso__fijo, .anuncios, .herramientas, .cierre { min-height: 100svh; display: grid; align-content: center; }
+  .caso__fijo, .anuncios, .tecnico, .herramientas, .cierre { min-height: 100svh; display: grid; align-content: center; }
   .hero { min-height: calc(100svh - 79px - 90px); display: grid; align-items: center; padding-block: 40px; }
 }
 
@@ -365,3 +365,54 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .tecnico__lista li:nth-child(3)::before { background: var(--coral); }
 .tecnico__lista li:nth-child(3)::before { background: var(--blanco); }
 .tecnico__lista li:nth-child(4)::before { background: var(--coral); }
+
+/* Una idea por pantalla: Campañas (azul) y Detalles técnicos (menta) */
+.anuncios__cabecera { align-items: center; }
+.anuncios .caso__fecha { max-width: 40ch; }
+.anuncios__lead { max-width: 30ch; }
+.hecho__item span { font-size: 0.95rem; }
+.tecnico { background: var(--menta); color: var(--tinta); padding-block: clamp(28px, 4vw, 56px); }
+.tecnico__rejilla { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.tecnico h2 { font-size: clamp(1.6rem, 2vw + 0.7rem, 2.6rem); max-width: 16ch; }
+.tecnico__tarjetas { margin-top: clamp(20px, 2.4vw, 32px); display: grid; gap: 16px; }
+.tarjeta { border: var(--borde) solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta); padding: 16px 20px 18px; display: grid; gap: 4px; }
+.tarjeta strong { font: 800 1.05rem/1.15 var(--fuente-titulo); letter-spacing: -0.03em; }
+.tarjeta span { font-size: 0.95rem; font-weight: 600; line-height: 1.4; max-width: 52ch; }
+.tarjeta--1 { background: var(--sol); }
+.tarjeta--2 { background: var(--blanco); }
+.tarjeta--3 { background: var(--coral); }
+.tecnico .tablero { margin-top: 0; background: var(--blanco); border: var(--borde) solid var(--tinta); box-shadow: 10px 10px 0 var(--tinta); padding: clamp(18px, 2vw, 26px); }
+.tablero__titulo { font: 800 1.1rem/1.2 var(--fuente-titulo); letter-spacing: -0.03em; }
+.tablero__texto { margin-top: 8px; font-size: 0.95rem; line-height: 1.45; }
+.tecnico .tablero__control { margin-top: 14px; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.tecnico .tablero input { min-height: 44px; }
+.tecnico code { background: var(--sol); color: var(--tinta); padding: 0.05em 0.35em; }
+.tecnico .tabla { margin-top: 14px; }
+.tecnico .tabla th, .tecnico .tabla td { padding: 8px 10px; font-size: 0.8125rem; }
+.tecnico .tabla tbody th { width: auto; }
+.tecnico .enlace { font-size: 0.75rem; overflow-wrap: anywhere; }
+.tecnico .estado { font-size: 0.75rem; padding: 3px 8px; }
+.tecnico .tablero__nota { margin-top: 8px; font-size: 0.8125rem; }
+@media (max-width: 60rem) { .tecnico__rejilla { grid-template-columns: minmax(0, 1fr); } }
+
+/* Ajustes finales de las dos pantallas */
+.tecnico .tabla { color: var(--blanco); }
+.tecnico .enlace { color: var(--blanco); }
+.tecnico .estado { white-space: nowrap; }
+.tecnico .tabla th, .tecnico .tabla td { padding: 8px 8px; }
+.anuncios h2 { font-size: clamp(2rem, 3.2vw + 0.6rem, 3.8rem); max-width: 14ch; }
+.anuncios .caso__fecha { font-size: 0.95rem; }
+.anuncios__lead { font-size: clamp(1.2rem, 0.8vw + 1rem, 1.6rem); }
+.momento { padding: 24px 28px; }
+.momento__texto { font-size: 1.2rem; }
+.hecho { margin-top: clamp(32px, 4vw, 56px); gap: 20px; }
+.hecho__item { padding: 22px 22px 26px; box-shadow: 6px 6px 0 var(--tinta); gap: 8px; }
+.hecho__item strong { font-size: 1.15rem; }
+.hecho__item span { font-size: 1rem; }
+.tecnico h2 { font-size: clamp(2rem, 3.2vw + 0.6rem, 3.6rem); }
+.tarjeta { padding: 20px 24px 22px; }
+.tarjeta strong { font-size: 1.2rem; }
+.tarjeta span { font-size: 1.05rem; }
+.tablero__titulo { font-size: 1.25rem; }
+.tablero__texto { font-size: 1rem; }
+.tarjeta span, .momento__texto { text-wrap: balance; }
