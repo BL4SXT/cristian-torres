@@ -481,3 +481,18 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .flujo__paso span { font-size: 1.05rem; }
 .logro { padding: 24px 28px 26px; }
 .flujo__pasos { padding: 0; margin-block-end: 0; list-style: none; }
+
+/* Primera pantalla en azul de confianza (distinta del amarillo del caso) */
+:root { --confianza: #1a36b8; }
+.nav, .hero { background: var(--confianza); color: var(--blanco); }
+.nav__marca, .nav__enlaces a { color: var(--blanco); }
+.nav__enlaces a { background-image: linear-gradient(var(--blanco), var(--blanco)); }
+.nav :focus-visible, .hero :focus-visible { outline-color: var(--blanco); box-shadow: 0 0 0 6px var(--tinta); }
+.hero .btn, .nav .btn { border-color: var(--blanco); box-shadow: 4px 4px 0 var(--tinta); }
+.hero .btn--grande { background: var(--sol); color: var(--tinta); box-shadow: 5px 5px 0 var(--tinta); }
+@media (hover: hover) and (pointer: fine) {
+  .hero .btn--grande:hover { background: var(--blanco); color: var(--tinta); box-shadow: 7px 7px 0 var(--tinta); }
+  .hero .btn:hover, .nav .btn:hover { box-shadow: 6px 6px 0 var(--tinta); }
+}
+.forma--cuarto { background: var(--sol); }
+.hero .factura { color: var(--tinta); }
