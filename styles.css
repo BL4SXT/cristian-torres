@@ -363,3 +363,5 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .tecnico__lista li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 10px; height: 10px; background: var(--sol); transform: rotate(45deg); }
 .tecnico__lista li:nth-child(2)::before { background: var(--menta); }
 .tecnico__lista li:nth-child(3)::before { background: var(--coral); }
+.tecnico__lista li:nth-child(3)::before { background: var(--blanco); }
+.tecnico__lista li:nth-child(4)::before { background: var(--coral); }
