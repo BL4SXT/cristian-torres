@@ -144,7 +144,7 @@
 
   /* 4b. Una sección por giro de rueda (solo escritorio, sin "reducir movimiento") */
   var paginas = window.matchMedia("(min-width: 60rem) and (min-height: 46rem)");
-  var secciones = Array.prototype.slice.call(document.querySelectorAll(".nav, .caso, .flujo, .anuncios, .tecnico, .herramientas, .cierre"));
+  var secciones = Array.prototype.slice.call(document.querySelectorAll(".nav, .caso, .flujo, .anuncios, .tecnico, .herramientas, .perfil, .cierre"));
   var bloqueado = false;
   var superiorDe = function (el) { return Math.round(el.getBoundingClientRect().top + window.scrollY); };
   var irA = function (y) {
@@ -180,7 +180,7 @@
   /* 4c. El saludo del cierre se activa al llegar */
   if ("IntersectionObserver" in window) {
     var fl = document.querySelector(".flujo"); if (fl && !sinMovimiento.matches) { fl.classList.add("flujo--anim"); }
-    [[".cierre", "cierre--hola"], [".herramientas", "herramientas--vivo"], [".flujo", "flujo--vivo"]].forEach(function (par) {
+    [[".cierre", "cierre--hola"], [".herramientas", "herramientas--vivo"], [".flujo", "flujo--vivo"], [".perfil", "perfil--hola"]].forEach(function (par) {
       var sec = document.querySelector(par[0]);
       if (!sec) { return; }
       new IntersectionObserver(function (e) {

@@ -151,7 +151,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 /* Una sección por pantalla: un giro de rueda lleva a la siguiente */
 @media (min-width: 60rem) and (min-height: 46rem) and (prefers-reduced-motion: no-preference) {
   html { scroll-padding-top: 0; }
-  .caso__fijo, .flujo, .anuncios, .tecnico, .herramientas, .cierre { min-height: 100svh; display: grid; align-content: center; }
+  .caso__fijo, .flujo, .anuncios, .tecnico, .perfil, .herramientas, .cierre { min-height: 100svh; display: grid; align-content: center; }
   .hero { min-height: calc(100svh - 79px - 90px); display: grid; align-items: center; padding-block: 40px; }
 }
 
@@ -524,3 +524,30 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .pie__privacidad { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
 .pie p + p { opacity: 0.85; }
 .anuncios__lead { max-width: 32ch; }
+
+/* Sobre mí */
+.perfil { background: var(--confianza); color: var(--blanco); padding-block: clamp(28px, 4vw, 56px); }
+.perfil :focus-visible { outline-color: var(--blanco); }
+.perfil__rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.perfil__svg { width: 100%; max-width: 460px; height: auto; display: block; margin-inline: auto; overflow: visible; }
+.perfil h2 { font-size: clamp(2rem, 3.2vw + 0.6rem, 3.6rem); max-width: 14ch; }
+.perfil__lead { margin-top: 14px; font-size: clamp(1.1rem, 0.6vw + 1rem, 1.45rem); font-weight: 700; line-height: 1.35; max-width: 34ch; }
+.perfil__trio { margin-top: clamp(20px, 2.4vw, 32px); padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.perfil__caja { border: var(--borde) solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta); padding: 16px 16px 18px; color: var(--tinta); display: grid; gap: 6px; align-content: start; }
+.perfil__caja strong { font: 800 1.1rem/1.1 var(--fuente-titulo); letter-spacing: -0.03em; }
+.perfil__caja span { font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
+.perfil__caja--1 { background: var(--sol); }
+.perfil__caja--2 { background: var(--blanco); }
+.perfil__caja--3 { background: var(--menta); }
+.perfil__habilidades { margin-top: clamp(18px, 2vw, 26px); padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.perfil__habilidades li { border: 2px solid var(--blanco); padding: 6px 14px; font-weight: 700; font-size: 0.9rem; }
+.perfil__mejora { margin-top: clamp(18px, 2vw, 26px); padding-left: 16px; border-left: 6px solid var(--sol); max-width: 60ch; font-size: 0.98rem; line-height: 1.45; }
+@media (max-width: 60rem) { .perfil__rejilla { grid-template-columns: minmax(0, 1fr); } .perfil__trio { grid-template-columns: minmax(0, 1fr); } .perfil__svg { max-width: 320px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .perfil--hola .brazo { animation: saluda 520ms ease-in-out 400ms 8 alternate; }
+}
+
+/* Menú oscuro, como la cinta: enmarca el azul de la primera pantalla */
+.nav { background: var(--tinta); }
+.nav .btn { box-shadow: 4px 4px 0 var(--sol); }
+@media (hover: hover) and (pointer: fine) { .nav .btn:hover { box-shadow: 6px 6px 0 var(--sol); } }
