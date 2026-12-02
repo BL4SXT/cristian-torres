@@ -551,3 +551,6 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .nav { background: var(--tinta); }
 .nav .btn { box-shadow: 4px 4px 0 var(--sol); }
 @media (hover: hover) and (pointer: fine) { .nav .btn:hover { box-shadow: 6px 6px 0 var(--sol); } }
+.perfil__habilidades { gap: 8px; }
+.perfil__habilidades li { padding: 5px 12px; font-size: 0.86rem; }
+.perfil__lead { max-width: 40ch; } .perfil__trio { margin-top: 20px; } .perfil__habilidades, .perfil__mejora { margin-top: 16px; }
