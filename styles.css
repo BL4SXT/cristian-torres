@@ -639,3 +639,6 @@ html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, h
 @media (prefers-reduced-motion: no-preference) {
   .herramientas--vivo h2 { animation: flota 3.6s ease-in-out infinite alternate; }
 }
+/* Versión más tranquila: menos lluvia, más tenue; en "Lo que resolví" se quita la malla de puntos */
+.lluvia span { opacity: .26; }
+.tecnico::before { display: none; }

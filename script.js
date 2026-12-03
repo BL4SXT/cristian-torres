@@ -219,7 +219,7 @@
     lluvia.setAttribute("aria-hidden", "true");
     var piezas = ["</>", "{ }", "01", "=>", "( )", "//", "[ ]", "&&", "#", "10", "<p>", "fn", "++", "$"];
     var colores = ["#ffc82e", "#19c3a6", "#ff5a47", "#7f95ff", "#ffffff"];
-    var n = window.innerWidth < 700 ? 14 : 30;
+    var n = window.innerWidth < 700 ? 8 : 14;
     for (var k = 0; k < n; k++) {
       var s1 = document.createElement("span");
       s1.setAttribute("data-t", piezas[(k * 7 + 3) % piezas.length]);
