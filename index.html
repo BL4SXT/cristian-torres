@@ -24,7 +24,6 @@
     <div class="envoltura nav__fila">
       <a class="nav__marca" href="#inicio">Cristian Torres</a>
       <nav class="nav__enlaces" aria-label="Secciones">
-        <a href="#sobre-mi">Sobre mí</a>
         <a href="#caso">El caso</a>
         <a href="#anuncios">Anuncios</a>
         <a href="#herramientas">Lo que uso</a>
@@ -34,19 +33,107 @@
   </header>
 
   <main id="principal">
-    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
-      <span class="forma forma--circulo" aria-hidden="true"></span>
-      <span class="forma forma--cuarto" aria-hidden="true"></span>
-      <div class="envoltura hero__rejilla">
-        <div class="hero__texto">
-          <h1 id="titulo-hero">
-            <span class="l"><span>Facturar tomaba meses.</span></span>
-            <span class="l"><span>Hoy, <mark class="marca">semanas.</mark></span></span>
-          </h1>
-          <p class="hero__lead">Cristian Torres, asesor en tecnología y negocios. Lideré esa plataforma con un ingeniero de sistemas. También diseño páginas web con herramientas de IA, como esta.</p>
-          <p class="hero__acciones"><a class="btn btn--grande" href="#caso">Ver cómo lo hice</a> <a class="btn btn--grande btn--claro" href="#sobre-mi">Sobre mí</a></p>
+    <section class="perfil" id="inicio" aria-labelledby="titulo-perfil">
+      <div class="envoltura perfil__rejilla">
+        <div class="perfil__figura">
+        <svg class="perfil__svg" viewBox="0 0 320 350" role="presentation" aria-hidden="true" focusable="false">
+          <circle cx="130" cy="210" r="128" fill="#ffc82e"/>
+          <ellipse cx="130" cy="342" rx="105" ry="7" fill="#12131f" opacity=".25"/>
+          <g class="burbuja"><path d="M230 14 H302 Q316 14 316 28 V52 Q316 66 302 66 H254 L238 84 L234 66 H230 Q216 66 216 52 V28 Q216 14 230 14Z" fill="#ffffff"/>
+          <text x="266" y="49" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="19" fill="#12131f">¡Hola!</text></g>
+          <g transform="translate(130 340) scale(1.6)"><g class="cuerpo">
+            <path d="M-52 0 V-62 Q-52 -92 -22 -92 H22 Q52 -92 52 -62 V0 Z" fill="#2447f5"/>
+            <path d="M-14 -92 L0 -70 L14 -92 Z" fill="#ffffff" opacity=".95"/>
+            <path d="M-48 -78 Q-66 -50 -54 -24" fill="none" stroke="#1a35c4" stroke-width="15" stroke-linecap="round"/>
+            <circle cx="-54" cy="-17" r="9" fill="#8d5524"/>
+            <rect x="-9" y="-104" width="18" height="18" fill="#8d5524"/>
+            <circle cx="0" cy="-150" r="50" fill="#12131f"/>
+            <circle cx="-34" cy="-126" r="6" fill="#8d5524"/><circle cx="34" cy="-126" r="6" fill="#8d5524"/>
+            <circle cx="0" cy="-128" r="34" fill="#8d5524"/>
+            <path d="M-35 -134 Q-32 -162 0 -163 Q32 -162 35 -134 Q22 -150 0 -150 Q-22 -150 -35 -134Z" fill="#12131f"/>
+            <circle cx="-13" cy="-127" r="12" fill="#ffffff" fill-opacity=".28" stroke="#12131f" stroke-width="3.2"/>
+            <circle cx="13" cy="-127" r="12" fill="#ffffff" fill-opacity=".28" stroke="#12131f" stroke-width="3.2"/>
+            <path d="M-1 -128 H1 M-25 -129 L-34 -130 M25 -129 L34 -130" stroke="#12131f" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="-13" cy="-127" r="3.4" fill="#12131f"/><circle cx="13" cy="-127" r="3.4" fill="#12131f"/>
+            <circle cx="-24" cy="-111" r="5" fill="#ff5a47" opacity=".35"/><circle cx="24" cy="-111" r="5" fill="#ff5a47" opacity=".35"/>
+            <path d="M-13 -112 Q0 -94 13 -112 Z" fill="#ffffff" stroke="#12131f" stroke-width="3" stroke-linejoin="round"/>
+            <g transform="translate(46 -80)"><g class="brazo">
+              <path d="M0 0 Q28 -12 32 -56" fill="none" stroke="#1a35c4" stroke-width="15" stroke-linecap="round"/>
+              <circle cx="32" cy="-64" r="11" fill="#8d5524"/>
+            </g></g>
+          </g></g>
+        </svg>
         </div>
+        <div class="perfil__texto">
+          <h1 id="titulo-perfil">Cristian Torres</h1>
+          <p class="perfil__lead">Asesor en tecnología y negocios. Con hambre de aprender muchas ramas del conocimiento, he asumido muchos roles.</p>
+          <ul class="perfil__trio">
+            <li class="perfil__caja perfil__caja--1"><strong>Hoy</strong><span>Lideré una automatización de facturación y fui parte de campañas en Meta. Esta página es la prueba.</span></li>
+            <li class="perfil__caja perfil__caja--2"><strong>Antes</strong><span>Administré y operé negocios del sector automotriz: inventarios, personal, clientes y procesos.</span></li>
+            <li class="perfil__caja perfil__caja--3"><strong>Después</strong><span>Busco un lugar para aprender, aportar y liderar. Disfruto el trabajo en equipo: de ahí salen las mejores experiencias para crecer.</span></li>
+          </ul>
+          <ul class="perfil__habilidades" aria-label="Habilidades">
+            <li>Diseño web con IA</li><li>Psicología del color</li><li>Psicología social</li><li>Estudio de mercado</li><li>Segmentación geográfica</li><li>Negocios internacionales</li><li>Contaduría</li><li>Alta capacidad analítica</li><li>Creatividad aplicada</li><li>Trabajo en equipo</li>
+          </ul>
+          <p class="perfil__mejora"><strong>En lo que trabajo:</strong> tiendo a buscar la solución muy rápido. Aprendí a frenar, verificar la información y evaluar las consecuencias antes de decidir.</p>
+        </div>
+      </div>
+          <div class="cinta" aria-label="Herramientas que uso">
+        <div class="cinta__ventana">
+          <ul class="cinta__pista" data-pista>
+            <li>Siigo</li><li>WordPress</li><li>GitHub</li><li>Meta Pixel</li><li>Events Manager</li><li>Meta Ads Manager</li><li>Parámetros UTM</li><li>Facturación DIAN</li><li>Cartera</li><li>Excel</li><li>Claude</li><li>HTML</li><li>JavaScript</li>
+          </ul>
+        </div>
+        <button type="button" class="cinta__pausa btn btn--chico" data-pausa hidden aria-pressed="false">Pausar</button>
+      </div>
+    </section>
 
+
+
+    <section class="caso" id="caso" aria-labelledby="titulo-caso" data-caso>
+      <span class="cforma cforma--azul" aria-hidden="true"></span>
+      <span class="cforma cforma--menta" aria-hidden="true"></span>
+      <span class="cforma cforma--rombo" aria-hidden="true"></span>
+      <span class="cpunto cpunto--1" aria-hidden="true"></span>
+      <span class="cpunto cpunto--2" aria-hidden="true"></span>
+      <span class="cpunto cpunto--3" aria-hidden="true"></span>
+      <div class="caso__pista">
+        <div class="caso__fijo">
+          <div class="envoltura caso__rejilla">
+            <div class="caso__texto">
+              <h2 id="titulo-caso">El caso: facturación automatizada</h2>
+              <p class="caso__fecha">Mayo 2026 a hoy</p>
+              <p class="caso__lead">Facturar todo y regularizar los atrasos tomaba meses. Ahora toma semanas.</p>
+              <p>Lo lideré con un ingeniero de sistemas, del diseño a la puesta en marcha.</p>
+            </div>
+            <div class="escena" aria-label="Antes y ahora" data-escena>
+              <p class="escena__rotulo">Antes</p>
+              <p class="escena__palabra escena__meses">meses<span class="tacha" aria-hidden="true"></span></p>
+              <p class="escena__rotulo escena__rotulo--ahora">Ahora</p>
+              <p class="escena__palabra escena__semanas">semanas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flujo flujo--logros" id="proceso" aria-labelledby="titulo-flujo">
+      <div class="envoltura flujo__rejilla">
+        <div class="flujo__izq">
+        <h2 id="titulo-flujo">Lo que logramos</h2>
+        <p class="flujo__lead">Menos papel, menos manos y menos errores.</p>
+        <ul class="flujo__pasos">
+          <li class="flujo__paso flujo__paso--1"><strong>Menos papel</strong><span>La recolección de información dejó de depender de papeles.</span></li>
+          <li class="flujo__paso flujo__paso--2"><strong>Más automático</strong><span>Lo repetitivo pasó a hacerse solo.</span></li>
+          <li class="flujo__paso flujo__paso--3"><strong>Menos pasos</strong><span>El proceso completo, en muchas menos acciones.</span></li>
+          <li class="flujo__paso flujo__paso--4"><strong>Revisión humana</strong><span>Una persona revisa y aprueba antes de registrar.</span></li>
+        </ul>
+        <div class="flujo__logros">
+          <div class="logro logro--1"><strong>Error casi nulo</strong><span>Tras la beta. El error era sobre todo humano y se corrige con revisión.</span></div>
+          <div class="logro logro--2"><strong>De muchos a dos</strong><span>Una tarea que ocupaba a varias personas hoy la hacen dos.</span></div>
+        </div>
+        </div>
+        <div class="flujo__der">
         <div class="hero__demo">
           <div class="factura" role="group" aria-labelledby="titulo-factura">
             <div class="factura__encabezado">
@@ -90,105 +177,6 @@
           </div>
           <p class="hero__nota">Demo que escribí para esta página, con datos inventados. No es la plataforma real.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="cinta" aria-label="Herramientas que uso">
-      <div class="cinta__ventana">
-        <ul class="cinta__pista" data-pista>
-          <li>Siigo</li><li>WordPress</li><li>GitHub</li><li>Meta Pixel</li><li>Events Manager</li><li>Meta Ads Manager</li><li>Parámetros UTM</li><li>Facturación DIAN</li><li>Cartera</li><li>Excel</li><li>Claude</li><li>HTML</li><li>JavaScript</li>
-        </ul>
-      </div>
-      <button type="button" class="cinta__pausa btn btn--chico" data-pausa hidden aria-pressed="false">Pausar</button>
-    </section>
-
-    <section class="perfil" id="sobre-mi" aria-labelledby="titulo-perfil">
-      <div class="envoltura perfil__rejilla">
-        <div class="perfil__figura">
-        <svg class="perfil__svg" viewBox="0 0 320 350" role="presentation" aria-hidden="true" focusable="false">
-          <circle cx="130" cy="210" r="128" fill="#ffc82e"/>
-          <ellipse cx="130" cy="342" rx="105" ry="7" fill="#12131f" opacity=".25"/>
-          <g class="burbuja"><path d="M230 14 H302 Q316 14 316 28 V52 Q316 66 302 66 H254 L238 84 L234 66 H230 Q216 66 216 52 V28 Q216 14 230 14Z" fill="#ffffff"/>
-          <text x="266" y="49" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="19" fill="#12131f">¡Hola!</text></g>
-          <g transform="translate(130 340) scale(1.6)"><g class="cuerpo">
-            <path d="M-52 0 V-62 Q-52 -92 -22 -92 H22 Q52 -92 52 -62 V0 Z" fill="#2447f5"/>
-            <path d="M-14 -92 L0 -70 L14 -92 Z" fill="#ffffff" opacity=".95"/>
-            <path d="M-48 -78 Q-66 -50 -54 -24" fill="none" stroke="#1a35c4" stroke-width="15" stroke-linecap="round"/>
-            <circle cx="-54" cy="-17" r="9" fill="#8d5524"/>
-            <rect x="-9" y="-104" width="18" height="18" fill="#8d5524"/>
-            <circle cx="0" cy="-150" r="50" fill="#12131f"/>
-            <circle cx="-34" cy="-126" r="6" fill="#8d5524"/><circle cx="34" cy="-126" r="6" fill="#8d5524"/>
-            <circle cx="0" cy="-128" r="34" fill="#8d5524"/>
-            <path d="M-35 -134 Q-32 -162 0 -163 Q32 -162 35 -134 Q22 -150 0 -150 Q-22 -150 -35 -134Z" fill="#12131f"/>
-            <circle cx="-13" cy="-127" r="12" fill="#ffffff" fill-opacity=".28" stroke="#12131f" stroke-width="3.2"/>
-            <circle cx="13" cy="-127" r="12" fill="#ffffff" fill-opacity=".28" stroke="#12131f" stroke-width="3.2"/>
-            <path d="M-1 -128 H1 M-25 -129 L-34 -130 M25 -129 L34 -130" stroke="#12131f" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="-13" cy="-127" r="3.4" fill="#12131f"/><circle cx="13" cy="-127" r="3.4" fill="#12131f"/>
-            <circle cx="-24" cy="-111" r="5" fill="#ff5a47" opacity=".35"/><circle cx="24" cy="-111" r="5" fill="#ff5a47" opacity=".35"/>
-            <path d="M-13 -112 Q0 -94 13 -112 Z" fill="#ffffff" stroke="#12131f" stroke-width="3" stroke-linejoin="round"/>
-            <g transform="translate(46 -80)"><g class="brazo">
-              <path d="M0 0 Q28 -12 32 -56" fill="none" stroke="#1a35c4" stroke-width="15" stroke-linecap="round"/>
-              <circle cx="32" cy="-64" r="11" fill="#8d5524"/>
-            </g></g>
-          </g></g>
-        </svg>
-        </div>
-        <div class="perfil__texto">
-          <h2 id="titulo-perfil">Sobre mí</h2>
-          <p class="perfil__lead">Asesor en tecnología y negocios. Con hambre de aprender muchas ramas del conocimiento, he asumido muchos roles.</p>
-          <ul class="perfil__trio">
-            <li class="perfil__caja perfil__caja--1"><strong>Hoy</strong><span>Uno contaduría, negocios internacionales y diseño web con IA. Esta página es la prueba.</span></li>
-            <li class="perfil__caja perfil__caja--2"><strong>Antes</strong><span>Administré y operé negocios del sector automotriz: inventarios, personal, clientes y procesos.</span></li>
-            <li class="perfil__caja perfil__caja--3"><strong>Después</strong><span>Busco un lugar para aprender, aportar y liderar. Disfruto el trabajo en equipo: de ahí salen las mejores experiencias para crecer.</span></li>
-          </ul>
-          <ul class="perfil__habilidades" aria-label="Habilidades">
-            <li>Diseño web con IA</li><li>Psicología del color</li><li>Psicología social</li><li>Estudio de mercado</li><li>Segmentación geográfica</li><li>Negocios internacionales</li><li>Contaduría</li><li>Alta capacidad analítica</li><li>Creatividad aplicada</li><li>Trabajo en equipo</li>
-          </ul>
-          <p class="perfil__mejora"><strong>En lo que trabajo:</strong> tiendo a buscar la solución muy rápido. Aprendí a frenar, verificar la información y evaluar las consecuencias antes de decidir.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="caso" id="caso" aria-labelledby="titulo-caso" data-caso>
-      <span class="cforma cforma--azul" aria-hidden="true"></span>
-      <span class="cforma cforma--menta" aria-hidden="true"></span>
-      <span class="cforma cforma--rombo" aria-hidden="true"></span>
-      <span class="cpunto cpunto--1" aria-hidden="true"></span>
-      <span class="cpunto cpunto--2" aria-hidden="true"></span>
-      <span class="cpunto cpunto--3" aria-hidden="true"></span>
-      <div class="caso__pista">
-        <div class="caso__fijo">
-          <div class="envoltura caso__rejilla">
-            <div class="caso__texto">
-              <h2 id="titulo-caso">El caso: facturación automatizada</h2>
-              <p class="caso__fecha">Mayo 2026 a hoy</p>
-              <p class="caso__lead">Facturar todo y regularizar los atrasos tomaba meses. Ahora toma semanas.</p>
-              <p>Lo lideré con un ingeniero de sistemas, del diseño a la puesta en marcha.</p>
-            </div>
-            <div class="escena" aria-label="Antes y ahora" data-escena>
-              <p class="escena__rotulo">Antes</p>
-              <p class="escena__palabra escena__meses">meses<span class="tacha" aria-hidden="true"></span></p>
-              <p class="escena__rotulo escena__rotulo--ahora">Ahora</p>
-              <p class="escena__palabra escena__semanas">semanas</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="flujo flujo--logros" id="proceso" aria-labelledby="titulo-flujo">
-      <div class="envoltura">
-        <h2 id="titulo-flujo">Lo que logramos</h2>
-        <p class="flujo__lead">Menos papel, menos manos y menos errores.</p>
-        <ul class="flujo__pasos">
-          <li class="flujo__paso flujo__paso--1"><strong>Menos papel</strong><span>La recolección de información dejó de depender de papeles.</span></li>
-          <li class="flujo__paso flujo__paso--2"><strong>Más automático</strong><span>Lo repetitivo pasó a hacerse solo.</span></li>
-          <li class="flujo__paso flujo__paso--3"><strong>Menos pasos</strong><span>El proceso completo, en muchas menos acciones.</span></li>
-          <li class="flujo__paso flujo__paso--4"><strong>Revisión humana</strong><span>Una persona revisa y aprueba antes de registrar.</span></li>
-        </ul>
-        <div class="flujo__logros">
-          <div class="logro logro--1"><strong>Error casi nulo</strong><span>Tras la beta. El error era sobre todo humano y se corrige con revisión.</span></div>
-          <div class="logro logro--2"><strong>De muchos a dos</strong><span>Una tarea que ocupaba a varias personas hoy la hacen dos.</span></div>
         </div>
       </div>
     </section>

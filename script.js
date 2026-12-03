@@ -149,7 +149,7 @@
 
   /* 4b. Una sección por giro de rueda (solo escritorio, sin "reducir movimiento") */
   var paginas = window.matchMedia("(min-width: 60rem) and (min-height: 46rem)");
-  var secciones = Array.prototype.slice.call(document.querySelectorAll(".nav, .caso, .flujo, .anuncios, .tecnico, .herramientas, .perfil, .cierre"));
+  var secciones = Array.prototype.slice.call(document.querySelectorAll(".perfil, .caso, .flujo, .anuncios, .tecnico, .herramientas, .cierre"));
   var bloqueado = false;
   var superiorDe = function (el) { return Math.round(el.getBoundingClientRect().top + window.scrollY); };
   var irA = function (y) {
@@ -162,7 +162,7 @@
     var y = window.scrollY;
     var alto = window.innerHeight;
     var maximo = document.documentElement.scrollHeight - alto;
-    var tops = secciones.map(superiorDe);
+    var tops = secciones.map(superiorDe); tops[0] = 0;
     var i = 0;
     tops.forEach(function (t, k) { if (t <= y + 12) { i = k; } });
     var fin = i + 1 < tops.length ? tops[i + 1] : maximo + alto;

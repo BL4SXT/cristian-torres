@@ -642,3 +642,27 @@ html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, h
 /* Versión más tranquila: menos lluvia, más tenue; en "Lo que resolví" se quita la malla de puntos */
 .lluvia span { opacity: .26; }
 .tecnico::before { display: none; }
+/* Portada nueva: quién soy y por qué contratarme. La cinta va al pie de la portada. */
+.perfil { position: relative; overflow: hidden; padding-bottom: 120px; }
+.perfil > .cinta { position: absolute; left: 0; right: 0; bottom: 0; }
+.perfil h1 { font-size: clamp(2.2rem, 3.6vw + 0.6rem, 4rem); max-width: 14ch; }
+/* La factura de ejemplo pasa a "Lo que logramos" */
+.flujo .factura { color: var(--tinta); }
+.flujo__der .hero__nota { color: var(--blanco); }
+@media (min-width: 60rem) {
+  .flujo__rejilla { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+  .flujo--logros .flujo__pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; gap: 18px; }
+  .flujo--logros .flujo__paso { padding: 18px 20px 20px; }
+  .flujo__logros { margin-top: 18px; gap: 16px; }
+}
+@media (max-width: 59.99rem) { .flujo__der { margin-top: 36px; } }
+.flujo .factura__titulo { font: 800 1rem/1.2 var(--fuente-titulo); letter-spacing: -0.02em; max-width: none; }
+.perfil { padding-block: 20px 88px; }
+.perfil > .cinta { padding-block: 12px; }
+.perfil > .cinta .cinta__pista { font-size: clamp(1.05rem, 1.2vw + 0.5rem, 1.5rem); }
+@media (min-width: 60rem) and (min-height: 46rem) { .perfil { min-height: calc(100svh - var(--nav-alto, 79px)); } }
+.perfil { padding-block: 6px 78px; }
+.perfil__mejora { margin-top: 10px; }
+.perfil__habilidades { margin-top: 12px; }
+.perfil__trio { margin-top: 14px; }
+.perfil__lead { margin-top: 8px; }
