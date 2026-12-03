@@ -238,6 +238,37 @@
     document.documentElement.classList.toggle("pausa", document.hidden);
   });
 
+  /* 4b5. La burbuja de la portada se escribe sola, letra por letra, cada vez que entra en pantalla */
+  var lineas = Array.prototype.slice.call(document.querySelectorAll("[data-teclea]"));
+  var portada = document.querySelector(".perfil");
+  if (lineas.length && portada && "IntersectionObserver" in window) {
+    var textos = lineas.map(function (l) { return l.textContent; });
+    var temporizador = null;
+    var restaurar = function () {
+      clearTimeout(temporizador);
+      lineas.forEach(function (l, i) { l.textContent = textos[i]; });
+    };
+    var escribir = function () {
+      clearTimeout(temporizador);
+      lineas.forEach(function (l) { l.textContent = ""; });
+      var li = 0, ci = 0;
+      var paso = function () {
+        if (li >= lineas.length) { temporizador = setTimeout(function () { lineas.forEach(function (l, i) { l.textContent = textos[i]; }); }, 1400); return; }
+        var t = textos[li];
+        ci += 1;
+        lineas[li].textContent = t.slice(0, ci) + (ci < t.length || li === lineas.length - 1 ? "|" : "");
+        if (ci >= t.length) { lineas[li].textContent = t; li += 1; ci = 0; temporizador = setTimeout(paso, 260); }
+        else { temporizador = setTimeout(paso, 60); }
+      };
+      temporizador = setTimeout(paso, 500);
+    };
+    if (!sinMovimiento.matches) { lineas.forEach(function (l) { l.textContent = ""; }); }
+    new IntersectionObserver(function (e) {
+      if (sinMovimiento.matches) { restaurar(); return; }
+      if (e[0].intersectionRatio >= 0.4) { escribir(); } else { restaurar(); }
+    }, { threshold: [0, 0.4, 1] }).observe(portada);
+  }
+
   /* 4c. El saludo del cierre se activa al llegar */
   if ("IntersectionObserver" in window) {
     var fl = document.querySelector(".flujo"); if (fl && !sinMovimiento.matches) { fl.classList.add("flujo--anim"); }

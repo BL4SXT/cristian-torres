@@ -666,3 +666,7 @@ html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, h
 .perfil__habilidades { margin-top: 12px; }
 .perfil__trio { margin-top: 14px; }
 .perfil__lead { margin-top: 8px; }
+.perfil h1 { font-size: clamp(2.2rem, 3.2vw + 0.6rem, 3.6rem); }
+.perfil__mejora { margin-top: 8px; }
+.perfil__habilidades { margin-top: 10px; }
+.perfil__trio { margin-top: 12px; }
