@@ -622,10 +622,20 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .cierre__correo a { display: inline-block; padding-block: 8px; }
 
 /* Las animaciones solo se detienen si la pestaña del navegador está oculta */
-html.pausa *, html.pausa *::before, html.pausa *::after { animation-play-state: paused !important; }
+html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, html.pausa-usuario *::before, html.pausa-usuario *::after { animation-play-state: paused !important; }
 /* Lo que uso: título y persona centrados frente a la tabla */
 @media (min-width: 60rem) {
   .herramientas__rejilla { align-items: center; }
   .herramientas__arte { justify-items: center; }
   .herramientas__arte .escritorio { width: 100%; margin-inline: auto; }
+}
+.hero__acciones { display: flex; flex-wrap: wrap; gap: 16px; }
+.btn--claro { background: var(--blanco); color: var(--tinta); }
+.btn--claro:hover { background: var(--celeste); }
+.hero .btn.btn--claro { background: var(--blanco); color: var(--tinta); }
+.hero .btn.btn--claro:hover { background: var(--celeste); }
+/* Lo que uso: el título lleva fondo de color, como el resaltado de la portada */
+.herramientas h2 { display: inline-block; background: var(--sol); color: var(--tinta); padding: 0.08em 0.3em 0.14em; box-shadow: 8px 8px 0 var(--azul); transform: rotate(-2deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .herramientas--vivo h2 { animation: flota 3.6s ease-in-out infinite alternate; }
 }

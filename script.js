@@ -113,7 +113,12 @@
       botonPausa.setAttribute("aria-pressed", pausadaPorPersona ? "true" : "false");
       botonPausa.textContent = pausadaPorPersona ? "Seguir" : "Pausar";
     };
-    botonPausa.addEventListener("click", function () { pausadaPorPersona = !pausadaPorPersona; aplicarPausa(); });
+    botonPausa.setAttribute("aria-label", "Pausar todas las animaciones de la página");
+    botonPausa.addEventListener("click", function () {
+      pausadaPorPersona = !pausadaPorPersona; aplicarPausa();
+      document.documentElement.classList.toggle("pausa-usuario", pausadaPorPersona);
+      botonPausa.setAttribute("aria-label", pausadaPorPersona ? "Reanudar las animaciones de la página" : "Pausar todas las animaciones de la página");
+    });
     cinta.addEventListener("pointerenter", function () { pausaTemporal = true; aplicarPausa(); });
     cinta.addEventListener("pointerleave", function () { pausaTemporal = false; aplicarPausa(); });
     cinta.addEventListener("focusin", function () { pausaTemporal = true; aplicarPausa(); });
