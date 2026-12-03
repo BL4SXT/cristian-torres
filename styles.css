@@ -691,3 +691,210 @@ html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, h
 /* Menos habilidades, más aire */
 .perfil__habilidades { gap: 8px; margin-top: 14px; }
 .perfil__habilidades li { padding: 5px 12px; font-size: 0.86rem; }
+
+/* ===== Versión para celular: la página se recorre por partes, una por pantalla =====
+   El tamaño base sale del ancho y del alto reales de cada celular, así que todo lo que
+   está en rem se ajusta solo (pantallas pequeñas, medianas y grandes). */
+.dock { display: none; }
+@media (max-width: 59.99rem) {
+  :root { --nav-celu: 62px; --dock: 66px; --pie: 200px; }
+  html {
+    font-size: clamp(13px, min(4.1vw, 1.95svh), 17px);
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+    scroll-snap-type: y mandatory; scroll-padding: 0; scroll-behavior: auto;
+  }
+  html.en-viaje { scroll-snap-type: none; }
+  header.nav, [data-diap] { scroll-snap-align: start; scroll-snap-stop: always; }
+  .perfil__figura { scroll-snap-align: none; scroll-snap-stop: normal; }
+
+  /* Barra de arriba, más baja */
+  .nav__fila { min-height: var(--nav-celu); }
+  .nav__marca { font-size: 1rem; padding-block: 10px; }
+  .nav__lema, .nav__lugar { display: none; }
+
+  /* Cada parte ocupa una pantalla */
+  [data-diap] { min-height: 100svh; box-sizing: border-box; padding-block: 18px calc(var(--dock) + 14px); }
+  .caso[data-diap], .cierre[data-diap] { display: flex; flex-direction: column; justify-content: center; padding-block: 18px calc(var(--dock) + 14px); }
+  .flujo__izq[data-diap], .anuncios__cabecera[data-diap], .tecnico__izq[data-diap], .herramientas__arte[data-diap], .flujo__der[data-diap], .tablero[data-diap] { display: flex; flex-direction: column; justify-content: center; margin-top: 0; }
+  .hecho[data-diap], .lista[data-diap] { align-content: center; }
+  .flujo, .anuncios, .tecnico, .herramientas { padding-block: 0; }
+  .flujo__rejilla, .anuncios > .envoltura, .tecnico__rejilla, .herramientas__rejilla { gap: 0; }
+  .caso__fijo { padding-block: 0; }
+  .cierre { padding-block: 0; }
+  .cierre__rejilla { gap: 0; }
+
+  /* Portada: primera pantalla (foto, título y frase) y segunda (tarjetas, habilidades) */
+  .perfil { padding-block: 0; }
+  .perfil__rejilla { gap: 0; }
+  .perfil__figura[data-diap] { min-height: calc(100svh - var(--nav-celu) - 3px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 10px calc(var(--dock) + 14px); }
+  .perfil__figura .perfil__svg { width: auto; max-width: 100%; height: min(38svh, 300px); align-self: center; margin-bottom: 4px; }
+  .perfil h1 { font-size: 2.3rem; max-width: none; margin-top: 4px; }
+  .perfil__lead { font-size: 1.1rem; margin-top: 8px; max-width: 30ch; }
+  .perfil__texto { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 14px calc(var(--dock) + 78px); }
+  .perfil__trio { min-height: 0; padding: 0; margin-top: 0; gap: 10px; }
+  .perfil__caja { padding: 12px 14px 14px; }
+  .perfil__caja strong { font-size: 1.05rem; }
+  .perfil__caja span { font-size: 0.9rem; line-height: 1.35; }
+  .perfil__habilidades { margin-top: 14px; gap: 6px; }
+  .perfil__habilidades li { padding: 4px 9px; font-size: 0.78rem; }
+  .perfil__mejora { font-size: 0.88rem; margin-top: 12px; }
+  .perfil > .cinta { bottom: var(--dock); }
+
+  /* El caso */
+  .caso h2 { font-size: 2rem; }
+  .caso__lead { font-size: 1.1rem; margin-top: 12px; }
+  .caso__texto > p:not([class]) { margin-top: 10px; font-size: 0.95rem; }
+  .caso__rejilla { gap: 22px; }
+  .escena { padding: 16px 20px; }
+
+  /* Lo que logramos */
+  .flujo h2 { font-size: 1.9rem; }
+  .flujo__lead { font-size: 1rem; margin-top: 8px; }
+  .flujo__pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  .flujo__paso::after { display: none; }
+  .flujo__paso { padding: 12px 12px 14px; }
+  .flujo__paso strong { font-size: 0.9rem; }
+  .flujo__paso span { font-size: 0.8rem; line-height: 1.3; }
+  .flujo__logros { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  .logro { padding: 12px 14px; }
+  .logro strong { font-size: 1rem; }
+  .logro span { font-size: 0.85rem; line-height: 1.3; }
+
+  /* Campañas */
+  .anuncios h2 { font-size: 1.9rem; }
+  .anuncios__lead { font-size: 1rem; margin-top: 10px; }
+  .antes-ahora { margin-top: 18px; gap: 12px; }
+  .hecho { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 0; }
+  .hecho::before { content: "Lo que armamos en el piloto"; grid-column: 1 / -1; font: 800 1.5rem/1.15 var(--fuente-titulo); letter-spacing: -0.04em; color: var(--blanco); margin-bottom: 6px; }
+  .hecho__item { padding: 16px 14px 18px; }
+  .hecho__item strong { font-size: 1rem; }
+  .hecho__item span { font-size: 0.9rem; }
+
+  /* Lo que resolví por dentro */
+  .tecnico h2 { font-size: 1.9rem; }
+  .tecnico__tarjetas { gap: 12px; margin-top: 16px; }
+  .tarjeta { padding: 14px 16px 16px; }
+  .tarjeta strong { font-size: 1.02rem; }
+  .tarjeta span { font-size: 0.9rem; line-height: 1.35; }
+
+  /* Lo que uso */
+  .herramientas h2 { font-size: 1.9rem; }
+  .herramientas__arte .escritorio { width: min(100%, 52svh); margin: 14px auto 0; }
+  .lista[data-diap] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 4px 10px; box-shadow: 6px 6px 0 var(--sol); }
+  .lista > div { padding: 10px 6px; }
+  .lista dt { font-size: 0.85rem; }
+  .lista dd { font-size: 0.8rem; line-height: 1.3; }
+
+  /* Escríbeme */
+  .cierre[data-diap] { min-height: calc(100svh - var(--pie)); padding-bottom: 14px; }
+  .cierre__cuerpo { padding: 20px 18px; box-shadow: 6px 6px 0 var(--tinta); }
+  .cierre h2 { font-size: 1.9rem; }
+  .cierre__lead { font-size: 1.02rem; }
+  .cierre__motivo { margin-top: 8px; font-size: 0.9rem; }
+  .cierre__correo { margin-top: 12px; }
+  .cierre__acciones { margin-top: 12px; gap: 10px; }
+  .cierre__saludo { margin-top: 16px; font-size: 1.05rem; }
+  .cierre__firma { margin-top: 8px; font-size: 0.82rem; }
+  .cierre__gente { display: none; }
+  .pie { padding-block: 14px calc(var(--dock) + 8px); }
+
+  /* Barra de abajo: anterior, mapa de partes, siguiente */
+  .dock { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 6px; height: calc(var(--dock) + env(safe-area-inset-bottom, 0px)); padding: 0 10px env(safe-area-inset-bottom, 0px); background: var(--tinta); border-top: 3px solid var(--sol); transition: transform 200ms var(--e-ui); }
+  .dock.dock--oculta { transform: translateY(110%); }
+  .dock__flecha { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: var(--borde) solid var(--tinta); background: var(--sol); color: var(--tinta); border-radius: 12px; cursor: pointer; }
+  .dock[data-inicio="si"] [data-dir="-1"], .dock[data-fin="si"] [data-dir="1"] { opacity: .35; }
+  .dock__pasos { flex: 1; display: flex; gap: 3px; list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .dock__pasos li { flex: 1; min-width: 0; }
+  .dock__paso { display: grid; place-items: center; width: 100%; height: 46px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .dock__paso span { display: block; width: 100%; height: 6px; border-radius: 3px; background: rgba(255,255,255,.35); transition: height 160ms var(--e-ui), background-color 160ms var(--e-ui); }
+  .dock__paso[aria-current="step"] span { height: 12px; background: var(--sol); }
+}
+/* Celulares en horizontal: sin imán, la página corre normal */
+@media (max-width: 59.99rem) and (max-height: 520px) {
+  html { scroll-snap-type: none; }
+  [data-diap], .perfil__figura[data-diap], .perfil__texto, .cierre[data-diap] { min-height: 0; }
+}
+.diap { display: contents; }
+@media (max-width: 59.99rem) {
+  .diap[data-diap] { display: grid; align-content: center; min-height: 100svh; box-sizing: border-box; padding-block: 18px calc(var(--dock) + 14px); }
+  .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 4px 10px; box-shadow: 6px 6px 0 var(--sol); }
+  .tablero { margin-top: 0; }
+  .sobre { left: auto; right: 10px; top: -34px; }
+}
+/* Celulares de poca altura: se compacta para que cada parte siga cabiendo en la pantalla */
+@media (max-width: 59.99rem) and (max-height: 760px) {
+  .perfil__figura .perfil__svg { height: min(30svh, 230px); }
+  .perfil h1 { font-size: 2rem; }
+  .perfil__lead { font-size: 0.98rem; }
+  .perfil__texto { padding-block: 10px calc(var(--dock) + 70px); }
+  .perfil__trio { gap: 8px; }
+  .perfil__caja { padding: 9px 12px 11px; }
+  .perfil__caja span { font-size: 0.82rem; line-height: 1.3; }
+  .perfil__habilidades { margin-top: 10px; gap: 5px; }
+  .perfil__habilidades li { padding: 3px 8px; font-size: 0.72rem; }
+  .perfil__mejora { font-size: 0.8rem; margin-top: 8px; }
+  .flujo__lead { display: none; }
+  .flujo__pasos { margin-top: 10px; gap: 8px; }
+  .flujo__paso span { display: none; }
+  .flujo__paso { padding: 10px; }
+  .logro { padding: 9px 12px; }
+  .logro span { font-size: 0.8rem; }
+  .fila { padding-block: 8px; }
+  .tablero input, .factura input { min-height: 42px; }
+  .hero__nota { display: none; }
+  .tablero__nota { display: none; }
+  .tabla tr { padding: 6px 4px; }
+  .cierre__motivo { display: none; }
+  .cierre__acciones { margin-top: 10px; }
+  .cierre__saludo { margin-top: 12px; }
+  .cierre__cuerpo { padding: 16px 16px; }
+}
+@media (max-width: 59.99rem) and (max-height: 640px) {
+  .perfil__mejora, .logro span { display: none; }
+  .perfil__caja span { font-size: 0.76rem; }
+  .pie p:not(.pie__privacidad) { display: none; }
+  .lista dd { font-size: 0.74rem; }
+  .cierre__lead { font-size: 0.92rem; }
+}
+@media (max-width: 59.99rem) {
+  .perfil__texto[data-diap] { display: flex; flex-direction: column; justify-content: center; padding-block: 14px calc(var(--dock) + 78px); }
+}
+@media (max-width: 59.99rem) {
+  .perfil__texto[data-diap] { padding-block: 10px calc(var(--dock) + 64px); }
+  .perfil__caja span { font-size: 0.86rem; }
+  .perfil__habilidades { margin-top: 10px; }
+  .perfil__mejora { margin-top: 8px; }
+  .factura input, .tablero input { min-height: 44px; }
+  .factura__encabezado { padding-block: 10px; }
+  .fila { padding-block: 9px; gap: 4px 12px; }
+  .factura__sumas { padding-block: 6px; }
+  .factura__placa { padding-block: 10px; }
+  .campo::before { margin-bottom: 0; font-size: 0.72rem; }
+  .fila__valor { font-size: 0.85rem; }
+}
+@media (max-width: 59.99rem) and (max-height: 700px) {
+  .factura__encabezado { padding-block: 6px; }
+  .fila { padding-block: 5px; }
+  .factura input { min-height: 38px; font-size: 0.95rem; }
+  .factura__placa { padding-block: 6px; }
+  .factura__total { font-size: 1.5rem; }
+  .perfil__caja { padding: 7px 11px 9px; }
+  .perfil__caja strong { font-size: 0.95rem; }
+}
+@media (max-width: 59.99rem) and (max-height: 800px) {
+  .perfil__caja span { font-size: 0.8rem; line-height: 1.3; }
+  .perfil__habilidades li { font-size: 0.72rem; padding: 3px 8px; }
+  .perfil__mejora { font-size: 0.8rem; }
+}
+@media (max-width: 59.99rem) and (max-height: 600px) {
+  .perfil__habilidades li { font-size: 0.68rem; padding: 2px 7px; }
+  .perfil__caja span { font-size: 0.74rem; }
+  .perfil__figura .perfil__svg { height: min(26svh, 190px); }
+}
+@media (max-width: 59.99rem) { .tecnico .dato--1 { top: 4%; left: 85%; } }
+/* En celular las secciones recortan con "clip" para que el imán de partes funcione con la página entera */
+@media (max-width: 59.99rem) {
+  .perfil, .caso, .flujo, .anuncios, .tecnico, .herramientas, .cierre { overflow: clip; }
+}
+/* Tabletas en vertical: letra un poco más grande para aprovechar la pantalla */
+@media (min-width: 37.5rem) and (max-width: 59.99rem) { html { font-size: clamp(17px, min(2.9vw, 2svh), 22px); } }

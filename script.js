@@ -184,7 +184,7 @@
 
   /* 4b2. Los enlaces internos bajan con una animación continua, como si se desplazara la página */
   var animacion = null;
-  var cancelar = function () { if (animacion) { cancelAnimationFrame(animacion); animacion = null; bloqueado = false; } };
+  var cancelar = function () { if (animacion) { cancelAnimationFrame(animacion); animacion = null; bloqueado = false; document.documentElement.classList.remove("en-viaje"); } };
   document.querySelectorAll('a[href^="#"]').forEach(function (enlace) {
     enlace.addEventListener("click", function (e) {
       var id = enlace.getAttribute("href").slice(1);
@@ -198,13 +198,14 @@
       var duracion = Math.min(2200, 600 + Math.abs(distancia) * 0.22);
       var t0 = null;
       bloqueado = true;
+      document.documentElement.classList.add("en-viaje");
       var paso = function (t) {
         if (t0 === null) { t0 = t; }
         var p = Math.min(1, (t - t0) / duracion);
         var suave = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         window.scrollTo(0, inicio + distancia * suave);
         if (p < 1) { animacion = requestAnimationFrame(paso); }
-        else { animacion = null; bloqueado = false; if (history.replaceState) { history.replaceState(null, "", "#" + id); } }
+        else { animacion = null; bloqueado = false; document.documentElement.classList.remove("en-viaje"); if (history.replaceState) { history.replaceState(null, "", "#" + id); } }
       };
       animacion = requestAnimationFrame(paso);
     });
@@ -317,4 +318,116 @@
       }
     });
   }
+
+  /* 5. Versión para celular: la página se recorre por partes, una por pantalla */
+  var celular = window.matchMedia("(max-width: 59.99rem)");
+  var figura = document.querySelector(".perfil__figura");
+  var textoPerfil = document.querySelector(".perfil__texto");
+  var titulo = textoPerfil && textoPerfil.querySelector("h1");
+  var lema = textoPerfil && textoPerfil.querySelector(".perfil__lead");
+  var acomodarPortada = function () {
+    if (!figura || !textoPerfil || !titulo || !lema) { return; }
+    if (celular.matches) { figura.appendChild(titulo); figura.appendChild(lema); }
+    else { textoPerfil.insertBefore(lema, textoPerfil.firstChild); textoPerfil.insertBefore(titulo, textoPerfil.firstChild); }
+  };
+  acomodarPortada();
+
+  var partes = Array.prototype.slice.call(document.querySelectorAll("[data-diap]"));
+  var dock = document.createElement("nav");
+  dock.className = "dock";
+  dock.setAttribute("aria-label", "Moverse por las partes de la página");
+  var chevron = function (giro) { return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(' + giro + ' 12 12)"/></svg>'; };
+  var html = '<button type="button" class="dock__flecha" data-dir="-1" aria-label="Parte anterior">' + chevron(0) + '</button><ol class="dock__pasos">';
+  var secs = [], primera = [];
+  partes.forEach(function (p, i) {
+    var sec = p.matches("section") ? p : p.closest("section");
+    var k = secs.indexOf(sec);
+    if (k < 0) { secs.push(sec); primera.push(i); }
+    p._sec = secs.indexOf(sec);
+  });
+  var nombreDe = function (sec) {
+    var id = sec.getAttribute("aria-labelledby"), t = id && document.getElementById(id);
+    return t ? t.textContent.replace(/\s+/g, " ").trim() : "esta parte";
+  };
+  secs.forEach(function (sec, k) { html += '<li><button type="button" class="dock__paso" data-ir="' + primera[k] + '" aria-label="Ir a: ' + nombreDe(sec) + '"><span></span></button></li>'; });
+  html += '</ol><button type="button" class="dock__flecha" data-dir="1" aria-label="Parte siguiente">' + chevron(180) + '</button>';
+  dock.innerHTML = html;
+  document.body.appendChild(dock);
+  var pasos = dock.querySelectorAll(".dock__paso");
+
+  var topesPartes = function () {
+    return partes.map(function (el, i) { return i === 0 ? 0 : Math.round(el.getBoundingClientRect().top + window.scrollY); });
+  };
+  var actual = function () {
+    var y = window.scrollY, t = topesPartes(), k = 0;
+    t.forEach(function (v, i) { if (v <= y + window.innerHeight * 0.35) { k = i; } });
+    return k;
+  };
+  var marcar = function () {
+    var k = actual();
+    var sk = partes[k]._sec;
+    pasos.forEach(function (b, i) { if (i === sk) { b.setAttribute("aria-current", "step"); } else { b.removeAttribute("aria-current"); } });
+    dock.setAttribute("data-fin", k === partes.length - 1 ? "si" : "no");
+    dock.setAttribute("data-inicio", k === 0 ? "si" : "no");
+  };
+  var esperando = false;
+  window.addEventListener("scroll", function () {
+    if (esperando) { return; }
+    esperando = true;
+    requestAnimationFrame(function () { esperando = false; marcar(); });
+  }, { passive: true });
+  window.addEventListener("resize", marcar);
+  marcar();
+
+  var viaje = null;
+  var viajarA = function (y) {
+    var raiz = document.documentElement;
+    if (viaje) { cancelAnimationFrame(viaje); viaje = null; }
+    var maximo = raiz.scrollHeight - window.innerHeight;
+    y = Math.max(0, Math.min(y, maximo));
+    if (sinMovimiento.matches) { window.scrollTo(0, y); return; }
+    var inicio = window.scrollY, dist = y - inicio, dur = Math.min(1100, 420 + Math.abs(dist) * 0.25), t0 = null;
+    raiz.classList.add("en-viaje");
+    var paso = function (t) {
+      if (t0 === null) { t0 = t; }
+      var p = Math.min(1, (t - t0) / dur);
+      var s = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      window.scrollTo(0, inicio + dist * s);
+      if (p < 1) { viaje = requestAnimationFrame(paso); } else { viaje = null; raiz.classList.remove("en-viaje"); }
+    };
+    viaje = requestAnimationFrame(paso);
+  };
+  ["touchstart", "wheel"].forEach(function (n) {
+    window.addEventListener(n, function () { if (viaje) { cancelAnimationFrame(viaje); viaje = null; document.documentElement.classList.remove("en-viaje"); } }, { passive: true });
+  });
+  dock.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) { return; }
+    var t = topesPartes(), k = actual();
+    if (b.hasAttribute("data-ir")) { viajarA(t[Number(b.getAttribute("data-ir"))]); return; }
+    var dir = Number(b.getAttribute("data-dir"));
+    /* Si la parte actual es más alta que la pantalla, primero se recorre */
+    var fin = k + 1 < t.length ? t[k + 1] : document.documentElement.scrollHeight;
+    if (dir > 0 && fin - window.scrollY > window.innerHeight + 24 && window.scrollY >= t[k] - 4) {
+      viajarA(Math.min(window.scrollY + window.innerHeight * 0.85, fin - window.innerHeight)); return;
+    }
+    var destino = dir > 0 ? k + 1 : (window.scrollY > t[k] + 24 ? k : k - 1);
+    if (destino >= t.length) { destino = 0; }
+    if (destino < 0) { destino = 0; }
+    viajarA(t[destino]);
+  });
+  var alCambiar = function () { acomodarPortada(); marcar(); };
+  if (celular.addEventListener) { celular.addEventListener("change", alCambiar); } else if (celular.addListener) { celular.addListener(alCambiar); }
+
+  /* Con el teclado abierto (escribir en las demos) la barra de abajo se esconde */
+  document.addEventListener("focusin", function (e) { if (e.target.matches("input, textarea")) { dock.classList.add("dock--oculta"); } });
+  document.addEventListener("focusout", function () { dock.classList.remove("dock--oculta"); });
+  /* La altura del pie se mide para que "Escríbeme" y el pie quepan juntos en la última pantalla */
+  var pie = document.querySelector(".pie");
+  var medirPie = function () {
+    if (pie) { document.documentElement.style.setProperty("--pie", pie.offsetHeight + "px"); }
+    var barra = document.querySelector(".nav");
+    if (barra) { document.documentElement.style.setProperty("--nav-celu", barra.offsetHeight + "px"); }
+  };
+  medirPie(); window.addEventListener("resize", medirPie); window.addEventListener("load", medirPie);
 })();

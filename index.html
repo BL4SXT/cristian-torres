@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cristian Torres | Asesor en tecnología y negocios</title>
   <meta name="description" content="Asesor en tecnología y negocios en Barranquilla. Contaduría, negocios internacionales y diseño web con IA. Con demos que puedes probar.">
   <meta name="theme-color" content="#1a36b8">
@@ -41,7 +41,7 @@
   <main id="principal">
     <section class="perfil" id="inicio" aria-labelledby="titulo-perfil">
       <div class="envoltura perfil__rejilla">
-        <div class="perfil__figura">
+        <div class="perfil__figura" data-diap>
         <svg class="perfil__svg" viewBox="0 0 390 350" role="presentation" aria-hidden="true" focusable="false">
           <circle cx="130" cy="210" r="128" fill="#ffc82e"/>
           <ellipse cx="130" cy="342" rx="105" ry="7" fill="#12131f" opacity=".25"/>
@@ -71,7 +71,7 @@
           </g></g>
         </svg>
         </div>
-        <div class="perfil__texto">
+        <div class="perfil__texto" data-diap>
           <h1 id="titulo-perfil">¿Quién soy?</h1>
           <p class="perfil__lead">Asesor en tecnología y negocios. Con hambre de aprender muchas ramas del conocimiento, he asumido muchos roles.</p>
           <ul class="perfil__trio">
@@ -95,7 +95,7 @@
 
 
 
-    <section class="caso" id="caso" aria-labelledby="titulo-caso" data-caso>
+    <section class="caso" id="caso" data-diap aria-labelledby="titulo-caso" data-caso>
       <span class="cforma cforma--azul" aria-hidden="true"></span>
       <span class="cforma cforma--menta" aria-hidden="true"></span>
       <span class="cforma cforma--rombo" aria-hidden="true"></span>
@@ -124,7 +124,7 @@
 
     <section class="flujo flujo--logros" id="proceso" aria-labelledby="titulo-flujo">
       <div class="envoltura flujo__rejilla">
-        <div class="flujo__izq">
+        <div class="flujo__izq" data-diap>
         <h2 id="titulo-flujo">Lo que logramos</h2>
         <p class="flujo__lead">Menos papel, menos manos y menos errores.</p>
         <ul class="flujo__pasos">
@@ -138,7 +138,7 @@
           <div class="logro logro--2"><strong>De muchos a dos</strong><span>Una tarea que ocupaba a varias personas hoy la hacen dos.</span></div>
         </div>
         </div>
-        <div class="flujo__der">
+        <div class="flujo__der" data-diap>
         <div class="hero__demo">
           <div class="factura" role="group" aria-labelledby="titulo-factura">
             <div class="factura__encabezado">
@@ -189,7 +189,7 @@
     <section class="anuncios" id="anuncios" aria-labelledby="titulo-anuncios">
       <span class="onda onda--1" aria-hidden="true"></span><span class="onda onda--2" aria-hidden="true"></span>
       <div class="envoltura">
-        <div class="anuncios__cabecera">
+        <div class="anuncios__cabecera" data-diap>
           <div class="anuncios__texto">
             <h2 id="titulo-anuncios">Campañas en Meta que traen clientes</h2>
             <p class="anuncios__lead">En 2026 fui parte del equipo que pasó de pancartas y visitas puerta a puerta a campañas medidas.</p>
@@ -206,7 +206,7 @@
           </div>
         </div>
 
-        <ul class="hecho" aria-label="Lo que desarrollamos en el piloto">
+        <ul class="hecho" data-diap aria-label="Lo que desarrollamos en el piloto">
           <li class="hecho__item hecho__item--1"><strong>Pixel de Meta</strong><span>Mide lo que pasa tras el clic.</span></li>
           <li class="hecho__item hecho__item--2"><strong>Landing page</strong><span>En WordPress, para captar leads.</span></li>
           <li class="hecho__item hecho__item--3"><strong>Registro de leads</strong><span>Cada lead con su anuncio.</span></li>
@@ -218,7 +218,7 @@
     <section class="tecnico" id="tecnico" aria-labelledby="titulo-tecnico">
       <span class="dato dato--1" aria-hidden="true"></span><span class="dato dato--2" aria-hidden="true"></span><span class="dato dato--3" aria-hidden="true"></span><span class="dato dato--4" aria-hidden="true"></span>
       <div class="envoltura tecnico__rejilla">
-        <div class="tecnico__izq">
+        <div class="tecnico__izq" data-diap>
           <h2 id="titulo-tecnico">Lo que resolví por dentro</h2>
           <ul class="tecnico__tarjetas">
             <li class="tarjeta tarjeta--1"><strong>Datos por anuncio</strong><span>Acumulo los leads para ver qué campaña y qué anuncio rinde más, y mejorarlo.</span></li>
@@ -226,6 +226,7 @@
             <li class="tarjeta tarjeta--3"><strong>Meta conectado a Claude</strong><span>Sube campañas y llena datos solo. Lo sigo entrenando para ese rol.</span></li>
           </ul>
         </div>
+        <div class="diap" data-diap>
         <div class="tablero">
           <p class="tablero__titulo">Un formulario que perdía el anuncio</p>
           <p class="tablero__texto">No guardaba <code>utm_content</code>. Moví el código a <code>utm_campaign</code>. Pruébalo:</p>
@@ -253,12 +254,13 @@
           </table>
           <p class="tablero__nota">Demo con dirección de ejemplo.</p>
         </div>
+        </div>
       </div>
     </section>
 
     <section class="herramientas" id="herramientas" aria-labelledby="titulo-herramientas">
       <div class="envoltura herramientas__rejilla">
-        <div class="herramientas__arte">
+        <div class="herramientas__arte" data-diap>
           <h2 id="titulo-herramientas">Lo que uso</h2>
           <div class="escritorio">
     <svg class="escritorio__svg" viewBox="0 0 460 360" role="presentation" aria-hidden="true" focusable="false">
@@ -299,6 +301,7 @@
     </svg>
           </div>
         </div>
+        <div class="diap" data-diap>
         <dl class="lista">
           <div><dt>Formación</dt><dd>Contador Público, Universidad del Norte. Énfasis en Contabilidad Internacional y Tributación.</dd></div>
           <div><dt>Con IA</dt><dd>Diseño páginas con IA, como esta. Uso Claude y reviso el HTML y el JavaScript.</dd></div>
@@ -308,11 +311,12 @@
           <div><dt>Aprendiendo</dt><dd>Python y Power BI. Machine learning, con formación empírica.</dd></div>
           <div><dt>Idiomas</dt><dd>Español nativo, inglés B2 y francés A2.</dd></div>
         </dl>
+        </div>
       </div>
     </section>
 
 
-    <section class="cierre" id="contacto" aria-labelledby="titulo-contacto">
+    <section class="cierre" id="contacto" data-diap aria-labelledby="titulo-contacto">
       <span class="forma forma--sol" aria-hidden="true"></span>
       <span class="forma forma--cuarto2" aria-hidden="true"></span>
       <span class="forma forma--rombo" aria-hidden="true"></span>
