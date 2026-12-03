@@ -964,3 +964,5 @@ html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, h
 /* Etiqueta "Interactiva": en celulares muy bajos se oculta la frase para que la diapositiva siga cabiendo */
 @media (max-width: 59.99rem) and (max-height: 620px) { .factura__ayuda { display: none; } }
 @media (max-width: 59.99rem) and (max-height: 620px) { .factura__vivo { padding: 0 8px; line-height: 1.25; font-size: 0.6875rem; } .factura__grupo { gap: 8px; } }
+
+@media (max-width: 59.99rem) { .porque__equipo { display: none; } }
