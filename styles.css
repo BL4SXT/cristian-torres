@@ -605,3 +605,18 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
   .tecnico .dato--4 { animation: flota 4.8s ease-in-out -3s infinite alternate; }
   .tecnico::after { animation: gira 24s linear infinite; }
 }
+/* Campañas: fondo con ondas suaves y puntos, sin competir con el texto */
+.anuncios { position: relative; overflow: hidden; isolation: isolate; }
+.anuncios > .envoltura { position: relative; z-index: 1; }
+.anuncios::before { content: ""; position: absolute; z-index: 0; pointer-events: none; left: -90px; bottom: -90px; width: 300px; height: 300px; border-radius: 50%; border: 26px solid rgba(255,255,255,.10); }
+.anuncios::after { content: ""; position: absolute; z-index: 0; pointer-events: none; right: -40px; top: 8%; width: 260px; height: 260px; background-image: radial-gradient(circle, rgba(255,255,255,.28) 2.5px, transparent 3px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(circle at 60% 40%, #000 25%, transparent 72%); mask-image: radial-gradient(circle at 60% 40%, #000 25%, transparent 72%); }
+.anuncios .onda { position: absolute; z-index: 0; pointer-events: none; }
+.anuncios .onda--1 { width: 18px; height: 18px; border-radius: 50%; background: var(--sol); left: 46%; top: 9%; opacity: .9; }
+.anuncios .onda--2 { width: 12px; height: 12px; border-radius: 50%; background: var(--menta); right: 9%; bottom: 12%; }
+@media (prefers-reduced-motion: no-preference) {
+  .anuncios .onda--1 { animation: flota 4s ease-in-out infinite alternate; }
+  .anuncios .onda--2 { animation: flota 4.6s ease-in-out -2s infinite alternate; }
+}
+/* Zonas táctiles cómodas en celular */
+.nav__marca { display: inline-block; padding-block: 14px; }
+.cierre__correo a { display: inline-block; padding-block: 8px; }
