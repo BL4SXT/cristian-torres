@@ -265,7 +265,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 /* Saludo: los brazos saludan unas cuantas veces cuando llegas al cierre */
 @media (prefers-reduced-motion: no-preference) {
   .cierre--hola .cuerpo { animation: llega 650ms var(--e-entrada) var(--d) both; }
-  .cierre--hola .brazo { animation: saluda 520ms ease-in-out calc(var(--d, 0ms) + 500ms) 8 alternate; }
+  .cierre--hola .brazo { animation: saluda 520ms ease-in-out calc(var(--d, 0ms) + 500ms) infinite alternate; }
   .cierre--hola .burbuja { animation: llega 500ms var(--e-entrada) 700ms both; transform-box: fill-box; transform-origin: 50% 100%; }
 }
 .brazo { transform-origin: 0 0; }
@@ -274,8 +274,8 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 
 /* La persona escribe y los iconos flotan suave */
 @media (prefers-reduced-motion: no-preference) {
-  .herramientas--vivo .linea { animation: escribe 1.6s ease-in-out var(--d) 3 alternate both; }
-  .herramientas--vivo .mano { animation: teclea 380ms ease-in-out 0s 10 alternate; }
+  .herramientas--vivo .linea { animation: escribe 1.6s ease-in-out var(--d) infinite alternate both; }
+  .herramientas--vivo .mano { animation: teclea 380ms ease-in-out 0s infinite alternate; }
   .herramientas--vivo .icono { animation: flota 3.4s ease-in-out var(--d) infinite alternate; }
 }
 @keyframes escribe { from { transform: scaleX(.25); } to { transform: scaleX(1); } }
@@ -544,7 +544,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 .perfil__mejora { margin-top: clamp(18px, 2vw, 26px); padding-left: 16px; border-left: 6px solid var(--sol); max-width: 60ch; font-size: 0.98rem; line-height: 1.45; }
 @media (max-width: 60rem) { .perfil__rejilla { grid-template-columns: minmax(0, 1fr); } .perfil__trio { grid-template-columns: minmax(0, 1fr); } .perfil__svg { max-width: 320px; } }
 @media (prefers-reduced-motion: no-preference) {
-  .perfil--hola .brazo { animation: saluda 520ms ease-in-out 400ms 8 alternate; }
+  .perfil--hola .brazo { animation: saluda 520ms ease-in-out 400ms infinite alternate; }
 }
 
 /* Menú oscuro, como la cinta: enmarca el azul de la primera pantalla */
@@ -620,3 +620,12 @@ h2 { font-size: clamp(1.8rem, 3.4vw + 0.4rem, 3.4rem); max-width: 14ch; }
 /* Zonas táctiles cómodas en celular */
 .nav__marca { display: inline-block; padding-block: 14px; }
 .cierre__correo a { display: inline-block; padding-block: 8px; }
+
+/* Las animaciones solo se detienen si la pestaña del navegador está oculta */
+html.pausa *, html.pausa *::before, html.pausa *::after { animation-play-state: paused !important; }
+/* Lo que uso: título y persona centrados frente a la tabla */
+@media (min-width: 60rem) {
+  .herramientas__rejilla { align-items: center; }
+  .herramientas__arte { justify-items: center; }
+  .herramientas__arte .escritorio { width: 100%; margin-inline: auto; }
+}

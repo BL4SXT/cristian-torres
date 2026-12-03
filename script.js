@@ -228,6 +228,11 @@
     herr.insertBefore(lluvia, herr.firstChild);
   }
 
+  /* 4b4. Pausar las animaciones solo cuando la pestaña del navegador no está visible */
+  document.addEventListener("visibilitychange", function () {
+    document.documentElement.classList.toggle("pausa", document.hidden);
+  });
+
   /* 4c. El saludo del cierre se activa al llegar */
   if ("IntersectionObserver" in window) {
     var fl = document.querySelector(".flujo"); if (fl && !sinMovimiento.matches) { fl.classList.add("flujo--anim"); }
