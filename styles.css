@@ -907,7 +907,7 @@ html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, h
 
 /* ===== Por qué contratarme: avatar sonriendo con el pulgar arriba ===== */
 .perfil__trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.porque { position: relative; background: #111a66; color: var(--blanco); overflow: hidden; isolation: isolate; padding-block: clamp(40px, 6vw, 88px); border-top: var(--borde) solid var(--tinta); }
+.porque { position: relative; background: radial-gradient(ellipse 60% 70% at 28% 50%, #1d2d9a 0%, #111a66 70%); color: var(--blanco); overflow: hidden; isolation: isolate; padding-block: clamp(40px, 6vw, 88px); border-top: var(--borde) solid var(--tinta); }
 .porque__rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .porque__figura { display: grid; justify-items: center; }
 .porque__svg { width: min(100%, 480px); height: auto; overflow: visible; }
@@ -966,3 +966,24 @@ html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, h
 @media (max-width: 59.99rem) and (max-height: 620px) { .factura__vivo { padding: 0 8px; line-height: 1.25; font-size: 0.6875rem; } .factura__grupo { gap: 8px; } }
 
 @media (max-width: 59.99rem) { .porque__equipo { display: none; } }
+
+/* Decoración de "Por qué contratarme": formas tenues detrás del contenido */
+.pq { position: absolute; z-index: 0; pointer-events: none; }
+.porque__rejilla { position: relative; z-index: 1; }
+.pq--arco { width: clamp(200px, 24vw, 360px); aspect-ratio: 1; border-radius: 50%; background: var(--coral); opacity: .9; right: -10%; top: -26%; }
+.pq--cuarto { width: clamp(140px, 15vw, 230px); aspect-ratio: 1; background: var(--menta); border-radius: 0 100% 0 0; left: 0; bottom: 0; }
+.pq--rombo { width: 56px; height: 56px; background: var(--sol); transform: rotate(45deg); left: 47%; bottom: 7%; }
+.pq--p1 { width: 18px; height: 18px; border-radius: 50%; background: var(--sol); left: 7%; top: 14%; }
+.pq--p2 { width: 14px; height: 14px; border-radius: 50%; background: var(--blanco); left: 44%; top: 12%; }
+.pq--p3 { width: 22px; height: 22px; border-radius: 50%; background: var(--coral); right: 5%; bottom: 12%; }
+@media (prefers-reduced-motion: no-preference) {
+  .porque--vivo .pq--p1, .porque--vivo .pq--p3 { animation: flota 3s ease-in-out infinite alternate; }
+  .porque--vivo .pq--p2 { animation: flota 3.8s ease-in-out .5s infinite alternate; }
+}
+@media (max-width: 59.99rem) {
+  .pq--arco { width: 150px; right: -50px; top: -60px; opacity: .85; }
+  .pq--cuarto { width: 90px; }
+  .pq--rombo, .pq--p2, .pq--p3 { display: none; }
+  .pq--p1 { left: 5%; top: 6%; }
+  .pq--p3 { bottom: calc(var(--dock) + 14px); right: 6%; }
+}
