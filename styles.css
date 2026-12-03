@@ -672,3 +672,22 @@ html.pausa *, html.pausa *::before, html.pausa *::after, html.pausa-usuario *, h
 .perfil__trio { margin-top: 12px; }
 .perfil__habilidades { gap: 6px; margin-top: 9px; }
 .perfil__habilidades li { padding: 4px 10px; font-size: 0.82rem; }
+/* Barra superior en computador: más completa, con lema, ubicación y franja de colores */
+.nav__izq { display: grid; gap: 4px; }
+.nav__lema, .nav__lugar { display: none; }
+.nav__der { display: flex; align-items: center; gap: 20px; }
+.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--sol) 0 25%, var(--coral) 25% 50%, var(--menta) 50% 75%, var(--azul) 75% 100%); }
+@media (min-width: 60rem) {
+  .nav__marca { padding-block: 0; display: inline-flex; align-items: center; gap: 12px; font-size: 1.15rem; }
+  .nav__marca::before { content: ""; width: 14px; height: 14px; background: var(--sol); transform: rotate(45deg); flex: none; }
+  .nav__lema { display: block; padding-left: 26px; font-size: 0.8125rem; font-weight: 600; color: rgba(255,255,255,.78); white-space: nowrap; }
+  .nav__enlaces { gap: 8px; font-size: 1.0625rem; }
+  .nav__enlaces a { padding: 10px 18px; border-radius: 999px; background-image: none; transition: background-color 180ms var(--e-ui); }
+  .nav__enlaces a:hover { background-color: rgba(255,255,255,.14); }
+  .nav__lugar { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,.85); white-space: nowrap; }
+  .nav__lugar::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--menta); flex: none; }
+}
+@media (min-width: 60rem) and (max-width: 75rem) { .nav__lugar { display: none; } }
+/* Menos habilidades, más aire */
+.perfil__habilidades { gap: 8px; margin-top: 14px; }
+.perfil__habilidades li { padding: 5px 12px; font-size: 0.86rem; }
