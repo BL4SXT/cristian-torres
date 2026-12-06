@@ -149,7 +149,7 @@
 
   /* 4b. Una sección por giro de rueda (solo escritorio, sin "reducir movimiento") */
   var paginas = window.matchMedia("(min-width: 60rem) and (min-height: 46rem)");
-  var secciones = Array.prototype.slice.call(document.querySelectorAll(".perfil, .caso, .flujo, .anuncios, .tecnico, .herramientas, .porque, .cierre"));
+  var secciones = Array.prototype.slice.call(document.querySelectorAll(".perfil, .caso, .flujo, .anuncios, .tecnico, .herramientas, .porque, .logros, .cierre"));
   var bloqueado = false;
   var superiorDe = function (el) { return Math.round(el.getBoundingClientRect().top + window.scrollY); };
   var irA = function (y) {
