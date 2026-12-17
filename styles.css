@@ -58,6 +58,9 @@ html[data-lang="es"] .lang__thumb{transform:translateX(100%)}
 /* hero: papel de libro contable con margen rojo */
 header.hero{background:var(--cobalt);color:#fff;position:relative;overflow:hidden;padding:116px 0 84px;
   background-image:repeating-linear-gradient(to bottom,transparent 0 47px,rgba(255,255,255,.075) 47px 48px)}
+@media (min-width:900px) and (min-height:560px){
+  header.hero{min-height:min(calc(100svh - var(--proofh,132px)),1400px);display:flex;flex-direction:column;justify-content:center}
+}
 header.hero:before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gut) - 22px);width:2px;background:var(--flag);opacity:.85;transform-origin:0 0;animation:margen 1s var(--ease) both}
 @keyframes margen{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}

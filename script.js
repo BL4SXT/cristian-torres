@@ -193,6 +193,11 @@
   if (inicial !== "es" && inicial !== "en") inicial = "en";
   estado = nuevoPedido();
   fijarIdioma(inicial, false);
+  (function () {
+    var pr = document.querySelector(".proof");
+    function medir() { if (pr) document.documentElement.style.setProperty("--proofh", pr.offsetHeight + "px"); }
+    medir(); window.addEventListener("resize", medir);
+  })();
   alScroll();
   if (location.hash === "#final") { ficha++; estado.lvl = 5; estado.shown = 3; pintarMaquina(); } else { setTimeout(correr, 700); }
 })();
