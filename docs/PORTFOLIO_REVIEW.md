@@ -1,0 +1,21 @@
+# Portfolio release candidate — review notes
+
+## Scope and decisions
+- Replaced the original homepage layout with an editorial systems-oriented design using the repository's existing fonts and a constrained ink/blue/green palette. Reordered content around selected work and live evidence, rather than seven career branches.
+- Preserved two actual projects, three browser tools, their direct routes, both CV files, and bilingual navigation. Added a rule-based demo invoice with editable values and an explicit invalid-input mode. No real integration is asserted for the demo.
+- Credits billing coordination and interface work to Cristian, implementation to the technical team. The 80% reduction in the CV is not featured on the new page because the supporting measurement has not been verified. The original CV PDFs remain unchanged, including their reported figures and dates. Confirm CV accuracy before publishing.
+- Shared visual stylesheet for the tools; language preference persists between pages. Tables have scrollable containers, visible percentage values and named inputs; privacy notes identify contact-link transfer risks. Tool examples are fictional. No messages are sent by the site itself.
+
+## Validation performed
+- Node test command: `node --test tests/*.test.cjs`, 18/18 passed.
+- Inline script syntax checked; local HTML links and IDs checked; both original PDFs and WOFF2 files verified by file format.
+- Real browser: desktop homepage in EN and ES; invalid invoice → blocked, reset → validate, 595,000 COP total; tools catalogue, all three embedded sample datasets, language persistence; UTM generation replaced existing source, preserved ref parameter, macros and #form fragment.
+- Responsive reflow: iframe-based narrow desktop-browser viewports (nominal 320, 390 and 768 px, measured client widths 305, 375, 753 due scrollbar); no page-level horizontal overflow in these homepage views. Not equivalent to physical mobile device testing.
+- After inspection: shortened Spanish headline; revised chart bars to include text percentages; softened reminder language and clarified gross vs unique leads. Final compact nav link and other polish are covered by static/script tests.
+- File chooser test using a synthetic ads CSV was interrupted by the browser transport closing. Download worked; interactive re-upload/export not confirmed. Script-level tests exercised these parsing paths. No claim of full browser E2E coverage.
+
+## Remaining release risks and limitations
+- No independent multi-user recruiter test, physical mobile or cross-browser verification, complete WCAG 2.2 AA conformance audit, axe scan, or field/lab Core Web Vitals measurements. Do not claim certification or performance scores.
+- Original CV includes claims and current employment dates that the owner should verify before publication. Cases and diagrams are based on portfolio/CV, not independently verified company data.
+- Tools are local static demos, not production automation backends. CSV locale, date-only formats and supported status terms are intentional constraints. Real data must be reviewed before use.
+- Verify final public Pages routes and CV links immediately after an approved merge. For rollback, revert the release merge; do not force-push or delete branch history.
