@@ -19,3 +19,12 @@
 - Original CV includes claims and current employment dates that the owner should verify before publication. Cases and diagrams are based on portfolio/CV, not independently verified company data.
 - Tools are local static demos, not production automation backends. CSV locale, date-only formats and supported status terms are intentional constraints. Real data must be reviewed before use.
 - Verify final public Pages routes and CV links immediately after an approved merge. For rollback, revert the release merge; do not force-push or delete branch history.
+
+## Editorial revision
+Revised EN/ES headings and descriptions for precision, natural phrasing and consistent terminology. Eliminated repeated “interactive” in the invoice demo, shortened generic pitches, and aligned catalogue names with tool names. No result claims were added.
+
+## PDF, CV and portfolio concept revision
+- Added bilingual HTML CV with explicit downloads of the existing PDFs and print support. Original PDFs are unchanged; their present-tense employment and reported percentage require owner review.
+- Added a local PDF.js 5.6.205 legacy-build text extraction tool. Text-only digital PDFs, 15 MB/50-page/1-million-character limits. Sample is fictional; no OCR or PDF-table-to-CSV automation, encrypted documents unsupported. The sample, original ES CV and original EN CV passed actual extraction through PDF.js in Node using Canvas DOM polyfills. Invalid and oversized cases rejected. Browser file selection and download were not independently verified in this revision; local Chromium executable is absent.
+- Added Motora, a fictional service-intake concept developed with AI assistance, with bilingual local request generation; no booking, payment, or backend. Contrast token checks and input tests pass. See COLOR_AND_DESIGN.md for academic sources and measured contrast.
+- Updated local link validation for the new CV, reader and concept. 21/21 automated Node tests passed. Full browser testing, actual recruitment outcomes, OCR and production integrations are outside this release.
