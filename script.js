@@ -14,8 +14,8 @@
  const root=document.documentElement;
  let lang='en',validated=false;
  const copy={
-  en:{title:'Cristian Torres — Web & process automation',ready:'Ready to validate.',ok:'Draft validated. The demo rules passed; nothing was sent.',error:'Draft blocked. Use a whole quantity (1–1,000) and unit price (1–100,000,000 COP).',edited:'Values updated. Validate the draft to check the rules.'},
-  es:{title:'Cristian Torres — Web y automatización de procesos',ready:'Listo para validar.',ok:'Borrador validado. Pasó las reglas de ejemplo; no se envió nada.',error:'Borrador bloqueado. Usa una cantidad entera (1–1.000) y un precio unitario (1–100.000.000 COP).',edited:'Valores actualizados. Valida el borrador para comprobar las reglas.'}
+  en:{title:'Cristian Torres — Web & process automation',ready:'Ready to validate.',ok:'Draft validated. Amounts and calculations are correct.',error:'Draft blocked. Use a whole quantity (1–1,000) and unit price (1–100,000,000 COP).',edited:'Values updated. Validate the draft to check the rules.'},
+  es:{title:'Cristian Torres — Web y automatización de procesos',ready:'Listo para validar.',ok:'Borrador validado. Importes y cálculos correctos.',error:'Borrador bloqueado. Usa una cantidad entera (1–1.000) y un precio unitario (1–100.000.000 COP).',edited:'Valores actualizados. Valida el borrador para comprobar las reglas.'}
  };
  let status='ready';
  function render(){

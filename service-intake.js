@@ -1,7 +1,7 @@
 (function(){
  const labels={
- en:{car:'Passenger car',utility:'SUV or pickup',maintenance:'Preventive maintenance',diagnostic:'General diagnosis',inspection:'Pre-trip inspection',repair:'Mechanical repair',flex:'Flexible',morning:'Morning',afternoon:'Afternoon',title:'MOTORA — Service request (concept)',vehicle:'Vehicle',service:'Service',time:'Preferred time',notes:'Notes',none:'None',footer:'Draft only. No booking has been made.'},
- es:{car:'Automóvil',utility:'Camioneta',maintenance:'Mantenimiento preventivo',diagnostic:'Diagnóstico general',inspection:'Inspección antes de viaje',repair:'Reparación mecánica',flex:'Flexible',morning:'Mañana',afternoon:'Tarde',title:'MOTORA — Solicitud de servicio (concepto)',vehicle:'Vehículo',service:'Servicio',time:'Horario preferido',notes:'Observaciones',none:'Ninguna',footer:'Solo borrador. No se ha realizado ninguna reserva.'}
+ en:{car:'Passenger car',utility:'SUV or pickup',maintenance:'Preventive maintenance',diagnostic:'General diagnosis',inspection:'Pre-trip inspection',repair:'Mechanical repair',flex:'Flexible',morning:'Morning',afternoon:'Afternoon',title:'MOTORA — Service request',vehicle:'Vehicle',service:'Service',time:'Preferred time',notes:'Notes',none:'None',footer:'Request ready to share with the workshop.'},
+ es:{car:'Automóvil',utility:'Camioneta',maintenance:'Mantenimiento preventivo',diagnostic:'Diagnóstico general',inspection:'Inspección antes de viaje',repair:'Reparación mecánica',flex:'Flexible',morning:'Mañana',afternoon:'Tarde',title:'MOTORA — Solicitud de servicio',vehicle:'Vehículo',service:'Servicio',time:'Horario preferido',notes:'Observaciones',none:'Ninguna',footer:'Solicitud lista para compartir con el taller.'}
  };
  function createSummary(data,lang='en'){
   const l=labels[lang]||labels.en;
