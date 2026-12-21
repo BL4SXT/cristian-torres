@@ -3,60 +3,13 @@
 <title>Meta Ads Reader | Cristian Torres</title>
 <meta name="description" content="Turn an ads export into cost per lead, a verdict per ad and a summary ready to paste.">
 <meta property="og:title" content="Meta Ads Reader"><meta property="og:description" content="Turn an ads export into cost per lead, a verdict per ad and a summary ready to paste."><meta property="og:type" content="website">
-<style>
-:root{--navy:#0b2a5b;--blue:#2f6fe0;--bg:#f5f8fd;--line:#d6e0f2;--ink:#1b1f27;--mut:#4a5a78;--ok:#177245;--warn:#a65b00;--bad:#b3261e;--soft:#eaf1fd}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header.top{background:var(--navy);color:#fff;padding:16px 0}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header.top h1{margin:0;font-size:20px;letter-spacing:-.01em}
-header.top p{margin:2px 0 0;color:#bcd2f5;font-size:13.5px}
-header.top a{color:#bcd2f5;text-decoration:none;font-size:13px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-main{padding:18px 0 40px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);display:flex;align-items:center;gap:8px}
-.card h2:before{content:"";width:4px;height:13px;background:var(--blue);border-radius:2px}
-.note{background:var(--soft);border-left:4px solid var(--blue);padding:8px 12px;border-radius:4px;color:#33415c;font-size:13.5px;margin-bottom:14px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
-select,input[type=text],input[type=number],input[type=date],input[type=url],textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
-textarea{min-height:110px;resize:vertical}
-button,.btn{font:inherit;cursor:pointer;border:0;background:var(--blue);color:#fff;padding:8px 14px;border-radius:6px;font-weight:600}
-button.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
-button:hover{filter:brightness(.95)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
-.kpi b{display:block;font-size:21px;color:var(--navy);letter-spacing:-.01em}
-.kpi span{font-size:12.5px;color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:#f0f5fd}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.tw{overflow-x:auto}
-.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
-.chip.ok{background:#dff3e8;color:var(--ok)}.chip.warn{background:#fdecd2;color:var(--warn)}.chip.bad{background:#fbdcda;color:var(--bad)}.chip.mut{background:#e6ebf5;color:var(--mut)}
-.bar{height:7px;background:#e6ebf5;border-radius:4px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--blue)}
-.flag{padding:8px 12px;border-radius:6px;margin:6px 0;font-size:13.5px}
-.flag.bad{background:#fbdcda;color:#6e1712}.flag.warn{background:#fdecd2;color:#5c3300}.flag.ok{background:#dff3e8;color:#0e4a2c}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
-.tabs button{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.msg{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:#fcfdff}
-.msg pre{white-space:pre-wrap;font:inherit;margin:6px 0 8px}
-footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 16px 30px}
-footer a{color:var(--blue)}
-.lang button{background:transparent;border:1px solid #6d8fcb;color:#fff;padding:4px 10px;font-weight:500}
-.lang button.on{background:#fff;color:var(--navy)}
-[hidden]{display:none!important}
-</style></head><body>
+<link rel="stylesheet" href="tool-style.css?v=3"></head><body>
 <header class="top"><div class="wrap"><div><h1 data-i="title"></h1><p data-i="sub"></p></div>
-<div class="row"><a href="tools.html" data-i="back"></a><span class="lang"><button data-l="en" onclick="setLang('en')">EN</button> <button data-l="es" onclick="setLang('es')">ES</button></span></div></div></header>
+<div class="row"><a href="tools.html" data-i="back"></a><span class="lang" aria-label="Language / Idioma"><button data-l="en" onclick="setLang('en')">EN</button> <button data-l="es" onclick="setLang('es')">ES</button></span></div></div></header>
 <main><div class="wrap"><div class="note" data-i="privacy"></div>
 <section class="card"><h2 data-i="load"></h2>
 <div id="drop" class="row"><input type="file" aria-label="CSV / TSV" id="file" accept=".csv,.tsv,.txt"> <button class="sec" id="sample" data-i="sample"></button> <span style="color:var(--mut);font-size:13px" data-i="sample_note"></span></div>
-<p id="inputStatus" role="status" aria-live="polite" style="margin:8px 0;color:var(--mut)"></p>
+<p id="inputStatus" role="status" aria-live="polite" class="status-note"></p>
 <div id="mapbox" hidden style="margin-top:12px"><div style="font-size:13px;color:var(--mut);margin-bottom:6px" data-i="map"></div><div class="grid" id="mapper"></div></div></section>
 <section class="card" id="settings" hidden><h2 data-i="settings"></h2>
 <div class="grid">
@@ -67,23 +20,24 @@ footer a{color:var(--blue)}
 </div></section>
 <div id="out" hidden>
 <div class="kpis" id="kpis"></div>
-<section class="card"><h2 data-i="tbl"></h2><div class="tw"><table id="tbl"></table></div>
+<section class="card"><h2 id="adsTableLabel" data-i="tbl"></h2><div class="tw" tabindex="0" aria-labelledby="adsTableLabel"><table id="tbl"></table></div>
 <div class="row" style="margin-top:10px"><button class="sec" id="exp" data-i="export"></button></div></section>
-<section class="card"><h2 data-i="summary"></h2><textarea id="sum" readonly></textarea>
+<section class="card"><h2 id="summaryLabel" data-i="summary"></h2><textarea id="sum" aria-labelledby="summaryLabel" readonly></textarea>
 <div class="row" style="margin-top:8px"><button id="cp" data-i="copy"></button></div></section>
 </div>
 </div></main>
-<footer><span data-i="by"></span> <a href="https://bl4sxt.github.io/cristian-torres">Cristian Torres</a> · <a href="https://www.linkedin.com/in/cristiantorres15/">LinkedIn</a> · <a href="https://github.com/BL4SXT">GitHub</a></footer>
+<footer><span data-i="by"></span> <a href="index.html">Cristian Torres</a> · <a href="https://www.linkedin.com/in/cristiantorres15/">LinkedIn</a> · <a href="https://github.com/BL4SXT">GitHub</a></footer>
 <script src="tool-data.js"></script>
 <script>
-const I={"en": {"copied": "Copied", "privacy": "Everything runs in your browser. Your files are never uploaded or sent anywhere.", "sample": "Load sample data", "drop": "Drop a CSV here or choose a file", "map": "Match your columns", "by": "Built by", "back": "All tools", "export": "Export CSV", "copy": "Copy", "sample_note": "Sample data is fictional.", "load": "1. Load your ads export", "settings": "2. Rules", "cur": "Currency label", "target": "Target cost per lead", "target_ph": "Empty = account average", "minsp": "Minimum spend to judge an ad", "minsp_ph": "Empty = half the average spend per ad", "tbl": "Results by ad", "summary": "Summary to paste in a report", "f_ad": "Ad name", "f_spend": "Amount spent", "f_leads": "Leads / results", "f_impr": "Impressions (optional)", "f_clicks": "Link clicks (optional)", "k_spend": "Total spend", "k_leads": "Leads", "k_cpl": "Cost per lead", "k_ads": "Ads", "k_ctr": "CTR", "c_ad": "Ad", "c_spend": "Spend", "c_share": "Share", "c_leads": "Leads", "c_cpl": "CPL", "c_sug": "Suggestion", "s_scale": "Scale", "s_keep": "Keep", "s_pause": "Pause or fix", "s_learn": "Still learning", "sum_facts": "FACTS (from your export):", "sum_tot": "Spend {0}, {1} leads, cost per lead {2}, {3} ads.", "sum_best": "Lowest cost per lead: {0} at {1}.", "sum_worst": "Highest cost per lead: {0} at {1}.", "sum_sug": "SUGGESTIONS (rule based, target CPL {0}, minimum spend {1}):", "sum_note": "These are rule-based suggestions, not conclusions. Check delivery, audience size, lead quality and time in learning before changing anything.", "title": "Meta Ads Reader", "sub": "Turn an ads export into cost per lead, a verdict per ad and a summary ready to paste."}, "es": {"copied": "Copiado", "privacy": "Todo se ejecuta en tu navegador. Tus archivos nunca se suben ni se envían a ningún sitio.", "sample": "Cargar datos de ejemplo", "drop": "Suelta un CSV aquí o elige un archivo", "map": "Asocia tus columnas", "by": "Creado por", "back": "Todas las herramientas", "export": "Exportar CSV", "copy": "Copiar", "sample_note": "Los datos de ejemplo son ficticios.", "load": "1. Carga la exportación de tus anuncios", "settings": "2. Reglas", "cur": "Moneda", "target": "Costo por lead objetivo", "target_ph": "Vacío = promedio de la cuenta", "minsp": "Gasto mínimo para juzgar un anuncio", "minsp_ph": "Vacío = la mitad del gasto promedio por anuncio", "tbl": "Resultados por anuncio", "summary": "Resumen para pegar en un informe", "f_ad": "Nombre del anuncio", "f_spend": "Importe gastado", "f_leads": "Leads / resultados", "f_impr": "Impresiones (opcional)", "f_clicks": "Clics en el enlace (opcional)", "k_spend": "Gasto total", "k_leads": "Leads", "k_cpl": "Costo por lead", "k_ads": "Anuncios", "k_ctr": "CTR", "c_ad": "Anuncio", "c_spend": "Gasto", "c_share": "Peso", "c_leads": "Leads", "c_cpl": "CPL", "c_sug": "Sugerencia", "s_scale": "Escalar", "s_keep": "Mantener", "s_pause": "Pausar o corregir", "s_learn": "Aún aprendiendo", "sum_facts": "HECHOS (de tu exportación):", "sum_tot": "Gasto {0}, {1} leads, costo por lead {2}, {3} anuncios.", "sum_best": "Menor costo por lead: {0} con {1}.", "sum_worst": "Mayor costo por lead: {0} con {1}.", "sum_sug": "SUGERENCIAS (según reglas, CPL objetivo {0}, gasto mínimo {1}):", "sum_note": "Son sugerencias por reglas, no conclusiones. Revisa entrega, tamaño de audiencia, calidad de los leads y fase de aprendizaje antes de cambiar algo.", "title": "Lector de pauta Meta Ads", "sub": "Convierte una exportación de anuncios en costo por lead, una sugerencia por anuncio y un resumen listo para pegar."}};
+const I={"en":{"copied":"Copied","privacy":"Imported files are processed in your browser, not uploaded to a server.","sample":"Load sample data","drop":"Drop a CSV here or choose a file","map":"Match your columns","by":"Built by","back":"All tools","export":"Export CSV","copy":"Copy","sample_note":"Sample data is fictional.","load":"1. Load your ads export","settings":"2. Rules","cur":"Currency label","target":"Target cost per lead","target_ph":"Blank = average CPL","minsp":"Minimum spend to judge an ad","minsp_ph":"Blank = half avg. spend","tbl":"Results by ad","summary":"Summary to paste in a report","f_ad":"Ad name","f_spend":"Amount spent","f_leads":"Leads / results","f_impr":"Impressions (optional)","f_clicks":"Link clicks (optional)","k_spend":"Total spend","k_leads":"Leads","k_cpl":"Cost per lead","k_ads":"Ads","k_ctr":"CTR","c_ad":"Ad","c_spend":"Spend","c_share":"Share","c_leads":"Leads","c_cpl":"CPL","c_sug":"Suggestion","s_scale":"Scale","s_keep":"Keep","s_pause":"Pause or fix","s_learn":"Still learning","sum_facts":"FACTS (from your export):","sum_tot":"Spend {0}, {1} leads, cost per lead {2}, {3} ads.","sum_best":"Lowest cost per lead: {0} at {1}.","sum_worst":"Highest cost per lead: {0} at {1}.","sum_sug":"SUGGESTIONS (rule based, target CPL {0}, minimum spend {1}):","sum_note":"These are rule-based suggestions, not conclusions. Check delivery, audience size, lead quality and time in learning before changing anything.","title":"Meta Ads Reader","sub":"Turn an ads export into cost per lead, a verdict per ad and a summary ready to paste."},"es":{"copied":"Copiado","privacy":"Los archivos importados se procesan en tu navegador; no se suben a un servidor.","sample":"Cargar datos de ejemplo","drop":"Suelta un CSV aquí o elige un archivo","map":"Asocia tus columnas","by":"Creado por","back":"Todas las herramientas","export":"Exportar CSV","copy":"Copiar","sample_note":"Los datos de ejemplo son ficticios.","load":"1. Carga la exportación de tus anuncios","settings":"2. Reglas","cur":"Moneda","target":"Costo por lead objetivo","target_ph":"Vacío = CPL promedio","minsp":"Gasto mínimo para juzgar un anuncio","minsp_ph":"Vacío = ½ gasto promedio","tbl":"Resultados por anuncio","summary":"Resumen para pegar en un informe","f_ad":"Nombre del anuncio","f_spend":"Importe gastado","f_leads":"Leads / resultados","f_impr":"Impresiones (opcional)","f_clicks":"Clics en el enlace (opcional)","k_spend":"Gasto total","k_leads":"Leads","k_cpl":"Costo por lead","k_ads":"Anuncios","k_ctr":"CTR","c_ad":"Anuncio","c_spend":"Gasto","c_share":"Peso","c_leads":"Leads","c_cpl":"CPL","c_sug":"Sugerencia","s_scale":"Escalar","s_keep":"Mantener","s_pause":"Pausar o corregir","s_learn":"Aún aprendiendo","sum_facts":"HECHOS (de tu exportación):","sum_tot":"Gasto {0}, {1} leads, costo por lead {2}, {3} anuncios.","sum_best":"Menor costo por lead: {0} con {1}.","sum_worst":"Mayor costo por lead: {0} con {1}.","sum_sug":"SUGERENCIAS (según reglas, CPL objetivo {0}, gasto mínimo {1}):","sum_note":"Son sugerencias por reglas, no conclusiones. Revisa entrega, tamaño de audiencia, calidad de los leads y fase de aprendizaje antes de cambiar algo.","title":"Lector de pauta Meta Ads","sub":"Convierte una exportación de anuncios en costo por lead, una sugerencia por anuncio y un resumen listo para pegar."}};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let LANG=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';
+try{const saved=localStorage.getItem('ct-lang');if(saved==='en'||saved==='es')LANG=saved}catch{}
 function t(k,...a){let s=(I[LANG]&&I[LANG][k]!==undefined)?I[LANG][k]:(I.en[k]!==undefined?I.en[k]:k);a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function applyLang(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));document.documentElement.lang=LANG;if(window.rerender)rerender()}
-function setLang(l){LANG=l;applyLang()}
+function applyLang(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$$('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.setAttribute('aria-pressed',String(b.dataset.l===LANG))});document.documentElement.lang=LANG;if(window.rerender)rerender()}
+function setLang(l){LANG=l;try{localStorage.setItem('ct-lang',l)}catch{}applyLang()}
 const {parseCSV,parseNumber,parseDate,toCSV,normalizeContact,contactLink,buildUTM}=PortfolioData;
 const messages={
  en:{number_format:'Number format in imported file',csv_quote:'CSV contains an invalid or unclosed quoted field. Correct the file and try again.',csv_empty:'The file has no data records.',read_error:'Unable to read the file.',mapping:'Select distinct columns for all required fields.',valid:'Valid records: {0}. Excluded: {1}.',lines:'Excluded record starting lines: {0}.',more:'…',optional:'Incomplete optional metrics: CTR is unavailable for affected ads.',no_valid:'No valid records remain.',settings_invalid:'Enter a valid non-negative threshold or reference date.',contacts:'Missing or invalid contact records: {0}. Unique counts exclude them.',invalid_url:'Enter a complete http:// or https:// URL without credentials.',copy_failed:'Copy failed. Select and copy the text manually.',demo:'Demo data — contact links are disabled.',fmt:'Use the number format matching the file; currency symbols and invalid numbers are rejected.'},
@@ -171,8 +125,8 @@ function calc(){
  $('#kpis').innerHTML=[[t('k_spend'),m(S)],[t('k_leads'),nf(L)],[t('k_cpl'),L?m(avg):'—'],[t('k_ads'),nf(ads.length)]].concat(Im>0&&ads.every(o=>o.metricsComplete)?[[t('k_ctr'),nf(Cl/Im*100,2)+'%']]:[]).map(k=>'<div class="kpi"><b>'+esc(k[1])+'</b><span>'+esc(k[0])+'</span></div>').join('');
  const chip={scale:'ok',keep:'mut',pause:'bad',learn:'warn'};
  const hasC=map.clicks>=0&&map.impr>=0;
- $('#tbl').innerHTML='<tr><th>'+t('c_ad')+'</th><th class="n">'+t('c_spend')+'</th><th>'+t('c_share')+'</th><th class="n">'+t('c_leads')+'</th><th class="n">'+t('c_cpl')+'</th>'+(hasC?'<th class="n">CTR</th>':'')+'<th>'+t('c_sug')+'</th></tr>'+
-  ads.map(o=>'<tr><td>'+esc(o.name)+'</td><td class="n">'+nf(o.spend)+'</td><td><div class="bar"><i style="width:'+(S?o.spend/S*100:0)+'%"></i></div></td><td class="n">'+nf(o.leads)+'</td><td class="n">'+(o.cpl==null?'—':nf(o.cpl))+'</td>'+(hasC?'<td class="n">'+(o.ctr==null?'—':nf(o.ctr*100,2)+'%')+'</td>':'')+'<td><span class="chip '+chip[o.st]+'">'+t('s_'+o.st)+'</span></td></tr>').join('');
+ $('#tbl').innerHTML='<tr><th scope="col">'+t('c_ad')+'</th><th scope="col" class="n">'+t('c_spend')+'</th><th scope="col">'+t('c_share')+'</th><th scope="col" class="n">'+t('c_leads')+'</th><th scope="col" class="n">'+t('c_cpl')+'</th>'+(hasC?'<th scope="col" class="n">CTR</th>':'')+'<th scope="col">'+t('c_sug')+'</th></tr>'+
+  ads.map(o=>'<tr><td>'+esc(o.name)+'</td><td class="n">'+nf(o.spend)+'</td><td><div class="bar" aria-hidden="true"><i style="width:'+(S?o.spend/S*100:0)+'%"></i></div><span class="bar-value">'+nf(S?o.spend/S*100:0,1)+'%</span></td><td class="n">'+nf(o.leads)+'</td><td class="n">'+(o.cpl==null?'—':nf(o.cpl))+'</td>'+(hasC?'<td class="n">'+(o.ctr==null?'—':nf(o.ctr*100,2)+'%')+'</td>':'')+'<td><span class="chip '+chip[o.st]+'">'+t('s_'+o.st)+'</span></td></tr>').join('');
  const names=st=>ads.filter(o=>o.st==st).map(o=>o.name).join('; ')||'—';
  const withL=ads.filter(o=>o.cpl!=null&&o.spend>=minsp);const best=withL.slice().sort((a,b)=>a.cpl-b.cpl)[0],worst=withL.slice().sort((a,b)=>b.cpl-a.cpl)[0];
  let s=t('sum_facts')+'\n- '+t('sum_tot',m(S),nf(L),L?m(avg):'—',ads.length);
