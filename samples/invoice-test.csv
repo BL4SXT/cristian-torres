@@ -1,0 +1,5 @@
+Client,Invoice,Due date,Amount,Status,Phone
+Example client A,TEST-001,01/10/2026,100000,Pending,
+Example client B,TEST-002,31/02/2026,200000,Pending,
+Example client C,TEST-003,01/11/2026,N/A,Pending,
+Example client D,TEST-004,15/12/2026,50000,Paid,
