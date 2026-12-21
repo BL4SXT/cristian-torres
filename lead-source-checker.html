@@ -56,7 +56,8 @@ footer a{color:var(--blue)}
 <main><div class="wrap"><div class="note" data-i="privacy"></div>
 <div class="tabs"><button id="tb1" class="on" data-i="tab1"></button><button id="tb2" data-i="tab2"></button></div>
 <div id="p1"><section class="card"><h2 data-i="load"></h2>
-<div id="drop" class="row"><input type="file" id="file" accept=".csv,.tsv,.txt"> <button class="sec" id="sample" data-i="sample"></button> <span style="color:var(--mut);font-size:13px" data-i="sample_note"></span></div>
+<div id="drop" class="row"><input type="file" aria-label="CSV / TSV" id="file" accept=".csv,.tsv,.txt"> <button class="sec" id="sample" data-i="sample"></button> <span style="color:var(--mut);font-size:13px" data-i="sample_note"></span></div>
+<p id="inputStatus" role="status" aria-live="polite" style="margin:8px 0;color:var(--mut)"></p>
 <div id="mapbox" hidden style="margin-top:12px"><div style="font-size:13px;color:var(--mut);margin-bottom:6px" data-i="map"></div><div class="grid" id="mapper"></div></div></section>
 <div id="out" hidden>
 <div class="kpis" id="kpis"></div>
@@ -75,13 +76,14 @@ footer a{color:var(--blue)}
 <label class="f"><span>utm_content</span><input type="text" id="u_content"></label>
 <label class="f"><span>utm_term</span><input type="text" id="u_term"></label>
 </div></section>
-<section class="card"><h2 data-i="u_out"></h2><textarea id="u_url" readonly></textarea>
+<section class="card"><h2 data-i="u_out"></h2><p id="urlStatus" role="status" aria-live="polite"></p><textarea id="u_url" aria-label="URL" readonly></textarea>
 <div class="row" style="margin-top:8px"><button id="cpurl" data-i="copy"></button></div>
 <div style="margin-top:14px;color:var(--mut);font-size:13px" data-i="u_meta"></div>
 <textarea id="u_params" readonly style="min-height:60px;margin-top:6px"></textarea>
 <div class="row" style="margin-top:8px"><button class="sec" id="cppar" data-i="copy"></button></div></section></div>
 </div></main>
 <footer><span data-i="by"></span> <a href="https://bl4sxt.github.io/cristian-torres">Cristian Torres</a> · <a href="https://www.linkedin.com/in/cristiantorres15/">LinkedIn</a> · <a href="https://github.com/BL4SXT">GitHub</a></footer>
+<script src="tool-data.js"></script>
 <script>
 const I={"en": {"copied": "Copied", "privacy": "Everything runs in your browser. Your files are never uploaded or sent anywhere.", "sample": "Load sample data", "drop": "Drop a CSV here or choose a file", "map": "Match your columns", "by": "Built by", "back": "All tools", "export": "Export CSV", "copy": "Copy", "sample_note": "Sample data is fictional.", "tab1": "Lead source checker", "tab2": "UTM link builder", "load": "1. Load your leads export", "diag": "Diagnosis", "compl": "UTM completeness", "bycamp": "Leads by campaign", "bycont": "Leads by ad (utm_content)", "f_contact": "Phone or email", "f_date": "Date (optional)", "f_source": "utm_source", "f_medium": "utm_medium", "f_campaign": "utm_campaign", "f_content": "utm_content", "f_term": "utm_term (optional)", "k_n": "Leads", "k_uniq": "Unique contacts", "k_dup": "Duplicates", "k_noutm": "Leads with no UTM at all", "c_field": "Field", "c_filled": "Filled", "c_val": "Value", "empty": "(empty)", "variants": "{0}", "fl_nofields": "No UTM columns matched. Map them above, or check that your form saves them as hidden fields.", "fl_low": "{0} is empty in {1}% of leads. Check that the form has a hidden field for {2} and that the ad URL carries it. Until then you cannot attribute these leads to an ad.", "fl_mid": "Some leads miss these fields: {0}. Usually people who open the form from a link without parameters.", "fl_dup": "Repeated contacts: {0}. Count them once when you report cost per lead.", "fl_noutm": "Leads with no UTM at all: {0} (direct, organic or lost on redirect).", "fl_var": "{0} has values that differ only by upper or lower case or spaces (cases: {1}). They split your report in two. Use lowercase and underscores.", "fl_ok": "UTM data looks complete and consistent.", "ub": "Build a tracked link", "metafill": "Fill for Meta Ads (dynamic names)", "u_base": "Landing URL", "u_out": "Final link", "u_meta": "URL parameters only (paste in the Meta Ads URL parameters field):", "title": "Lead Source Checker and UTM Builder", "sub": "Find out which leads you can attribute to an ad, catch missing UTM fields and build clean tracked links."}, "es": {"copied": "Copiado", "privacy": "Todo se ejecuta en tu navegador. Tus archivos nunca se suben ni se envían a ningún sitio.", "sample": "Cargar datos de ejemplo", "drop": "Suelta un CSV aquí o elige un archivo", "map": "Asocia tus columnas", "by": "Creado por", "back": "Todas las herramientas", "export": "Exportar CSV", "copy": "Copiar", "sample_note": "Los datos de ejemplo son ficticios.", "tab1": "Verificador de fuente de leads", "tab2": "Generador de enlaces UTM", "load": "1. Carga la exportación de tus leads", "diag": "Diagnóstico", "compl": "Completitud de UTM", "bycamp": "Leads por campaña", "bycont": "Leads por anuncio (utm_content)", "f_contact": "Teléfono o correo", "f_date": "Fecha (opcional)", "f_source": "utm_source", "f_medium": "utm_medium", "f_campaign": "utm_campaign", "f_content": "utm_content", "f_term": "utm_term (opcional)", "k_n": "Leads", "k_uniq": "Contactos únicos", "k_dup": "Duplicados", "k_noutm": "Leads sin ningún UTM", "c_field": "Campo", "c_filled": "Con valor", "c_val": "Valor", "empty": "(vacío)", "variants": "{0}", "fl_nofields": "No se reconoció ninguna columna UTM. Asócialas arriba o revisa que tu formulario las guarde como campos ocultos.", "fl_low": "{0} está vacío en el {1}% de los leads. Revisa que el formulario tenga un campo oculto para {2} y que la URL del anuncio lo lleve. Mientras tanto no puedes atribuir esos leads a un anuncio.", "fl_mid": "Algunos leads no traen estos campos: {0}. Suele ser gente que abre el formulario desde un enlace sin parámetros.", "fl_dup": "Contactos repetidos: {0}. Cuéntalos una sola vez al reportar el costo por lead.", "fl_noutm": "Leads sin ningún UTM: {0} (directos, orgánicos o perdidos en una redirección).", "fl_var": "{0} tiene valores que solo cambian por mayúsculas, minúsculas o espacios (casos: {1}). Parten tu reporte en dos. Usa minúsculas y guion bajo.", "fl_ok": "Los datos UTM se ven completos y consistentes.", "ub": "Crea un enlace con seguimiento", "metafill": "Rellenar para Meta Ads (nombres dinámicos)", "u_base": "URL de la landing", "u_out": "Enlace final", "u_meta": "Solo los parámetros (pégalos en el campo Parámetros de URL de Meta Ads):", "title": "Verificador de leads y generador UTM", "sub": "Descubre qué leads puedes atribuir a un anuncio, detecta campos UTM faltantes y crea enlaces con seguimiento limpios."}};
 
@@ -91,19 +93,20 @@ function t(k,...a){let s=(I[LANG]&&I[LANG][k]!==undefined)?I[LANG][k]:(I.en[k]!=
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function applyLang(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));document.documentElement.lang=LANG;if(window.rerender)rerender()}
 function setLang(l){LANG=l;applyLang()}
-function parseCSV(text){text=text.replace(/^﻿/,'');const first=text.split(/\r?\n/)[0]||'';const d=[',',';','\t'].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
- const rows=[];let row=[],cur='',q=false;
- for(let i=0;i<text.length;i++){const c=text[i];
-  if(q){if(c=='"'){if(text[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
-  else{if(c=='"')q=true;else if(c==d){row.push(cur);cur=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(cur);cur='';rows.push(row);row=[]}else cur+=c}}
- if(cur!==''||row.length){row.push(cur);rows.push(row)}
- return rows.filter(r=>r.some(x=>String(x).trim()!==''))}
-function num(v){if(v==null)return 0;let s=String(v).replace(/[^\d.,\-]/g,'');if(!s)return 0;
- const lc=s.lastIndexOf(','),ld=s.lastIndexOf('.');
- if(lc>-1&&ld>-1){if(lc>ld)s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}
- else if(lc>-1){if(s.split(',').length>2)s=s.replace(/,/g,'');else{const a=s.length-lc-1;s=(a==3&&s.length>4)?s.replace(',',''):s.replace(',','.')}}
- else if(ld>-1){if(s.split('.').length>2)s=s.replace(/\./g,'');else{const a=s.length-ld-1;if(a==3&&s.length>4)s=s.replace('.','')}}
- const n=parseFloat(s);return isNaN(n)?0:n}
+const {parseCSV,parseNumber,parseDate,toCSV,normalizeContact,contactLink,buildUTM}=PortfolioData;
+const messages={
+ en:{number_format:'Number format in imported file',csv_quote:'CSV contains an invalid or unclosed quoted field. Correct the file and try again.',csv_empty:'The file has no data records.',read_error:'Unable to read the file.',mapping:'Select distinct columns for all required fields.',valid:'Valid records: {0}. Excluded: {1}.',lines:'Excluded record starting lines: {0}.',more:'…',optional:'Incomplete optional metrics: CTR is unavailable for affected ads.',no_valid:'No valid records remain.',settings_invalid:'Enter a valid non-negative threshold or reference date.',contacts:'Missing or invalid contact records: {0}. Unique counts exclude them.',invalid_url:'Enter a complete http:// or https:// URL without credentials.',copy_failed:'Copy failed. Select and copy the text manually.',demo:'Demo data — contact links are disabled.',fmt:'Use the number format matching the file; currency symbols and invalid numbers are rejected.'},
+ es:{number_format:'Formato numérico del archivo',csv_quote:'El CSV contiene comillas inválidas o sin cerrar. Corrige el archivo e inténtalo de nuevo.',csv_empty:'El archivo no tiene registros de datos.',read_error:'No se pudo leer el archivo.',mapping:'Selecciona columnas distintas para todos los campos obligatorios.',valid:'Registros válidos: {0}. Excluidos: {1}.',lines:'Líneas de inicio de registros excluidos: {0}.',more:'…',optional:'Métricas opcionales incompletas: CTR no disponible para anuncios afectados.',no_valid:'No quedan registros válidos.',settings_invalid:'Introduce un umbral no negativo o una fecha de referencia válida.',contacts:'Registros sin contacto válido: {0}. No se incluyen en el recuento de únicos.',invalid_url:'Introduce una URL http:// o https:// completa y sin credenciales.',copy_failed:'No se pudo copiar. Selecciona y copia el texto manualmente.',demo:'Datos de ejemplo: enlaces de contacto desactivados.',fmt:'Elige el formato numérico del archivo; no se aceptan símbolos de moneda ni números inválidos.'}
+};
+Object.assign(I.en,messages.en);Object.assign(I.es,messages.es);
+let csvLines=[],shapeErrors=[],importError='';
+function status(key,...args){$('#inputStatus').textContent=t(key,...args)}
+function report(count,excluded=[],extra=''){
+ const bad=[...new Set([...shapeErrors,...excluded])].sort((a,b)=>a-b);
+ $('#inputStatus').textContent=t('valid',count,bad.length)+(bad.length?' '+t('lines',bad.slice(0,20).join(', ')+(bad.length>20?' …':'')):'')+(extra?' '+extra:'');
+}
+function mapped(){const values=F.map(f=>map[f.k]).filter(v=>v>=0);return F.every(f=>!f.req||map[f.k]>=0)&&new Set(values).size===values.length}
+function num(v){return parseNumber(v,$('#numberFormat')?.value||'en')}
 function nf(n,d=0){return new Intl.NumberFormat(LANG=='es'?'es-CO':'en-US',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}
 function mapper(el,head,F,map,cb){el.innerHTML='';F.forEach(f=>{const lab=document.createElement('label');lab.className='f';
   lab.innerHTML='<span>'+esc(t('f_'+f.k))+(f.req?' *':'')+'</span><select><option value="-1">—</option>'+head.map((h,i)=>'<option value="'+i+'">'+esc(h)+'</option>').join('')+'</select>';
@@ -111,11 +114,10 @@ function mapper(el,head,F,map,cb){el.innerHTML='';F.forEach(f=>{const lab=docume
   if(map[f.k]===undefined)map[f.k]=head.findIndex(h=>f.rx.test(h));
   s.value=map[f.k];s.onchange=()=>{map[f.k]=+s.value;cb()}})}
 function download(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-function toCSV(rows){return rows.map(r=>r.map(c=>{c=String(c==null?'':c);return /[",\n;]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n')}
 function copyText(txt,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent=t('copied');setTimeout(()=>btn.textContent=o,1200)}};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,()=>fb());else fb();
- function fb(){const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}}
-function readFile(file,cb){const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsText(file)}
+ function fb(){const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();if(ok)done();else alert(t('copy_failed'))}}
+function readFile(file,cb){const r=new FileReader();r.onload=()=>cb(String(r.result));r.onerror=()=>load('',false,'read_error');r.readAsText(file)}
 function wireLoad(onText){const f=$('#file');f.onchange=()=>{if(f.files[0])readFile(f.files[0],onText)};
  const d=$('#drop');['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.style.background='#eaf1fd'}));
  ['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.style.background=''}));
@@ -142,15 +144,25 @@ const SAMPLE=`created,phone,utm_source,utm_medium,utm_campaign,utm_content,utm_t
 2026-12-04,3034445566,,,,,
 2026-12-05,3045556677,facebook,paid_social,promo_dec,,
 2026-12-05,3056667788,facebook,paid_social,promo_dec,video_testimonial_a,`;
-function load(text){const r=parseCSV(text);if(r.length<2)return;head=r[0].map(x=>x.trim());rows=r.slice(1);map={};$('#mapbox').hidden=false;draw()}
+function load(text,demo=false,error=''){
+ head=[];rows=[];map={};csvLines=[];shapeErrors=[];importError='';$('#out').hidden=true;$('#mapbox').hidden=true;
+ try{
+  if(error)throw Error(error);
+  const result=parseCSV(text);head=result.header;rows=result.rows;csvLines=result.lines;shapeErrors=result.invalid;
+  $('#mapbox').hidden=false;draw();
+ }catch(e){importError=['csv_quote','csv_empty','read_error'].includes(e.message)?e.message:'csv_quote';status(importError)}
+}
 function draw(){mapper($('#mapper'),head,F,map,calc);calc()}
-function normC(v){v=String(v||'').trim();if(/@/.test(v))return v.toLowerCase();return v.replace(/\D/g,'').slice(-10)}
-function group(col){const g={};rows.forEach(r=>{const raw=String(r[col]||'').trim();const k=raw.toLowerCase();(g[k]=g[k]||{k,n:0,forms:new Set()});g[k].n++;if(raw)g[k].forms.add(raw)});return Object.values(g).sort((a,b)=>b.n-a.n)}
-function table(el,col,N){const g=group(col);el.innerHTML='<tr><th>'+t('c_val')+'</th><th class="n">Leads</th><th>%</th></tr>'+g.map(o=>'<tr><td>'+(o.k?esc([...o.forms][0]):'<i>'+t('empty')+'</i>')+(o.forms.size>1?' <span class="chip warn">'+t('variants',[...o.forms].join(' / '))+'</span>':'')+'</td><td class="n">'+o.n+'</td><td><div class="bar"><i style="width:'+(o.n/N*100)+'%"></i></div></td></tr>').join('');return g}
+const normC=normalizeContact;
+function group(col){const g=Object.create(null);rows.forEach(r=>{const raw=String(r[col]||'').trim();const k=raw.toLowerCase();(g[k]=g[k]||{k,n:0,forms:new Set()});g[k].n++;if(raw)g[k].forms.add(raw)});return Object.values(g).sort((a,b)=>b.n-a.n)}
+function table(el,col,N){const g=group(col);el.innerHTML='<tr><th>'+t('c_val')+'</th><th class="n">Leads</th><th>%</th></tr>'+g.map(o=>'<tr><td>'+(o.k?esc([...o.forms][0]):'<i>'+t('empty')+'</i>')+(o.forms.size>1?' <span class="chip warn">'+esc(t('variants',[...o.forms].join(' / ')))+'</span>':'')+'</td><td class="n">'+o.n+'</td><td><div class="bar"><i style="width:'+(o.n/N*100)+'%"></i></div></td></tr>').join('');return g}
 function calc(){
- if(map.contact<0){$('#out').hidden=true;return}
+ $('#out').hidden=true;
+ if(!mapped()){status('mapping');return}
  const N=rows.length;
- const seen={};let dup=0;rows.forEach(r=>{const k=normC(r[map.contact]);if(!k)return;if(seen[k])dup++;seen[k]=1});
+ if(!N){report(0,[],t('no_valid'));return}
+ const seen=Object.create(null);let dup=0,invalid=0;rows.forEach(r=>{const k=normC(r[map.contact]);if(!k){invalid++;return}if(seen[k])dup++;seen[k]=1});
+ report(N,[],invalid?t('contacts',invalid):'');
  const flags=[];const fields=['source','medium','campaign','content','term'].filter(k=>map[k]>=0);
  const comp=fields.map(k=>{const filled=rows.filter(r=>String(r[map[k]]||'').trim()).length;return{k,filled,pct:filled/N*100}});
  const noAny=fields.length?rows.filter(r=>!fields.some(k=>String(r[map[k]]||'').trim())).length:N;
@@ -167,21 +179,22 @@ function calc(){
  if(map.campaign>=0)table($('#bycamp'),map.campaign,N);else $('#bycamp').innerHTML='';
  if(map.content>=0)table($('#bycont'),map.content,N);else $('#bycont').innerHTML='';
  $('#out').hidden=false}
-function rerender(){if(head.length)draw();ub()}
+function rerender(){if(head.length)draw();else if(importError)status(importError);ub()}
 function tab(n){$('#p1').hidden=n!=1;$('#p2').hidden=n!=2;$('#tb1').classList.toggle('on',n==1);$('#tb2').classList.toggle('on',n==2)}
 $('#tb1').onclick=()=>tab(1);$('#tb2').onclick=()=>tab(2);
 $('#sample').onclick=()=>load(SAMPLE);wireLoad(load);
-function enc(v){return encodeURIComponent(v.trim()).replace(/%7B%7B/g,'{{').replace(/%7D%7D/g,'}}').replace(/%2E/g,'.')}
-function ub(){const P=['source','medium','campaign','content','term'].map(k=>[k,$('#u_'+k).value]).filter(x=>x[1].trim());
- const qs=P.map(x=>'utm_'+x[0]+'='+enc(x[1])).join('&');let b=$('#u_base').value.trim();
- $('#u_params').value=qs;
- if(!b){$('#u_url').value='';return}
- $('#u_url').value=b+(b.includes('?')?'&':'?')+qs}
+function ub(){
+ const entries=['source','medium','campaign','content','term'].map(k=>[k,$('#u_'+k).value]);
+ const result=buildUTM($('#u_base').value,entries);
+ $('#u_params').value=result.params;$('#u_url').value=result.url;
+ $('#cpurl').disabled=!result.url;$('#cppar').disabled=!result.params;
+ $('#urlStatus').textContent=result.invalid?t('invalid_url'):'';
+}
 ['base','source','medium','campaign','content','term'].forEach(k=>$('#u_'+k).addEventListener('input',ub));
 $('#meta').onclick=()=>{$('#u_source').value='facebook';$('#u_medium').value='paid_social';$('#u_campaign').value='{{campaign.name}}';$('#u_content').value='{{ad.name}}';ub()};
 $('#cpurl').onclick=e=>copyText($('#u_url').value,e.target);$('#cppar').onclick=e=>copyText($('#u_params').value,e.target);
 if(location.hash=='#sample')load(SAMPLE);
 if(location.hash=='#utm'){tab(2);$('#u_base').value='https://example.com/landing';$('#meta').click()}
 
-applyLang();
+applyLang();ub();
 </script></body></html>
