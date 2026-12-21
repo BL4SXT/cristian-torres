@@ -11,7 +11,7 @@ function page(file,hash='#sample',language='en'){
  function el(){
   const children=new Map();
   return {value:'',hidden:false,disabled:false,validity:{badInput:false},innerHTML:'',textContent:'',style:{},dataset:{},classList:{toggle(){}},
-   appendChild(){},addEventListener(){},querySelector(s){if(!children.has(s))children.set(s,el());return children.get(s)},click(){this.onclick?.({target:this})}};
+   setAttribute(k,v){this[k]=v},appendChild(){},addEventListener(){},querySelector(s){if(!children.has(s))children.set(s,el());return children.get(s)},click(){this.onclick?.({target:this})}};
  }
  for(const m of html.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g)){
   const e=el();e.hidden=/\bhidden\b/.test(m[0]);e.value=m[0].match(/\bvalue="([^"]*)"/)?.[1]||'';els.set('#'+m[1],e);
