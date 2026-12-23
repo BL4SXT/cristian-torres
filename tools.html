@@ -1,104 +1,11 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Automation Toolkit | Cristian Torres</title>
-<meta name="description" content="Three free browser tools for paid media and billing follow-up. No install, no upload.">
-<meta property="og:title" content="Automation Toolkit | Cristian Torres"><meta property="og:description" content="Three free browser tools for paid media and billing follow-up. No install, no upload.">
-<style>
-:root{--navy:#0b2a5b;--blue:#2f6fe0;--bg:#f5f8fd;--line:#d6e0f2;--ink:#1b1f27;--mut:#4a5a78;--ok:#177245;--warn:#a65b00;--bad:#b3261e;--soft:#eaf1fd}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header.top{background:var(--navy);color:#fff;padding:16px 0}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header.top h1{margin:0;font-size:20px;letter-spacing:-.01em}
-header.top p{margin:2px 0 0;color:#bcd2f5;font-size:13.5px}
-header.top a{color:#bcd2f5;text-decoration:none;font-size:13px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-main{padding:18px 0 40px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);display:flex;align-items:center;gap:8px}
-.card h2:before{content:"";width:4px;height:13px;background:var(--blue);border-radius:2px}
-.note{background:var(--soft);border-left:4px solid var(--blue);padding:8px 12px;border-radius:4px;color:#33415c;font-size:13.5px;margin-bottom:14px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
-select,input[type=text],input[type=number],input[type=date],input[type=url],textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
-textarea{min-height:110px;resize:vertical}
-button,.btn{font:inherit;cursor:pointer;border:0;background:var(--blue);color:#fff;padding:8px 14px;border-radius:6px;font-weight:600}
-button.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
-button:hover{filter:brightness(.95)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
-.kpi b{display:block;font-size:21px;color:var(--navy);letter-spacing:-.01em}
-.kpi span{font-size:12.5px;color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:#f0f5fd}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.tw{overflow-x:auto}
-.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
-.chip.ok{background:#dff3e8;color:var(--ok)}.chip.warn{background:#fdecd2;color:var(--warn)}.chip.bad{background:#fbdcda;color:var(--bad)}.chip.mut{background:#e6ebf5;color:var(--mut)}
-.bar{height:7px;background:#e6ebf5;border-radius:4px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--blue)}
-.flag{padding:8px 12px;border-radius:6px;margin:6px 0;font-size:13.5px}
-.flag.bad{background:#fbdcda;color:#6e1712}.flag.warn{background:#fdecd2;color:#5c3300}.flag.ok{background:#dff3e8;color:#0e4a2c}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
-.tabs button{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.msg{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:#fcfdff}
-.msg pre{white-space:pre-wrap;font:inherit;margin:6px 0 8px}
-footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 16px 30px}
-footer a{color:var(--blue)}
-.lang button{background:transparent;border:1px solid #6d8fcb;color:#fff;padding:4px 10px;font-weight:500}
-.lang button.on{background:#fff;color:var(--navy)}
-[hidden]{display:none!important}
-
-.tool{display:flex;flex-direction:column;gap:8px}.tool h3{margin:0;color:var(--navy);font-size:18px}.tool p{margin:0;color:var(--mut)}.tool .btn{align-self:flex-start;text-decoration:none}
-</style></head><body>
-<header class="top"><div class="wrap"><div><h1 data-i="title"></h1><p data-i="sub"></p></div><span class="lang"><button data-l="en" onclick="setLang('en')">EN</button> <button data-l="es" onclick="setLang('es')">ES</button></span></div></header>
-<main><div class="wrap"><div class="note" data-i="privacy"></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-<section class="card tool"><h3 data-i="t1"></h3><p data-i="d1"></p><a class="btn" href="ads-reader.html#sample" data-i="open"></a></section>
-<section class="card tool"><h3 data-i="t2"></h3><p data-i="d2"></p><a class="btn" href="invoice-collections.html#sample" data-i="open"></a></section>
-<section class="card tool"><h3 data-i="t3"></h3><p data-i="d3"></p><a class="btn" href="lead-source-checker.html#sample" data-i="open"></a></section>
-</div></div></main>
-<footer><span data-i="by"></span> <a href="https://bl4sxt.github.io/cristian-torres">Cristian Torres</a> · <a href="https://www.linkedin.com/in/cristiantorres15/">LinkedIn</a> · <a href="https://github.com/BL4SXT">GitHub</a></footer>
+<!doctype html><html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation tools · Cristian Torres</title><meta name="description" content="Browser tools for Meta Ads analysis, invoice collections and lead attribution."><link rel="stylesheet" href="tool-style.css?v=3"></head><body>
+<header class="top"><div class="wrap"><div><h1><span class="i-en">Automation tools</span><span class="i-es" lang="es">Herramientas de automatización</span></h1><p><span class="i-en">Practical tools for campaigns, receivables, data quality and document processing.</span><span class="i-es" lang="es">Analiza campañas, revisa la cartera, comprueba la atribución y procesa documentos.</span></p></div><div class="catalog-nav"><a href="index.html"><span class="i-en">Portfolio</span><span class="i-es" lang="es">Portafolio</span></a><span class="lang" aria-label="Language / Idioma"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></span></div></div></header>
+<main><div class="wrap"><p class="note"><span class="i-en">CSV and PDF files are processed locally. Use the included sample files or import your own data.</span><span class="i-es" lang="es">Los archivos CSV y PDF se procesan localmente. Utiliza los archivos de muestra o importa tus propios datos.</span></p>
+<div class="catalog-grid"><article class="card tool"><h2><span class="i-en">Meta Ads Reader</span><span class="i-es" lang="es">Lector de Meta Ads</span></h2><p><span class="i-en">Review ad performance, cost per lead and adjustable decision thresholds. Export or copy a report summary.</span><span class="i-es" lang="es">Revisa rendimiento, costo por lead y umbrales de decisión ajustables. Exporta o copia un resumen.</span></p><a class="btn" href="ads-reader.html#sample"><span class="i-en">Open tool</span><span class="i-es" lang="es">Abrir herramienta</span></a><a class="sample-link" href="samples/ads-test.csv" download><span class="i-en">Download CSV template</span><span class="i-es" lang="es">Descargar plantilla CSV</span></a></article>
+<article class="card tool"><h2><span class="i-en">Invoice Collections Desk</span><span class="i-es" lang="es">Gestión de cartera</span></h2><p><span class="i-en">Generate an aging report, prioritize overdue clients and draft reminders for human review.</span><span class="i-es" lang="es">Genera un informe de cartera por vencimiento, prioriza facturas y prepara recordatorios de pago para revisión.</span></p><a class="btn" href="invoice-collections.html#sample"><span class="i-en">Open tool</span><span class="i-es" lang="es">Abrir herramienta</span></a><a class="sample-link" href="samples/invoice-test.csv" download><span class="i-en">Download CSV template</span><span class="i-es" lang="es">Descargar plantilla CSV</span></a></article>
+<article class="card tool"><h2><span class="i-en">Lead Source Checker</span><span class="i-es" lang="es">Verificador de leads</span></h2><p><span class="i-en">Find missing UTM values, contact duplicates and tracking inconsistencies. Includes a UTM builder.</span><span class="i-es" lang="es">Detecta UTM faltantes, contactos duplicados e inconsistencias de seguimiento. Incluye generador UTM.</span></p><a class="btn" href="lead-source-checker.html#sample"><span class="i-en">Open tool</span><span class="i-es" lang="es">Abrir herramienta</span></a><a class="sample-link" href="samples/leads-test.csv" download><span class="i-en">Download CSV template</span><span class="i-es" lang="es">Descargar plantilla CSV</span></a></article><article class="card tool"><h2><span class="i-en">PDF text reader</span><span class="i-es" lang="es">Lector de PDF</span></h2><p><span class="i-en">Extract selectable text and export it locally. Digital PDFs only; no OCR or automatic table import.</span><span class="i-es" lang="es">Extrae texto seleccionable y expórtalo de forma local. PDF digitales; sin OCR ni importación automática de tablas.</span></p><a class="btn" href="pdf-reader.html"><span class="i-en">Open PDF reader</span><span class="i-es" lang="es">Abrir lector de PDF</span></a></article></div></div></main>
+<footer><a href="index.html">Cristian Torres</a> · <a href="https://www.linkedin.com/in/cristiantorres15/">LinkedIn</a> · <a href="https://github.com/BL4SXT">GitHub</a></footer>
 <script>
-const I={"en": {"title": "Automation Toolkit", "sub": "Three small tools I built from real paid media and billing work. Free, no install.", "privacy": "Everything runs in your browser. Your files are never uploaded or sent anywhere.", "by": "Built by", "open": "Open with sample data", "t1": "Meta Ads Reader", "d1": "Upload an ads export. Get cost per lead, a suggestion per ad and a summary for your report.", "t2": "Invoice Collections Desk", "d2": "Upload a list of invoices. Get aging by bucket and ready-to-send reminders for WhatsApp or email.", "t3": "Lead Source Checker and UTM Builder", "d3": "Check which leads carry clean UTM data and build tracked links for your ads."}, "es": {"title": "Kit de automatización", "sub": "Tres herramientas pequeñas que armé a partir de trabajo real de pauta y facturación. Gratis y sin instalar.", "privacy": "Todo se ejecuta en tu navegador. Tus archivos nunca se suben ni se envían a ningún sitio.", "by": "Creado por", "open": "Abrir con datos de ejemplo", "t1": "Lector de pauta Meta Ads", "d1": "Sube la exportación de tus anuncios. Obtén costo por lead, una sugerencia por anuncio y un resumen para tu informe.", "t2": "Cobranza de facturas", "d2": "Sube un listado de facturas. Obtén cartera por edades y recordatorios listos para WhatsApp o correo.", "t3": "Verificador de leads y generador UTM", "d3": "Revisa qué leads traen UTM limpio y crea enlaces con seguimiento para tus anuncios."}};
-
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let LANG=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';
-function t(k,...a){let s=(I[LANG]&&I[LANG][k]!==undefined)?I[LANG][k]:(I.en[k]!==undefined?I.en[k]:k);a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function applyLang(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));document.documentElement.lang=LANG;if(window.rerender)rerender()}
-function setLang(l){LANG=l;applyLang()}
-function parseCSV(text){text=text.replace(/^﻿/,'');const first=text.split(/\r?\n/)[0]||'';const d=[',',';','\t'].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
- const rows=[];let row=[],cur='',q=false;
- for(let i=0;i<text.length;i++){const c=text[i];
-  if(q){if(c=='"'){if(text[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
-  else{if(c=='"')q=true;else if(c==d){row.push(cur);cur=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(cur);cur='';rows.push(row);row=[]}else cur+=c}}
- if(cur!==''||row.length){row.push(cur);rows.push(row)}
- return rows.filter(r=>r.some(x=>String(x).trim()!==''))}
-function num(v){if(v==null)return 0;let s=String(v).replace(/[^\d.,\-]/g,'');if(!s)return 0;
- const lc=s.lastIndexOf(','),ld=s.lastIndexOf('.');
- if(lc>-1&&ld>-1){if(lc>ld)s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}
- else if(lc>-1){if(s.split(',').length>2)s=s.replace(/,/g,'');else{const a=s.length-lc-1;s=(a==3&&s.length>4)?s.replace(',',''):s.replace(',','.')}}
- else if(ld>-1){if(s.split('.').length>2)s=s.replace(/\./g,'');else{const a=s.length-ld-1;if(a==3&&s.length>4)s=s.replace('.','')}}
- const n=parseFloat(s);return isNaN(n)?0:n}
-function nf(n,d=0){return new Intl.NumberFormat(LANG=='es'?'es-CO':'en-US',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}
-function mapper(el,head,F,map,cb){el.innerHTML='';F.forEach(f=>{const lab=document.createElement('label');lab.className='f';
-  lab.innerHTML='<span>'+esc(t('f_'+f.k))+(f.req?' *':'')+'</span><select><option value="-1">—</option>'+head.map((h,i)=>'<option value="'+i+'">'+esc(h)+'</option>').join('')+'</select>';
-  el.appendChild(lab);const s=lab.querySelector('select');
-  if(map[f.k]===undefined)map[f.k]=head.findIndex(h=>f.rx.test(h));
-  s.value=map[f.k];s.onchange=()=>{map[f.k]=+s.value;cb()}})}
-function download(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-function toCSV(rows){return rows.map(r=>r.map(c=>{c=String(c==null?'':c);return /[",\n;]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n')}
-function copyText(txt,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent=t('copied');setTimeout(()=>btn.textContent=o,1200)}};
- if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,()=>fb());else fb();
- function fb(){const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}}
-function readFile(file,cb){const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsText(file)}
-function wireLoad(onText){const f=$('#file');f.onchange=()=>{if(f.files[0])readFile(f.files[0],onText)};
- const d=$('#drop');['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.style.background='#eaf1fd'}));
- ['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.style.background=''}));
- d.addEventListener('drop',ev=>{const fl=ev.dataTransfer.files[0];if(fl)readFile(fl,onText)})}
-
-applyLang();
+(function(){const buttons=[...document.querySelectorAll('button[data-lang]')];function setLang(l){document.documentElement.lang=l;document.documentElement.dataset.lang=l;document.title=l==='es'?'Herramientas de automatización · Cristian Torres':'Automation tools · Cristian Torres';buttons.forEach(b=>{b.classList.toggle('on',b.dataset.lang===l);b.setAttribute('aria-pressed',String(b.dataset.lang===l))});try{localStorage.setItem('ct-lang',l)}catch{}}let saved;try{saved=localStorage.getItem('ct-lang')}catch{}setLang(saved==='es'||saved==='en'?saved:(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en');buttons.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)))})();
 </script></body></html>

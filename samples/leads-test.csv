@@ -1,0 +1,5 @@
+phone,utm_campaign,utm_source
+demo1@example.com,Campaign,facebook
+demo1@example.com,campaign,Facebook
+demo2@example.com,Other,facebook
+invalid,Campaign,

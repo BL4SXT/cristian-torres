@@ -3,64 +3,19 @@
 <title>Invoice Collections Desk | Cristian Torres</title>
 <meta name="description" content="Aging report and ready-to-send payment reminders (WhatsApp or email) from a list of invoices.">
 <meta property="og:title" content="Invoice Collections Desk"><meta property="og:description" content="Aging report and ready-to-send payment reminders (WhatsApp or email) from a list of invoices."><meta property="og:type" content="website">
-<style>
-:root{--navy:#0b2a5b;--blue:#2f6fe0;--bg:#f5f8fd;--line:#d6e0f2;--ink:#1b1f27;--mut:#4a5a78;--ok:#177245;--warn:#a65b00;--bad:#b3261e;--soft:#eaf1fd}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header.top{background:var(--navy);color:#fff;padding:16px 0}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header.top h1{margin:0;font-size:20px;letter-spacing:-.01em}
-header.top p{margin:2px 0 0;color:#bcd2f5;font-size:13.5px}
-header.top a{color:#bcd2f5;text-decoration:none;font-size:13px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-main{padding:18px 0 40px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);display:flex;align-items:center;gap:8px}
-.card h2:before{content:"";width:4px;height:13px;background:var(--blue);border-radius:2px}
-.note{background:var(--soft);border-left:4px solid var(--blue);padding:8px 12px;border-radius:4px;color:#33415c;font-size:13.5px;margin-bottom:14px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
-select,input[type=text],input[type=number],input[type=date],input[type=url],textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
-textarea{min-height:110px;resize:vertical}
-button,.btn{font:inherit;cursor:pointer;border:0;background:var(--blue);color:#fff;padding:8px 14px;border-radius:6px;font-weight:600}
-button.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
-button:hover{filter:brightness(.95)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
-.kpi b{display:block;font-size:21px;color:var(--navy);letter-spacing:-.01em}
-.kpi span{font-size:12.5px;color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:#f0f5fd}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.tw{overflow-x:auto}
-.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
-.chip.ok{background:#dff3e8;color:var(--ok)}.chip.warn{background:#fdecd2;color:var(--warn)}.chip.bad{background:#fbdcda;color:var(--bad)}.chip.mut{background:#e6ebf5;color:var(--mut)}
-.bar{height:7px;background:#e6ebf5;border-radius:4px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--blue)}
-.flag{padding:8px 12px;border-radius:6px;margin:6px 0;font-size:13.5px}
-.flag.bad{background:#fbdcda;color:#6e1712}.flag.warn{background:#fdecd2;color:#5c3300}.flag.ok{background:#dff3e8;color:#0e4a2c}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
-.tabs button{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.msg{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:#fcfdff}
-.msg pre{white-space:pre-wrap;font:inherit;margin:6px 0 8px}
-footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 16px 30px}
-footer a{color:var(--blue)}
-.lang button{background:transparent;border:1px solid #6d8fcb;color:#fff;padding:4px 10px;font-weight:500}
-.lang button.on{background:#fff;color:var(--navy)}
-[hidden]{display:none!important}
-</style></head><body>
+<link rel="stylesheet" href="tool-style.css?v=3"></head><body>
 <header class="top"><div class="wrap"><div><h1 data-i="title"></h1><p data-i="sub"></p></div>
-<div class="row"><a href="tools.html" data-i="back"></a><span class="lang"><button data-l="en" onclick="setLang('en')">EN</button> <button data-l="es" onclick="setLang('es')">ES</button></span></div></div></header>
+<div class="row"><a href="tools.html" data-i="back"></a><span class="lang" aria-label="Language / Idioma"><button data-l="en" onclick="setLang('en')">EN</button> <button data-l="es" onclick="setLang('es')">ES</button></span></div></div></header>
 <main><div class="wrap"><div class="note" data-i="privacy"></div>
 <section class="card"><h2 data-i="load"></h2>
-<div id="drop" class="row"><input type="file" id="file" accept=".csv,.tsv,.txt"> <button class="sec" id="sample" data-i="sample"></button> <span style="color:var(--mut);font-size:13px" data-i="sample_note"></span></div>
+<div id="drop" class="row"><input type="file" aria-label="CSV / TSV" id="file" accept=".csv,.tsv,.txt"> <button class="sec" id="sample" data-i="sample"></button> <span style="color:var(--mut);font-size:13px" data-i="sample_note"></span></div>
+<p id="inputStatus" role="status" aria-live="polite" class="status-note"></p>
 <div id="mapbox" hidden style="margin-top:12px"><div style="font-size:13px;color:var(--mut);margin-bottom:6px" data-i="map"></div><div class="grid" id="mapper"></div></div></section>
 <section class="card" id="settings" hidden><h2 data-i="settings"></h2>
 <div class="grid">
 <label class="f"><span data-i="asof"></span><input type="date" id="asof"></label>
 <label class="f"><span data-i="dfmt"></span><select id="dfmt"><option value="dmy">DD/MM/YYYY</option><option value="mdy">MM/DD/YYYY</option></select></label>
+<label class="f"><span data-i="number_format"></span><select id="numberFormat"><option value="en">1,234.56</option><option value="es">1.234,56</option></select></label>
 <label class="f"><span data-i="cur"></span><input type="text" id="cur" value="COP"></label>
 <label class="f"><span data-i="sender"></span><input type="text" id="sender" data-ph="sender_ph"></label>
 <label class="f"><span data-i="cc"></span><input type="text" id="cc" value="57"></label>
@@ -68,35 +23,38 @@ footer a{color:var(--blue)}
 </div></section>
 <div id="out" hidden>
 <div class="kpis" id="kpis"></div>
-<section class="card"><h2 data-i="aging"></h2><div class="tw"><table id="aging"></table></div></section>
-<section class="card"><h2 data-i="clients"></h2><div class="tw"><table id="cl"></table></div>
+<section class="card"><h2 id="agingLabel" data-i="aging"></h2><div class="tw" tabindex="0" aria-labelledby="agingLabel"><table id="aging"></table></div></section>
+<section class="card"><h2 id="clientLabel" data-i="clients"></h2><div class="tw" tabindex="0" aria-labelledby="clientLabel"><table id="cl"></table></div>
 <div class="row" style="margin-top:10px"><button class="sec" id="exp" data-i="export"></button></div></section>
 <section class="card"><h2 data-i="msgs"></h2><div id="msgs"></div></section>
 </div>
 </div></main>
-<footer><span data-i="by"></span> <a href="https://bl4sxt.github.io/cristian-torres">Cristian Torres</a> · <a href="https://www.linkedin.com/in/cristiantorres15/">LinkedIn</a> · <a href="https://github.com/BL4SXT">GitHub</a></footer>
+<footer><span data-i="by"></span> <a href="index.html">Cristian Torres</a> · <a href="https://www.linkedin.com/in/cristiantorres15/">LinkedIn</a> · <a href="https://github.com/BL4SXT">GitHub</a></footer>
+<script src="tool-data.js"></script>
 <script>
-const I={"en": {"copied": "Copied", "privacy": "Everything runs in your browser. Your files are never uploaded or sent anywhere.", "sample": "Load sample data", "drop": "Drop a CSV here or choose a file", "map": "Match your columns", "by": "Built by", "back": "All tools", "export": "Export CSV", "copy": "Copy", "sample_note": "Sample data is fictional.", "load": "1. Load your invoices", "settings": "2. Settings", "asof": "Calculate as of", "dfmt": "Date format in file", "cur": "Currency label", "sender": "Your name (for the message)", "sender_ph": "Cristian Torres", "cc": "Default country code (WhatsApp)", "mlang": "Message language", "f_client": "Client", "f_inv": "Invoice number (optional)", "f_due": "Due date", "f_amount": "Outstanding amount", "f_status": "Status (optional, paid ones are skipped)", "f_contact": "Phone or email (optional)", "k_open": "Open balance", "k_over": "Overdue", "k_pct": "Overdue share", "k_inv": "Open invoices", "k_skip": "Rows skipped (bad date)", "aging": "Aging", "clients": "Clients to follow up", "msgs": "Ready-to-send reminders", "c_bucket": "Bucket", "c_n": "Invoices", "c_amt": "Amount", "c_share": "Share", "c_client": "Client", "c_days": "Max days overdue", "c_tone": "Message tone", "bk_current": "Not due yet", "bk_b30": "1 to 30 days", "bk_b60": "31 to 60 days", "bk_b90": "61 to 90 days", "bk_b90p": "Over 90 days", "tone0": "Friendly", "tone1": "Firm", "tone2": "Formal", "tone3": "Final notice", "none": "Nothing overdue as of this date.", "title": "Invoice Collections Desk", "sub": "Aging report and ready-to-send payment reminders (WhatsApp or email) from a list of invoices."}, "es": {"copied": "Copiado", "privacy": "Todo se ejecuta en tu navegador. Tus archivos nunca se suben ni se envían a ningún sitio.", "sample": "Cargar datos de ejemplo", "drop": "Suelta un CSV aquí o elige un archivo", "map": "Asocia tus columnas", "by": "Creado por", "back": "Todas las herramientas", "export": "Exportar CSV", "copy": "Copiar", "sample_note": "Los datos de ejemplo son ficticios.", "load": "1. Carga tus facturas", "settings": "2. Ajustes", "asof": "Calcular a la fecha", "dfmt": "Formato de fecha del archivo", "cur": "Moneda", "sender": "Tu nombre (para el mensaje)", "sender_ph": "Cristian Torres", "cc": "Indicativo de país (WhatsApp)", "mlang": "Idioma del mensaje", "f_client": "Cliente", "f_inv": "Número de factura (opcional)", "f_due": "Fecha de vencimiento", "f_amount": "Valor pendiente", "f_status": "Estado (opcional, las pagadas se omiten)", "f_contact": "Teléfono o correo (opcional)", "k_open": "Saldo abierto", "k_over": "Vencido", "k_pct": "% vencido", "k_inv": "Facturas abiertas", "k_skip": "Filas omitidas (fecha inválida)", "aging": "Antigüedad de cartera", "clients": "Clientes a gestionar", "msgs": "Recordatorios listos para enviar", "c_bucket": "Rango", "c_n": "Facturas", "c_amt": "Valor", "c_share": "Peso", "c_client": "Cliente", "c_days": "Máx. días de mora", "c_tone": "Tono del mensaje", "bk_current": "Sin vencer", "bk_b30": "1 a 30 días", "bk_b60": "31 a 60 días", "bk_b90": "61 a 90 días", "bk_b90p": "Más de 90 días", "tone0": "Amable", "tone1": "Firme", "tone2": "Formal", "tone3": "Último aviso", "none": "No hay nada vencido a esta fecha.", "title": "Cobranza de facturas", "sub": "Cartera por edades y recordatorios de pago listos para enviar (WhatsApp o correo) desde un listado de facturas."}};
+const I={"en":{"source_sample":"Sample data loaded","source_import":"Imported file loaded","sum_sample":"FINDINGS (sample dataset):","copied":"Copied","privacy":"CSV files are processed locally. Opening an email or WhatsApp draft passes the selected contact and message to that service; review before sending. Contact links are disabled when using sample records.","sample":"Load sample file","drop":"Drop a CSV here or choose a file","map":"Match your columns","by":"Built by","back":"All tools","export":"Export CSV","copy":"Copy","sample_note":"Sample dataset available.","load":"1. Load your invoices","settings":"2. Settings","asof":"Calculate as of","dfmt":"Date format in file","cur":"Currency label","sender":"Your name (for the message)","sender_ph":"Cristian Torres","cc":"Default country code (WhatsApp)","mlang":"Message language","f_client":"Client","f_inv":"Invoice number (optional)","f_due":"Due date","f_amount":"Outstanding amount","f_status":"Status (optional, paid ones are skipped)","f_contact":"Phone or email (optional)","k_open":"Open balance","k_over":"Overdue","k_pct":"Overdue share","k_inv":"Open invoices","k_skip":"Rows skipped (bad date)","aging":"Aging","clients":"Clients to follow up","msgs":"Draft payment reminders — review before sending","c_bucket":"Bucket","c_n":"Invoices","c_amt":"Amount","c_share":"Share","c_client":"Client","c_days":"Max days overdue","c_tone":"Message tone","bk_current":"Not due yet","bk_b30":"1 to 30 days","bk_b60":"31 to 60 days","bk_b90":"61 to 90 days","bk_b90p":"Over 90 days","tone0":"Friendly","tone1":"Firm","tone2":"Formal","tone3":"Urgent","none":"Nothing overdue as of this date.","title":"Invoice Collections Desk","sub":"Review invoices by overdue period and client balance, then prepare payment reminder drafts."},"es":{"source_sample":"Datos de muestra cargados","source_import":"Archivo importado","sum_sample":"HALLAZGOS (datos de muestra):","copied":"Copiado","privacy":"Los CSV se procesan localmente. Abrir un borrador en correo o WhatsApp comparte el contacto y el mensaje con ese servicio; revisa antes de enviar. Los enlaces de contacto se desactivan con registros de muestra.","sample":"Cargar archivo de muestra","drop":"Suelta un CSV aquí o elige un archivo","map":"Asocia tus columnas","by":"Creado por","back":"Todas las herramientas","export":"Exportar CSV","copy":"Copiar","sample_note":"Conjunto de datos de muestra disponible.","load":"1. Carga tus facturas","settings":"2. Ajustes","asof":"Calcular a la fecha","dfmt":"Formato de fecha del archivo","cur":"Moneda","sender":"Tu nombre (para el mensaje)","sender_ph":"Cristian Torres","cc":"Indicativo de país (WhatsApp)","mlang":"Idioma del mensaje","f_client":"Cliente","f_inv":"Número de factura (opcional)","f_due":"Fecha de vencimiento","f_amount":"Valor pendiente","f_status":"Estado (opcional, las pagadas se omiten)","f_contact":"Teléfono o correo (opcional)","k_open":"Saldo abierto","k_over":"Vencido","k_pct":"% vencido","k_inv":"Facturas abiertas","k_skip":"Filas omitidas (fecha inválida)","aging":"Antigüedad de cartera","clients":"Clientes a gestionar","msgs":"Borradores de recordatorios — revisar antes de enviar","c_bucket":"Rango","c_n":"Facturas","c_amt":"Valor","c_share":"Peso","c_client":"Cliente","c_days":"Máx. días de mora","c_tone":"Tono del mensaje","bk_current":"Sin vencer","bk_b30":"1 a 30 días","bk_b60":"31 a 60 días","bk_b90":"61 a 90 días","bk_b90p":"Más de 90 días","tone0":"Amable","tone1":"Firme","tone2":"Formal","tone3":"Urgente","none":"No hay nada vencido a esta fecha.","title":"Gestión de cartera","sub":"Organiza tus facturas por días de mora, consulta el saldo por cliente y prepara recordatorios de pago."}};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let LANG=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';
+try{const saved=localStorage.getItem('ct-lang');if(saved==='en'||saved==='es')LANG=saved}catch{}
 function t(k,...a){let s=(I[LANG]&&I[LANG][k]!==undefined)?I[LANG][k]:(I.en[k]!==undefined?I.en[k]:k);a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function applyLang(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));document.documentElement.lang=LANG;if(window.rerender)rerender()}
-function setLang(l){LANG=l;applyLang()}
-function parseCSV(text){text=text.replace(/^﻿/,'');const first=text.split(/\r?\n/)[0]||'';const d=[',',';','\t'].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
- const rows=[];let row=[],cur='',q=false;
- for(let i=0;i<text.length;i++){const c=text[i];
-  if(q){if(c=='"'){if(text[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
-  else{if(c=='"')q=true;else if(c==d){row.push(cur);cur=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(cur);cur='';rows.push(row);row=[]}else cur+=c}}
- if(cur!==''||row.length){row.push(cur);rows.push(row)}
- return rows.filter(r=>r.some(x=>String(x).trim()!==''))}
-function num(v){if(v==null)return 0;let s=String(v).replace(/[^\d.,\-]/g,'');if(!s)return 0;
- const lc=s.lastIndexOf(','),ld=s.lastIndexOf('.');
- if(lc>-1&&ld>-1){if(lc>ld)s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}
- else if(lc>-1){if(s.split(',').length>2)s=s.replace(/,/g,'');else{const a=s.length-lc-1;s=(a==3&&s.length>4)?s.replace(',',''):s.replace(',','.')}}
- else if(ld>-1){if(s.split('.').length>2)s=s.replace(/\./g,'');else{const a=s.length-ld-1;if(a==3&&s.length>4)s=s.replace('.','')}}
- const n=parseFloat(s);return isNaN(n)?0:n}
+function applyLang(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$$('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.setAttribute('aria-pressed',String(b.dataset.l===LANG))});document.documentElement.lang=LANG;if(window.rerender)rerender()}
+function setLang(l){LANG=l;try{localStorage.setItem('ct-lang',l)}catch{}applyLang()}
+const {parseCSV,parseNumber,parseDate,toCSV,normalizeContact,contactLink,buildUTM}=PortfolioData;
+const messages={
+ en:{number_format:'Number format in imported file',csv_quote:'CSV contains an invalid or unclosed quoted field. Correct the file and try again.',csv_empty:'The file has no data records.',read_error:'Unable to read the file.',mapping:'Select distinct columns for all required fields.',valid:'Valid records: {0}. Excluded: {1}.',lines:'Excluded record starting lines: {0}.',more:'…',optional:'Incomplete optional metrics: CTR is unavailable for affected ads.',no_valid:'No valid records remain.',settings_invalid:'Enter a valid non-negative threshold or reference date.',contacts:'Missing or invalid contact records: {0}. Unique counts exclude them.',invalid_url:'Enter a complete http:// or https:// URL without credentials.',copy_failed:'Copy failed. Select and copy the text manually.',demo:'Sample dataset — contact links are disabled.',fmt:'Use the number format matching the file; currency symbols and invalid numbers are rejected.'},
+ es:{number_format:'Formato numérico del archivo',csv_quote:'El CSV contiene comillas inválidas o sin cerrar. Corrige el archivo e inténtalo de nuevo.',csv_empty:'El archivo no tiene registros de datos.',read_error:'No se pudo leer el archivo.',mapping:'Selecciona columnas distintas para todos los campos obligatorios.',valid:'Registros válidos: {0}. Excluidos: {1}.',lines:'Líneas de inicio de registros excluidos: {0}.',more:'…',optional:'Métricas opcionales incompletas: CTR no disponible para anuncios afectados.',no_valid:'No quedan registros válidos.',settings_invalid:'Introduce un umbral no negativo o una fecha de referencia válida.',contacts:'Registros sin contacto válido: {0}. No se incluyen en el recuento de únicos.',invalid_url:'Introduce una URL http:// o https:// completa y sin credenciales.',copy_failed:'No se pudo copiar. Selecciona y copia el texto manualmente.',demo:'Datos de muestra: enlaces de contacto desactivados.',fmt:'Elige el formato numérico del archivo; no se aceptan símbolos de moneda ni números inválidos.'}
+};
+Object.assign(I.en,messages.en);Object.assign(I.es,messages.es);
+let csvLines=[],shapeErrors=[],importError='';
+function status(key,...args){$('#inputStatus').textContent=t(key,...args)}
+function report(count,excluded=[],extra=''){
+ const bad=[...new Set([...shapeErrors,...excluded])].sort((a,b)=>a-b);
+ $('#inputStatus').textContent=t(sourceIsSample?'source_sample':'source_import')+' · '+t('valid',count,bad.length)+(bad.length?' '+t('lines',bad.slice(0,20).join(', ')+(bad.length>20?' …':'')):'')+(extra?' '+extra:'');
+}
+function mapped(){const values=F.map(f=>map[f.k]).filter(v=>v>=0);return F.every(f=>!f.req||map[f.k]>=0)&&new Set(values).size===values.length}
+function num(v){return parseNumber(v,$('#numberFormat')?.value||'en')}
 function nf(n,d=0){return new Intl.NumberFormat(LANG=='es'?'es-CO':'en-US',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}
 function mapper(el,head,F,map,cb){el.innerHTML='';F.forEach(f=>{const lab=document.createElement('label');lab.className='f';
   lab.innerHTML='<span>'+esc(t('f_'+f.k))+(f.req?' *':'')+'</span><select><option value="-1">—</option>'+head.map((h,i)=>'<option value="'+i+'">'+esc(h)+'</option>').join('')+'</select>';
@@ -104,18 +62,18 @@ function mapper(el,head,F,map,cb){el.innerHTML='';F.forEach(f=>{const lab=docume
   if(map[f.k]===undefined)map[f.k]=head.findIndex(h=>f.rx.test(h));
   s.value=map[f.k];s.onchange=()=>{map[f.k]=+s.value;cb()}})}
 function download(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-function toCSV(rows){return rows.map(r=>r.map(c=>{c=String(c==null?'':c);return /[",\n;]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n')}
 function copyText(txt,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent=t('copied');setTimeout(()=>btn.textContent=o,1200)}};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,()=>fb());else fb();
- function fb(){const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}}
-function readFile(file,cb){const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsText(file)}
+ function fb(){const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();if(ok)done();else alert(t('copy_failed'))}}
+function readFile(file,cb){const r=new FileReader();r.onload=()=>cb(String(r.result));r.onerror=()=>load('',false,'read_error');r.readAsText(file)}
 function wireLoad(onText){const f=$('#file');f.onchange=()=>{if(f.files[0])readFile(f.files[0],onText)};
  const d=$('#drop');['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.style.background='#eaf1fd'}));
  ['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.style.background=''}));
  d.addEventListener('drop',ev=>{const fl=ev.dataTransfer.files[0];if(fl)readFile(fl,onText)})}
 
 
-let head=[],rows=[],map={},groups=[];
+let sourceIsSample=false;
+let head=[],rows=[],map={},groups=[],demoMode=false;
 const F=[
  {k:'client',rx:/client|cliente|customer|tercero|nombre|name/i,req:1},
  {k:'inv',rx:/invoice|factura|n[uú]mero|number|folio|doc/i},
@@ -133,55 +91,71 @@ Colegio San Jorge,FE-1070,28/12/2026,1400000,Pending,3105556677
 Distribuciones Mar,FE-1009,10/06/2026,3750000,Pending,3204448899
 Tienda La Esquina,FE-1035,01/09/2026,560000,Paid,3157771122
 Tienda La Esquina,FE-1061,12/11/2026,780000,Pending,3157771122`;
-function pd(s,fmt){s=String(s||'').trim();if(!s)return null;let m;
- if(m=s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/))return new Date(+m[1],m[2]-1,+m[3]);
- if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/)){let a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;return fmt=='mdy'?new Date(y,a-1,b):new Date(y,b-1,a)}
- const x=new Date(s);return isNaN(x)?null:new Date(x.getFullYear(),x.getMonth(),x.getDate())}
+const pd=parseDate;
 function fd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const BK=[['current',x=>x<=0],['b30',x=>x>=1&&x<=30],['b60',x=>x>=31&&x<=60],['b90',x=>x>=61&&x<=90],['b90p',x=>x>90]];
-const PAID=/^(paid|pagad|cancelad|pago|settled|saldad)/i;
+const PAID=/^(paid|pagad[oa]|cancelad[oa]|settled|saldad[oa])$/i;
 const TPL={
- es:{0:'Hola {c}, espero que estés bien. Te recuerdo con cariño que tienes pendiente:\n{l}\nTotal: {tot}.\n¿Me confirmas cuándo queda programado el pago? Gracias.\n{s}',
+ es:{0:'Hola {c}, espero que estés bien. Te comparto un recordatorio de las facturas pendientes:\n{l}\nTotal: {tot}.\n¿Me confirmas cuándo queda programado el pago? Gracias.\n{s}',
      1:'Hola {c}. Según nuestro control, estas facturas siguen sin pago:\n{l}\nTotal: {tot}.\nTe pido por favor gestionar el pago esta semana o contarme si hay algún inconveniente. Gracias.\n{s}',
-     2:'Estimado {c}. Las siguientes facturas presentan una mora importante:\n{l}\nTotal: {tot}.\nNecesitamos el pago o una fecha cierta de pago en los próximos 5 días hábiles para evitar acciones de cobro. Quedo atento.\n{s}',
-     3:'Estimado {c}. Pese a recordatorios anteriores, las siguientes facturas siguen sin pago:\n{l}\nTotal: {tot}.\nSolicitamos el pago inmediato. De no recibir respuesta, procederemos con la gestión de cobro correspondiente.\n{s}'},
+     2:'Estimado {c}. Las siguientes facturas presentan una mora importante:\n{l}\nTotal: {tot}.\nNecesitamos el pago o una fecha cierta de pago en los próximos 5 días hábiles para acordar los próximos pasos. Quedo atento.\n{s}',
+     3:'Estimado {c}. Según nuestro registro, las siguientes facturas siguen sin pago:\n{l}\nTotal: {tot}.\nSolicitamos una confirmación de pago o una fecha prevista. Por favor, comunícanos cualquier inconveniente.\n{s}'},
  en:{0:'Hi {c}, hope you are well. A friendly reminder that the following is still open:\n{l}\nTotal: {tot}.\nCould you let me know when the payment is scheduled? Thank you.\n{s}',
      1:'Hi {c}. According to our records, these invoices are still unpaid:\n{l}\nTotal: {tot}.\nPlease arrange payment this week or let me know if there is any issue. Thank you.\n{s}',
-     2:'Dear {c}. The following invoices are significantly overdue:\n{l}\nTotal: {tot}.\nWe need payment or a firm payment date within 5 business days to avoid collection steps. Looking forward to your reply.\n{s}',
-     3:'Dear {c}. Despite earlier reminders, the following invoices remain unpaid:\n{l}\nTotal: {tot}.\nWe request immediate payment. Without a reply we will proceed with the corresponding collection process.\n{s}'}};
-function load(text){const r=parseCSV(text);if(r.length<2)return;head=r[0].map(x=>x.trim());rows=r.slice(1);map={};$('#mapbox').hidden=false;$('#settings').hidden=false;draw()}
+     2:'Dear {c}. The following invoices are significantly overdue:\n{l}\nTotal: {tot}.\nPlease confirm payment or a firm payment date within 5 business days so we can agree on next steps.\n{s}',
+     3:'Dear {c}. According to our records, the following invoices remain unpaid:\n{l}\nTotal: {tot}.\nPlease confirm payment or an expected payment date and let us know about any issues.\n{s}'}};
+function load(text,demo=false,error=''){
+ sourceIsSample=demo;
+ head=[];rows=[];map={};csvLines=[];shapeErrors=[];importError='';$('#out').hidden=true;$('#mapbox').hidden=true;
+ $('#settings').hidden=true;
+ demoMode=demo;
+ try{
+  if(error)throw Error(error);
+  const result=parseCSV(text);head=result.header;rows=result.rows;csvLines=result.lines;shapeErrors=result.invalid;
+  $('#mapbox').hidden=false;$('#settings').hidden=false;draw();
+ }catch(e){importError=['csv_quote','csv_empty','read_error'].includes(e.message)?e.message:'csv_quote';status(importError)}
+}
 function draw(){mapper($('#mapper'),head,F,map,calc);calc()}
 function calc(){
- if(map.client<0||map.due<0||map.amount<0){$('#out').hidden=true;return}
- const asof=pd($('#asof').value,'ymd')||new Date(),fmt=$('#dfmt').value,cur=$('#cur').value;const m=n=>cur+' '+nf(n);
- const inv=[];let skipped=0;
- for(const r of rows){const st=map.status>=0?String(r[map.status]||'').trim():'';if(st&&PAID.test(st))continue;
-  const due=pd(r[map.due],fmt);if(!due){skipped++;continue}
+ $('#out').hidden=true;
+ if(!mapped()){status('mapping');return}
+ const asof=pd($('#asof').value,'ymd'),fmt=$('#dfmt').value,cur=$('#cur').value;const m=n=>cur+' '+nf(n);
+ if(!asof){status('settings_invalid');return}
+ const inv=[],excluded=[];let paid=0;
+ for(const [ix,r] of rows.entries()){
+  const st=map.status>=0?String(r[map.status]||'').trim():'';
+  const due=pd(r[map.due],fmt),amount=num(r[map.amount]),client=(r[map.client]||'').trim();
+  if(!due||amount===null||amount<0||!client){excluded.push(csvLines[ix]);continue}
+  if(st&&PAID.test(st)){paid++;continue}
   const days=Math.round((asof-due)/864e5);
-  inv.push({client:(r[map.client]||'').trim()||'(no name)',no:map.inv>=0?(r[map.inv]||'').trim():'',due,days,amount:num(r[map.amount]),contact:map.contact>=0?(r[map.contact]||'').trim():''})}
+  inv.push({client,no:map.inv>=0?(r[map.inv]||'').trim():'',due,days,amount,contact:map.contact>=0?(r[map.contact]||'').trim():''});
+ }
+ const skipped=excluded.length;
+ report(inv.length+paid,excluded,t('fmt')+(demoMode?' '+t('demo'):'')+(!inv.length&&!paid?' '+t('no_valid'):''));
+ if(!inv.length&&!paid)return;
  const bk=BK.map(b=>({k:b[0],n:0,amt:0}));inv.forEach(i=>{const b=bk.find((x,ix)=>BK[ix][1](i.days));i.bk=b.k;b.n++;b.amt+=i.amount});
  const tot=inv.reduce((a,i)=>a+i.amount,0),over=inv.filter(i=>i.days>0).reduce((a,i)=>a+i.amount,0);
  $('#kpis').innerHTML=[[t('k_open'),m(tot)],[t('k_over'),m(over)],[t('k_pct'),tot?nf(over/tot*100)+'%':'—'],[t('k_inv'),nf(inv.length)]].map(k=>'<div class="kpi"><b>'+esc(k[1])+'</b><span>'+esc(k[0])+'</span></div>').join('')+(skipped?'<div class="kpi"><b>'+skipped+'</b><span>'+esc(t('k_skip'))+'</span></div>':'');
- $('#aging').innerHTML='<tr><th>'+t('c_bucket')+'</th><th class="n">'+t('c_n')+'</th><th class="n">'+t('c_amt')+'</th><th>'+t('c_share')+'</th></tr>'+bk.map(b=>'<tr><td>'+t('bk_'+b.k)+'</td><td class="n">'+b.n+'</td><td class="n">'+nf(b.amt)+'</td><td><div class="bar"><i style="width:'+(tot?b.amt/tot*100:0)+'%"></i></div></td></tr>').join('');
- const g={};inv.filter(i=>i.days>0).forEach(i=>{(g[i.client]=g[i.client]||{client:i.client,items:[],contact:'',total:0,max:0});const o=g[i.client];o.items.push(i);o.total+=i.amount;o.max=Math.max(o.max,i.days);if(!o.contact&&i.contact)o.contact=i.contact});
+ $('#aging').innerHTML='<tr><th scope="col">'+t('c_bucket')+'</th><th scope="col" class="n">'+t('c_n')+'</th><th scope="col" class="n">'+t('c_amt')+'</th><th scope="col">'+t('c_share')+'</th></tr>'+bk.map(b=>'<tr><td>'+t('bk_'+b.k)+'</td><td class="n">'+b.n+'</td><td class="n">'+nf(b.amt)+'</td><td><div class="bar" aria-hidden="true"><i style="width:'+(tot?b.amt/tot*100:0)+'%"></i></div><span class="bar-value">'+nf(tot?b.amt/tot*100:0,1)+'%</span></td></tr>').join('');
+ const g=Object.create(null);inv.filter(i=>i.days>0).forEach(i=>{(g[i.client]=g[i.client]||{client:i.client,items:[],contact:'',total:0,max:0});const o=g[i.client];o.items.push(i);o.total+=i.amount;o.max=Math.max(o.max,i.days);if(!o.contact&&i.contact)o.contact=i.contact});
  groups=Object.values(g).sort((a,b)=>b.total-a.total);
  const tone=d=>d>90?3:d>60?2:d>30?1:0;const chip=['mut','warn','bad','bad'];
- $('#cl').innerHTML='<tr><th>'+t('c_client')+'</th><th class="n">'+t('c_n')+'</th><th class="n">'+t('c_amt')+'</th><th class="n">'+t('c_days')+'</th><th>'+t('c_tone')+'</th></tr>'+(groups.length?groups.map(o=>'<tr><td>'+esc(o.client)+'</td><td class="n">'+o.items.length+'</td><td class="n">'+nf(o.total)+'</td><td class="n">'+o.max+'</td><td><span class="chip '+chip[tone(o.max)]+'">'+t('tone'+tone(o.max))+'</span></td></tr>').join(''):'<tr><td colspan="5">'+t('none')+'</td></tr>');
+ $('#cl').innerHTML='<tr><th scope="col">'+t('c_client')+'</th><th scope="col" class="n">'+t('c_n')+'</th><th scope="col" class="n">'+t('c_amt')+'</th><th scope="col" class="n">'+t('c_days')+'</th><th scope="col">'+t('c_tone')+'</th></tr>'+(groups.length?groups.map(o=>'<tr><td>'+esc(o.client)+'</td><td class="n">'+o.items.length+'</td><td class="n">'+nf(o.total)+'</td><td class="n">'+o.max+'</td><td><span class="chip '+chip[tone(o.max)]+'">'+t('tone'+tone(o.max))+'</span></td></tr>').join(''):'<tr><td colspan="5">'+t('none')+'</td></tr>');
  const ml=$('#mlang').value,sender=$('#sender').value||'',cc=$('#cc').value.replace(/\D/g,'');
  $('#msgs').innerHTML='';
  groups.forEach((o,ix)=>{const lines=o.items.sort((a,b)=>b.days-a.days).map(i=>'- '+(i.no?(ml=='es'?'Factura ':'Invoice ')+i.no+', ':'')+(ml=='es'?'vence ':'due ')+fd(i.due)+', '+m(i.amount)+' ('+i.days+(ml=='es'?' días de mora)':' days overdue)')).join('\n');
   const txt=TPL[ml][tone(o.max)].replace('{c}',o.client).replace('{l}',lines).replace('{tot}',m(o.total)).replace('{s}',sender);
-  let link='',lab='';const c=o.contact;if(/@/.test(c)){link='mailto:'+c+'?subject='+encodeURIComponent(ml=='es'?'Recordatorio de pago':'Payment reminder')+'&body='+encodeURIComponent(txt);lab='Email'}
-  else{let dg=c.replace(/\D/g,'');if(dg){if(dg.length<=10&&cc)dg=cc+dg;link='https://wa.me/'+dg+'?text='+encodeURIComponent(txt);lab='WhatsApp'}}
-  const d=document.createElement('div');d.className='msg';d.innerHTML='<b>'+esc(o.client)+'</b> <span class="chip '+chip[tone(o.max)]+'">'+t('tone'+tone(o.max))+'</span><pre>'+esc(txt)+'</pre><div class="row"><button class="cpb">'+t('copy')+'</button>'+(link?'<a class="btn" target="_blank" rel="noopener" href="'+link+'">'+lab+'</a>':'')+'</div>';
-  d.querySelector('.cpb').onclick=e=>copyText(txt,e.target);$('#msgs').appendChild(d)});
+   const link=demoMode?null:contactLink(o.contact,cc,ml=='es'?'Recordatorio de pago':'Payment reminder',txt);
+   const d=document.createElement('div');d.className='msg';d.innerHTML='<b>'+esc(o.client)+'</b> <span class="chip '+chip[tone(o.max)]+'">'+t('tone'+tone(o.max))+'</span><pre>'+esc(txt)+'</pre><div class="row"><button class="cpb">'+t('copy')+'</button></div>';
+   if(link){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.href=link.url;a.textContent=link.label;d.querySelector('.row').appendChild(a)}
+   d.querySelector('.cpb').onclick=e=>copyText(txt,e.target);$('#msgs').appendChild(d)});
  window._exp=groups.map(o=>[o.client,o.items.length,o.total,o.max,t('tone'+tone(o.max)),o.contact]);
  $('#out').hidden=false}
-function rerender(){if(head.length)draw()}
-$('#sample').onclick=()=>{$('#asof').value='2026-12-15';load(SAMPLE)};wireLoad(load);
-['asof','dfmt','cur','sender','cc','mlang'].forEach(i=>$('#'+i).addEventListener('input',calc));
+function rerender(){if(head.length)draw();else if(importError)status(importError)}
+$('#sample').onclick=()=>{$('#asof').value='2026-12-15';load(SAMPLE,true)};wireLoad(load);
+['asof','dfmt','cur','sender','cc','mlang','numberFormat'].forEach(i=>$('#'+i).addEventListener('input',calc));
 $('#exp').onclick=()=>download('collections_followup.csv',toCSV([[t('c_client'),t('c_n'),t('c_amt'),t('c_days'),t('c_tone'),'Contact']].concat(window._exp||[])));
-if(location.hash=='#sample'){$('#asof').value='2026-12-15';load(SAMPLE)}
+if(location.hash=='#sample'){$('#asof').value='2026-12-15';load(SAMPLE,true)}
 
 applyLang();
 </script></body></html>
