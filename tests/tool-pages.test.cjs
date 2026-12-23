@@ -25,23 +25,23 @@ function page(file,hash='#sample',language='en'){
  return { els, ctx, run:code=>vm.runInContext(code,ctx), get:s=>els.get('#'+s) };
 }
 test('Ads demo works; malformed rows are excluded, optional CTR not invented, empty upload clears old output',()=>{
- const p=page('ads-reader.html');assert.equal(p.get('out').hidden,false);assert.equal(p.run('ads.length'),6);assert.equal(p.run('ads.reduce((s,a)=>s+a.leads,0)'),38);
+ const p=page('ads-reader.html');assert.equal(p.get('out').hidden,false);assert.equal(p.run('ads.length'),6);assert.match(p.get('inputStatus').textContent,/Sample data loaded/);assert.match(p.get('sum').value,/FINDINGS \(sample dataset\)/);assert.equal(p.run('ads.reduce((s,a)=>s+a.leads,0)'),38);
  p.run(`load('Ad name,Amount spent,Results,Impressions,Link clicks\\n__proto__,100,2,100,10\\nBad,N/A,0,50,5\\nA,40,1,N/A,5\\nBroken,20')`);
- assert.equal(p.run('ads.length'),2);assert.equal(p.run('ads.reduce((s,a)=>s+a.spend,0)'),140);assert.match(p.get('inputStatus').textContent,/Excluded: 2/);
+ assert.equal(p.run('ads.length'),2);assert.match(p.get('inputStatus').textContent,/Imported file loaded/);assert.match(p.get('sum').value,/FACTS \(from your export\)/);assert.equal(p.run('ads.reduce((s,a)=>s+a.spend,0)'),140);assert.match(p.get('inputStatus').textContent,/Excluded: 2/);
  assert.equal(p.run("ads.find(a=>a.name==='A').ctr"),null);
- p.run("setLang('es')");assert.match(p.get('inputStatus').textContent,/Excluidos: 2/);
+ p.run("setLang('es')");assert.match(p.get('inputStatus').textContent,/Excluidos: 2/);assert.match(p.get('inputStatus').textContent,/Archivo importado/);
  p.run("load('invalid')");assert.equal(p.get('out').hidden,true);
 });
 test('Invoice sample works and is non-contactable; invalid amount and date do not enter totals',()=>{
- const p=page('invoice-collections.html');assert.equal(p.get('out').hidden,false);assert.equal(p.run('demoMode'),true);
+ const p=page('invoice-collections.html');assert.equal(p.get('out').hidden,false);assert.equal(p.run('demoMode'),true);assert.match(p.get('inputStatus').textContent,/Sample data loaded/);
  p.run(`load('Client,Invoice,Due date,Amount,Status,Phone\\n__proto__,1,01/10/2026,100,Pending,3001112233\\nInvalid date,2,31/02/2026,200,Pending,\\nBad amount,3,01/10/2026,N/A,Pending,\\nPaid,4,01/10/2026,500,Paid,')`);
- assert.equal(p.run('groups.length'),1);assert.equal(p.run('groups[0].total'),100);assert.match(p.get('inputStatus').textContent,/Excluded: 2/);
+ assert.equal(p.run('groups.length'),1);assert.match(p.get('inputStatus').textContent,/Imported file loaded/);assert.equal(p.run('groups[0].total'),100);assert.match(p.get('inputStatus').textContent,/Excluded: 2/);
  p.run("load('Client,Due date,Amount\\nA,31/02/2026,100')");assert.equal(p.get('out').hidden,true);
 });
 test('Leads demo works, collision keys and escaped variants render, international numbers remain distinct',()=>{
- const p=page('lead-source-checker.html');assert.equal(p.get('out').hidden,false);
+ const p=page('lead-source-checker.html');assert.equal(p.get('out').hidden,false);assert.match(p.get('inputStatus').textContent,/Sample data loaded/);
  p.run(`load('phone,utm_campaign,utm_source\\n+57 3001112233,__proto__,facebook\\n+1 3001112233,<b>X</b>,facebook\\n+1 3001112233,<B>x</B>,facebook\\ninvalid,constructor,')`);
- assert.match(p.get('inputStatus').textContent,/Missing or invalid contact records: 1/);
+ assert.match(p.get('inputStatus').textContent,/Missing or invalid contact records: 1/);assert.match(p.get('inputStatus').textContent,/Imported file loaded/);
  assert.equal(p.run('group(map.campaign).length'),3);
  assert.match(p.get('bycamp').innerHTML,/&lt;B&gt;x&lt;\/B&gt;/);
  assert.doesNotMatch(p.get('bycamp').innerHTML,/<B>x<\/B>/);

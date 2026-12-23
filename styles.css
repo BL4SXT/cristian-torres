@@ -29,3 +29,33 @@
 @media(max-width:720px){.cv-heading,.cv-layout{grid-template-columns:1fr}.cv-sidebar{padding-left:0;border-left:0}.cv-downloads{max-width:420px}.cv-layout{gap:28px}.cv-layout section+section{margin-top:28px}}
 @media print{.cv-page{background:white;color:#111;font-size:11pt}.cv-page .masthead,.cv-page .cv-downloads,.cv-page .footer,.cv-page .skip{display:none}.cv-main{padding:0;width:100%}.cv-heading h1{font-size:36pt}.cv-heading{display:block;padding-bottom:12px}.cv-role{font-size:15pt}.cv-layout{grid-template-columns:2fr 1fr;gap:16px;padding-top:12px}.cv-layout h2{font-size:15pt}.cv-layout h3{font-size:12pt}.cv-layout p,.cv-layout li,.cv-skills dd{font-size:10pt}.cv-job{break-inside:avoid;padding:10px 0}.cv-sidebar{padding-left:12px}.cv-layout section+section{margin-top:16px}.cv-sidebar section{padding-bottom:10px}}
 .motora-preview{background:#232623;color:#fcfaf2;min-width:0;padding:clamp(22px,4vw,38px);border-top:5px solid #ffaf63}.mp-logo{font-size:13px;font-weight:750;letter-spacing:.12em;color:#ffaf63}.mp-logo span{color:#fff}.mp-title{font-size:clamp(36px,4vw,60px);line-height:.99;letter-spacing:-.07em;font-weight:750;margin:21px 0 24px}.mp-title em{color:#ffaf63;font-style:normal}.mp-card{background:#f8f4eb;color:#242622;padding:18px;display:grid;gap:11px}.mp-card>b{font-size:19px}.mp-card>div{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;color:#5a6559;font-size:12px;border-top:1px solid #b1b5a7;padding-top:8px}.mp-card strong{color:#242622;text-align:right}.mp-submit{background:#ffaf63;color:#242622;padding:11px;font-size:14px;font-weight:750}
+
+/* Editorial hierarchy: foreground the business context and the actual control. */
+.hero{padding-block:clamp(34px,3.5vw,52px);gap:clamp(28px,4.2vw,64px)}
+.hero h1{font-size:clamp(58px,6.2vw,90px);margin:16px 0 22px;max-width:11em}
+.hero .lede{max-width:32rem}
+.workbench{padding:clamp(16px,2vw,25px)}
+.bench-head{margin-bottom:12px}
+.bench-inner{padding:16px}
+.invoice-fields{padding:12px 0}
+.invoice-rows{gap:5px;padding:8px 0}
+.invoice-rows .total{padding-top:8px}
+.reconcile-fields{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-top:1px solid var(--line);align-items:end;padding:10px 0 14px}
+.difference{display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--muted);font-size:14px;font-weight:600}
+.difference output{min-height:44px;display:flex;align-items:center;font-size:19px;font-weight:700;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.bench-note{margin-top:12px;font-size:13px;line-height:1.45}
+.proof-link{display:block;color:inherit;text-decoration:none;min-height:44px}
+.proof-link:hover p,.proof-link:focus-visible p{text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+.case[id]{scroll-margin-top:90px}
+@media(min-width:901px){.second-case{grid-template-columns:.88fr 1fr}.second-case .case-copy{grid-column:2;grid-row:1}.second-case .case-visual{grid-column:1;grid-row:1}}
+@media(max-width:900px){.hero h1{font-size:clamp(54px,10vw,86px)}}
+@media(max-width:520px){.hero{padding-block:32px}.hero h1{font-size:clamp(46px,10.6vw,62px);margin:14px 0 18px}.bench-inner{padding:12px}.reconcile-fields{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.difference{font-size:12px}}
+@media(max-width:350px){.hero h1{font-size:43px}.reconcile-fields{grid-template-columns:1fr}.difference output{min-height:28px}}
+/* The sample status belongs to the eyebrow, rather than stealing title width. */
+.bench-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 9px}
+.bench-head>div{display:contents}
+.bench-label{grid-column:1;grid-row:1}
+.bench-head .demo-indicator{grid-column:2;grid-row:1}
+.bench-head .demo-title{grid-column:1/-1;grid-row:2}
+.bench-inner .invoice-fields:first-child{padding-top:0}
+@media(max-width:350px){.bench-label,.demo-indicator{font-size:10px}}

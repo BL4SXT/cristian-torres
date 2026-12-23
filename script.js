@@ -1,6 +1,5 @@
 (function(){
  'use strict';
- // Export rule logic for reproducible tests; keep the browser demo self-contained.
  function invoiceDraft(quantity,unitPrice){
    const q=Number(quantity),p=Number(unitPrice);
    const invalidQuantity=String(quantity).trim()===''||!Number.isInteger(q)||q<1||q>1000;
@@ -9,23 +8,31 @@
    const subtotal=q*p,tax=Math.round(subtotal*19/100);
    return {valid:true,subtotal,tax,total:subtotal+tax};
  }
- if(typeof module==='object'&&module.exports){module.exports={invoiceDraft};return}
+ function reconcileInvoice(quantity,unitPrice,recordedTotal){
+   const draft=invoiceDraft(quantity,unitPrice),r=Number(recordedTotal);
+   const invalidRecorded=String(recordedTotal).trim()===''||!Number.isInteger(r)||r<0||r>119000000000;
+   const difference=draft.valid&&!invalidRecorded?r-draft.total:null;
+   return {...draft,calculated:draft.valid,invalidRecorded,difference,valid:draft.valid&&!invalidRecorded&&difference===0};
+ }
+ if(typeof module==='object'&&module.exports){module.exports={invoiceDraft,reconcileInvoice};return}
  const $=selector=>document.querySelector(selector),$$=selector=>[...document.querySelectorAll(selector)];
  const root=document.documentElement;
  let lang='en',validated=false;
  const copy={
-  en:{title:'Cristian Torres — Web & process automation',ready:'Ready to validate.',ok:'Draft validated. Amounts and calculations are correct.',error:'Draft blocked. Use a whole quantity (1–1,000) and unit price (1–100,000,000 COP).',edited:'Values updated. Validate the draft to check the rules.'},
-  es:{title:'Cristian Torres — Web y automatización de procesos',ready:'Listo para validar.',ok:'Borrador validado. Importes y cálculos correctos.',error:'Borrador bloqueado. Usa una cantidad entera (1–1.000) y un precio unitario (1–100.000.000 COP).',edited:'Valores actualizados. Valida el borrador para comprobar las reglas.'}
+  en:{title:'Cristian Torres — Web design & automation',ready:'Ready to reconcile.',ok:'Reconciled. The amounts match.',mismatch:'Record blocked. Recorded and calculated totals differ.',error:'Check the whole-number quantity, unit price and recorded total.',edited:'Values updated. Reconcile the amounts to check the difference.'},
+  es:{title:'Cristian Torres — Diseño web y automatización',ready:'Listo para conciliar.',ok:'Registro conciliado. Los importes coinciden.',mismatch:'Registro bloqueado. El total registrado no coincide con el calculado.',error:'Revisa la cantidad, el precio unitario y el total registrado: deben ser enteros y estar dentro del rango.',edited:'Valores actualizados. Concilia los importes para comprobar la diferencia.'}
  };
  let status='ready';
+ function current(){return reconcileInvoice($('#quantity').value,$('#unit-price').value,$('#recorded-total').value)}
  function render(){
-  const q=$('#quantity'),p=$('#unit-price'),result=invoiceDraft(q.value,p.value);
+  const result=current();
   const fmt=new Intl.NumberFormat(lang==='es'?'es-CO':'en-US',{maximumFractionDigits:0});
-  ['subtotal','tax','total'].forEach(k=>$('#'+k).textContent=result.valid?fmt.format(result[k]):'—');
-  q.setAttribute('aria-invalid',String(validated&&!result.valid&&result.invalidQuantity));
-  p.setAttribute('aria-invalid',String(validated&&!result.valid&&result.invalidPrice));
-  const el=$('#demo-result');el.textContent=copy[lang][status];el.dataset.state=status==='error'?'error':status==='ok'?'ok':'ready';
-  return result;
+  ['subtotal','tax','total'].forEach(k=>$('#'+k).textContent=result.calculated?fmt.format(result[k]):'—');
+  $('#difference').textContent=result.difference===null?'—':(result.difference>0?'+':'')+fmt.format(result.difference);
+  $('#quantity').setAttribute('aria-invalid',String(validated&&!!result.invalidQuantity));
+  $('#unit-price').setAttribute('aria-invalid',String(validated&&!!result.invalidPrice));
+  $('#recorded-total').setAttribute('aria-invalid',String(validated&&(result.invalidRecorded||result.difference!==null&&result.difference!==0)));
+  const el=$('#demo-result');el.textContent=copy[lang][status];el.dataset.state=status==='error'||status==='mismatch'?'error':status==='ok'?'ok':'ready';
  }
  function setLang(next,persist=true){
   lang=next==='es'?'es':'en';root.lang=lang;root.dataset.lang=lang;
@@ -34,11 +41,12 @@
   if(persist){try{localStorage.setItem('ct-lang',lang)}catch{}}
   render();
  }
- function validate(){validated=true;status=invoiceDraft($('#quantity').value,$('#unit-price').value).valid?'ok':'error';render();}
+ function validate(){validated=true;const r=current();status=!r.calculated||r.invalidRecorded?'error':r.valid?'ok':'mismatch';render()}
  $('#invoice-form').addEventListener('submit',e=>{e.preventDefault();validate()});
- ['#quantity','#unit-price'].forEach(id=>$(id).addEventListener('input',()=>{validated=false;status='edited';render()}));
- $('#try-error').addEventListener('click',()=>{$('#quantity').value='0';validate()});
- $('#reset-demo').addEventListener('click',()=>{$('#quantity').value='4';$('#unit-price').value='125000';validated=false;status='ready';render()});
+ ['#quantity','#unit-price','#recorded-total'].forEach(id=>$(id).addEventListener('input',()=>{validated=false;status='edited';render()}));
+ function setSample(total){$('#quantity').value='4';$('#unit-price').value='125000';$('#recorded-total').value=String(total)}
+ $('#try-error').addEventListener('click',()=>{setSample(585000);validate()});
+ $('#reset-demo').addEventListener('click',()=>{setSample(595000);validated=false;status='ready';render()});
  $$('[data-lang-choice]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.langChoice)));
  let saved;try{saved=localStorage.getItem('ct-lang')}catch{}
  setLang(saved==='en'||saved==='es'?saved:(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en',false);

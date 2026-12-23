@@ -1,12 +1,20 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..');
-const {invoiceDraft}=require('../script.js');
+const {invoiceDraft,reconcileInvoice}=require('../script.js');
 test('Invoice prototype calculates subtotal, illustrative tax and total',()=>{
  assert.deepEqual(invoiceDraft('4','125000'),{valid:true,subtotal:500000,tax:95000,total:595000});
  assert.deepEqual(invoiceDraft(1,101),{valid:true,subtotal:101,tax:19,total:120});
 });
 test('Invoice prototype blocks zero, negative, fractional, missing, infinite and excess values',()=>{
  for(const [q,p] of [[0,10],[-1,10],[1.5,10],['',10],[1,''],[1,0],[1,1.5],[1,Infinity],[1001,10],[1,100000001]])assert.equal(invoiceDraft(q,p).valid,false,[q,p].join(','));
+});
+test('Reconciliation identifies a match, surplus, shortfall and invalid recorded amount',()=>{
+ assert.equal(reconcileInvoice(4,125000,595000).valid,true);
+ assert.equal(reconcileInvoice(4,125000,585000).difference,-10000);
+ assert.equal(reconcileInvoice(4,125000,605000).difference,10000);
+ assert.equal(reconcileInvoice(4,125000,605000).valid,false);
+ for(const r of ['',-1,1.5,Infinity,119000000001])assert.equal(reconcileInvoice(4,125000,r).invalidRecorded,true);
+ assert.equal(reconcileInvoice(0,125000,0).calculated,false);
 });
 test('Homepage, catalogue and tool pages reference existing local files and valid local fragment IDs',()=>{
  for(const file of ['index.html','tools.html','ads-reader.html','invoice-collections.html','lead-source-checker.html','cv.html','pdf-reader.html','service-intake.html']){
@@ -35,9 +43,10 @@ test('Home language switch and invoice error/validation flow update interactive 
  const ctx=vm.createContext({document:{documentElement:rootEl,querySelector:s=>elements.get(s),querySelectorAll:()=>[en,es]},navigator:{language:'en'},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},Intl});
  vm.runInContext(fs.readFileSync(path.join(root,'script.js'),'utf8'),ctx);
  const get=id=>elements.get('#'+id);
- assert.equal(get('total').textContent,'595,000');get('try-error').handlers.click();assert.equal(get('demo-result').dataset.state,'error');assert.equal(get('quantity').attrs['aria-invalid'],'true');
+ assert.equal(get('total').textContent,'595,000');get('try-error').handlers.click();assert.equal(get('demo-result').dataset.state,'error');assert.equal(get('recorded-total').attrs['aria-invalid'],'true');assert.equal(get('difference').textContent,'-10,000');
+ get('quantity').value='0';get('quantity').handlers.input();get('invoice-form').handlers.submit({preventDefault(){}});assert.equal(get('quantity').attrs['aria-invalid'],'true');
  get('reset-demo').handlers.click();get('invoice-form').handlers.submit({preventDefault(){}});assert.equal(get('demo-result').dataset.state,'ok');
- es.handlers.click();assert.equal(rootEl.lang,'es');assert.equal(storage['ct-lang'],'es');assert.match(get('demo-result').textContent,/Borrador validado/);assert.equal(es.attrs['aria-pressed'],'true');
+ es.handlers.click();assert.equal(rootEl.lang,'es');assert.equal(storage['ct-lang'],'es');assert.match(get('demo-result').textContent,/Registro conciliado/);assert.equal(es.attrs['aria-pressed'],'true');
 });
 
 const {createSummary}=require('../service-intake.js');
